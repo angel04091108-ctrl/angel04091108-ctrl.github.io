@@ -2,64 +2,98 @@
 
 @use "./base.scss";
 // put your custom CSS here!
-// 1. 強制套用 macOS 蘋果原生系統字體
+// 1. 蘋果原生字體與柔和字距
 :root, body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif !important;
   -webkit-font-smoothing: antialiased;
+  line-height: 1.8 !important;
+  letter-spacing: 0.01em;
 }
 
-// 2. 亮色模式：純白畫布 + macOS 經典淺灰毛玻璃側邊欄
+// 2. 修正刺眼死黑 -> 改成真正的 macOS 溫潤深炭灰（像 Apple Notes 深色模式）
+:root[saved-theme="dark"] {
+  --light: #1e1e1e !important;        // macOS 原生主畫布深灰
+  --lightgray: #262629 !important;    // macOS 原生側邊欄炭灰
+  --darkgray: #e5e5ea !important;     // 柔和護眼白字
+  --dark: #ffffff !important;
+  --secondary: #409cff !important;    // macOS 深色模式柔和藍
+  --gray: #8e8e93 !important;
+}
+
+// 3. 亮色模式（點右上角月亮切換，最像 Apple 備忘錄與 Bear！）
 :root[saved-theme="light"] {
   --light: #ffffff !important;
   --lightgray: #f5f5f7 !important;
   --darkgray: #1d1d1f !important;
   --dark: #000000 !important;
   --secondary: #0071e3 !important;
+  --gray: #86868b !important;
 }
 
-:root[saved-theme="light"] .sidebar.left {
-  background-color: rgba(245, 245, 247, 0.85) !important;
-  backdrop-filter: blur(20px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-  border-right: 1px solid rgba(0, 0, 0, 0.08) !important;
+// 4. 隱藏破壞畫面的「Graph View 線框」與雜亂標籤區塊
+.graph, [class*="graph"] {
+  display: none !important;
 }
 
-// 3. 深色模式（你目前截圖的畫面）：OLED 純黑畫布 + macOS 深灰毛玻璃側邊欄
-:root[saved-theme="dark"] {
-  --light: #000000 !important;
-  --lightgray: #1c1c1e !important;
-  --darkgray: #f5f5f7 !important;
-  --dark: #ffffff !important;
-  --secondary: #2997ff !important;
+// 5. 側邊欄質感升級 + 隱藏醜醜的 Windows 粗捲軸（改成 macOS 隱形細捲軸）
+.sidebar.left {
+  background-color: var(--lightgray) !important;
+  border-right: 1px solid rgba(128, 128, 128, 0.15) !important;
 }
 
-:root[saved-theme="dark"] .sidebar.left {
-  background-color: rgba(28, 28, 30, 0.85) !important;
-  backdrop-filter: blur(20px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.3);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-// 4. 側邊欄全高與精緻圓角互動（Spotlight 搜尋框 + 選單高亮）
-@media all and (min-width: 1024px) {
-  .sidebar.left {
-    padding: 1.5rem 1.2rem !important;
-    min-height: 100vh !important;
-  }
+// 6. 讓表格變成 Apple 風格的精緻圓角卡片表格
+table {
+  width: 100%;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: 1px solid rgba(128, 128, 128, 0.2) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  margin: 1.5rem 0 !important;
 }
 
-.search > .search-button {
+th {
+  background-color: var(--lightgray) !important;
+  font-weight: 600 !important;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2) !important;
+}
+
+td {
+  padding: 12px 16px !important;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.1) !important;
+}
+
+tr:last-child td {
+  border-bottom: none !important;
+}
+
+// 7. 搜尋框與側邊欄選單圓角化
+button[class*="search"], .search-button {
   border-radius: 10px !important;
   border: 1px solid rgba(128, 128, 128, 0.2) !important;
+  background-color: var(--light) !important;
 }
 
-.explorer-content ul li a {
+[class*="explorer"] a {
   display: block;
-  padding: 6px 10px !important;
+  padding: 5px 10px !important;
   border-radius: 8px !important;
   transition: background-color 0.15s ease;
 }
 
-.explorer-content ul li a:hover {
+[class*="explorer"] a:hover {
   background-color: rgba(128, 128, 128, 0.15) !important;
 }
