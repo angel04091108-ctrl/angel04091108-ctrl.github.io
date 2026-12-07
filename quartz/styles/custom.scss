@@ -2,25 +2,24 @@
 
 @use "./base.scss";
 // put your custom CSS here!
-// 1. 蘋果原生系統字體與柔和字距
+// 1. 蘋果原生系統字體與 Obsidian 閱讀模式舒適字級
 :root, body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif !important;
   -webkit-font-smoothing: antialiased;
-  line-height: 1.8 !important;
 }
 
-// 2. 亮色模式：純白畫布 + macOS Finder 藍灰側邊欄 + 指定 RGB(255, 77, 0) 橘色
+// 2. 亮色模式色票（純白畫布 + macOS Finder 冷灰側邊欄 + 指定 RGB(255, 77, 0) 橘色）
 :root[saved-theme="light"] {
   --light: #ffffff !important;
-  --lightgray: #eceef2 !important;   // 完全還原你參考圖 Finder 側邊欄的柔和冷灰藍底色
+  --lightgray: #eceef2 !important;
   --darkgray: #1d1d1f !important;
   --dark: #000000 !important;
-  --secondary: rgb(255, 77, 0) !important; // 你指定的精準國際橘 #ff4d00
+  --secondary: rgb(255, 77, 0) !important;
   --tertiary: rgb(255, 110, 40) !important;
   --gray: #86868b !important;
 }
 
-// 3. 深色模式
+// 3. 深色模式色票
 :root[saved-theme="dark"] {
   --light: #1e1e1e !important;
   --lightgray: #28282b !important;
@@ -31,7 +30,7 @@
   --gray: #8e8e93 !important;
 }
 
-// 4. 左右兩欄貼齊螢幕最左與最右邊（全螢幕桌面 App 比例）
+// 4. 版面配置：左側貼邊、右側留足空間不裁切、中間內文縮窄至黃金閱讀寬度 (680px)
 @media all and (min-width: 1024px) {
   #quartz-body, .page, .page > #quartz-body {
     max-width: 100% !important;
@@ -46,57 +45,145 @@
     padding: 1.2rem 1rem !important;
     left: 0 !important;
     margin-left: 0 !important;
-    position: relative;
   }
 
-  // 加上 macOS 靈魂：左上角「紅、黃、綠」三色視窗控制按鈕！
+  // macOS 左上角紅黃綠三色按鈕
   .sidebar.left::before {
     content: "";
     display: block;
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background-color: #ff5f56; // 蘋果紅
-    box-shadow: 20px 0 0 #ffbd2e, 40px 0 0 #27c93f; // 蘋果黃 + 蘋果綠
+    background-color: #ff5f56;
+    box-shadow: 20px 0 0 #ffbd2e, 40px 0 0 #27c93f;
     margin-bottom: 1.2rem;
     margin-left: 0.4rem;
   }
 
+  // 修正右側目錄區邊距，避免文字被螢幕邊緣裁切
   .sidebar.right {
-    padding: 2rem 1.5rem 2rem 1rem !important;
+    padding: 2.5rem 2rem 2rem 1rem !important;
     right: 0 !important;
     margin-right: 0 !important;
+    min-width: 240px !important;
   }
 
+  // 縮窄中間內文寬度，呈現第 3 張圖的舒適集中感
   .center {
-    max-width: 820px !important;
+    max-width: 680px !important;
     margin: 0 auto !important;
-    padding: 2rem 3rem !important;
+    padding: 2.5rem 2rem !important;
   }
 }
 
-// 5. 還原 Finder 側邊欄選單質感（深灰黑文字 + 橘色小箭頭/圖示 + 圓角灰底選取）
+// 5. 側邊欄選單：仿 macOS Finder「目前所在檔案變成較深灰色圓角底塊」
 [class*="explorer"] a {
   display: block;
-  color: var(--darkgray) !important; // Finder 選單文字是沉穩的深灰黑，才像原生 App！
+  color: var(--darkgray) !important;
   font-weight: 400 !important;
   font-size: 0.9rem !important;
-  padding: 5px 10px !important;
-  border-radius: 7px !important;
-  transition: background-color 0.12s ease;
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  margin-bottom: 2px;
+  transition: background-color 0.15s ease;
 }
 
+// 滑鼠經過的微淺灰
 [class*="explorer"] a:hover {
-  background-color: rgba(0, 0, 0, 0.06) !important; // Finder 經典圓角選取底色
+  background-color: rgba(0, 0, 0, 0.06) !important;
   text-decoration: none !important;
 }
 
-// Finder 資料夾展開箭頭與標題點綴為你指定的 RGB(255, 77, 0) 橘色
+// 【重點】目前正在瀏覽的檔案（active）：macOS Finder 經典較深灰色圓角高亮底塊！
+[class*="explorer"] a.active,
+[class*="explorer"] li.active > a,
+[class*="explorer"] a[aria-current="page"] {
+  background-color: rgba(0, 0, 0, 0.13) !important;
+  font-weight: 600 !important;
+  color: #000000 !important;
+}
+
+:root[saved-theme="dark"] [class*="explorer"] a.active,
+:root[saved-theme="dark"] [class*="explorer"] li.active > a {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+}
+
 [class*="explorer"] svg, .page-title a {
   color: rgb(255, 77, 0) !important;
 }
 
-// 6. 文章內文連結與右側目錄使用精準 RGB(255, 77, 0) 橘色（無底線，懸停才浮現）
+// 6. 100% 復刻第 3 張圖（Obsidian 閱讀模式）的內文、階層縮排線與斑馬紋表格
+article {
+  font-size: 16.5px !important;
+  line-height: 1.85 !important;
+  color: var(--darkgray) !important;
+}
+
+article h1, article h2 {
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  margin-top: 2rem !important;
+  margin-bottom: 1rem !important;
+}
+
+// 清單階層縮排垂直引導線（第 3 張圖的精緻細節）
+article ul {
+  padding-left: 1.4rem !important;
+}
+
+article ul ul {
+  border-left: 1.5px solid rgba(128, 128, 128, 0.22) !important;
+  margin-left: 0.35rem !important;
+  padding-left: 1.25rem !important;
+}
+
+article li {
+  margin-bottom: 0.55rem !important;
+}
+
+// 復刻第 3 張圖的「淺灰表頭 + 斑馬紋隔行變色 + 圓角細框表格」
+article table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: 1px solid #d1d1d6 !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  margin: 1.8rem 0 !important;
+  font-size: 15px !important;
+}
+
+article th {
+  background-color: #f2f2f7 !important;
+  color: #1d1d1f !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid #d1d1d6 !important;
+  border-right: 1px solid #e5e5ea !important;
+}
+
+article td {
+  text-align: center !important;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid #e5e5ea !important;
+  border-right: 1px solid #e5e5ea !important;
+}
+
+article th:last-child, article td:last-child {
+  border-right: none !important;
+}
+
+article tbody tr:nth-child(even) {
+  background-color: #fafafa !important; // 斑馬紋微灰底
+}
+
+article tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+// 7. 連結精準套用 RGB(255, 77, 0) 橘色
 article a, .toc a {
   color: rgb(255, 77, 0) !important;
   text-decoration: none !important;
@@ -107,17 +194,15 @@ article a:hover, .toc a:hover {
   text-decoration: underline !important;
 }
 
-// 7. 隱藏破壞畫面的 Graph View 線框
+// 8. 隱藏 Graph View 線框與美化捲軸
 .graph, [class*="graph"] {
   display: none !important;
 }
 
-// 8. macOS Spotlight 圓角搜尋框 & 隱形細捲軸
 button[class*="search"], .search-button {
   border-radius: 8px !important;
   border: 1px solid rgba(0, 0, 0, 0.08) !important;
   background-color: rgba(255, 255, 255, 0.85) !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
 }
 
 ::-webkit-scrollbar {
