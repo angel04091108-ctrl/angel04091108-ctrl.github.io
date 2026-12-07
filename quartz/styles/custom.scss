@@ -811,19 +811,30 @@ article ol ol {
 }
 
 // =========================================================
-// 【修復 Canvas 全螢幕】沒有左側邊欄時（如 .canvas 頁面），自動撐滿全螢幕
+// 【徹底修復 Canvas 滿版】只要頁面包含 Canvas 畫布，就解除 1000px 寬度限制
 // =========================================================
 @media all and (min-width: 1024px) {
-  #quartz-body:not(:has(.sidebar.left)) {
-    display: block !important;
-    grid-template-columns: 1fr !important;
+  #quartz-body:has([class*="canvas"]) {
+    display: flex !important;
     width: 100vw !important;
     height: 100vh !important;
   }
 
-  #quartz-body:not(:has(.sidebar.left)) > * {
-    width: 100% !important;
-    max-width: 100% !important;
+  // 把 Canvas 頁面裡空著的左右側邊欄隱藏，不佔空間
+  #quartz-body:has([class*="canvas"]) .sidebar {
+    display: none !important;
+  }
+
+  // 解除中間容器與所有內層元素的 1000px 限制，讓畫布真正滿版
+  #quartz-body:has([class*="canvas"]) .center,
+  #quartz-body:has([class*="canvas"]) .center > div,
+  #quartz-body:has([class*="canvas"]) .center > article,
+  #quartz-body:has([class*="canvas"]) .popover-hint {
+    max-width: 100vw !important;
+    width: 100vw !important;
     height: 100vh !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
   }
 }
