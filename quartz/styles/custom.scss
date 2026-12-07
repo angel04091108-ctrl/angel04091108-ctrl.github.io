@@ -2,63 +2,72 @@
 
 @use "./base.scss";
 // put your custom CSS here!
-// 1. 蘋果原生字體與柔和字距
+// 1. 蘋果原生系統字體與柔和字距
 :root, body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif !important;
   -webkit-font-smoothing: antialiased;
   line-height: 1.8 !important;
-  letter-spacing: 0.01em;
 }
 
-// 2. 亮色模式：純白畫布 + macOS 淺灰側邊欄 + Apple 備忘錄經典橘色
+// 2. 亮色模式：純白畫布 + macOS Finder 藍灰側邊欄 + 指定 RGB(255, 77, 0) 橘色
 :root[saved-theme="light"] {
   --light: #ffffff !important;
-  --lightgray: #f5f5f7 !important;
+  --lightgray: #eceef2 !important;   // 完全還原你參考圖 Finder 側邊欄的柔和冷灰藍底色
   --darkgray: #1d1d1f !important;
   --dark: #000000 !important;
-  --secondary: #e88900 !important;    // Apple 備忘錄經典暖橘色（白底高對比好讀）
-  --tertiary: #ff9500 !important;
+  --secondary: rgb(255, 77, 0) !important; // 你指定的精準國際橘 #ff4d00
+  --tertiary: rgb(255, 110, 40) !important;
   --gray: #86868b !important;
 }
 
-// 3. 深色模式：macOS 深炭灰 + Apple 暗黑模式亮橘色
+// 3. 深色模式
 :root[saved-theme="dark"] {
   --light: #1e1e1e !important;
-  --lightgray: #262629 !important;
+  --lightgray: #28282b !important;
   --darkgray: #e5e5ea !important;
   --dark: #ffffff !important;
-  --secondary: #ff9f0a !important;    // Apple 暗黑模式專屬暖橘色
-  --tertiary: #ffb340 !important;
+  --secondary: rgb(255, 85, 10) !important;
+  --tertiary: rgb(255, 120, 50) !important;
   --gray: #8e8e93 !important;
 }
 
-// 4. 解除外層寬度限制，讓左右兩欄完全貼齊螢幕最左與最右邊（像真正的桌面 App！）
+// 4. 左右兩欄貼齊螢幕最左與最右邊（全螢幕桌面 App 比例）
 @media all and (min-width: 1024px) {
   #quartz-body, .page, .page > #quartz-body {
     max-width: 100% !important;
     width: 100% !important;
     margin: 0 !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+    padding: 0 !important;
   }
 
   .sidebar.left {
     background-color: var(--lightgray) !important;
-    border-right: 1px solid rgba(128, 128, 128, 0.15) !important;
-    padding-left: 1.5rem !important;
-    padding-right: 1.2rem !important;
+    border-right: 1px solid rgba(0, 0, 0, 0.08) !important;
+    padding: 1.2rem 1rem !important;
     left: 0 !important;
     margin-left: 0 !important;
+    position: relative;
+  }
+
+  // 加上 macOS 靈魂：左上角「紅、黃、綠」三色視窗控制按鈕！
+  .sidebar.left::before {
+    content: "";
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #ff5f56; // 蘋果紅
+    box-shadow: 20px 0 0 #ffbd2e, 40px 0 0 #27c93f; // 蘋果黃 + 蘋果綠
+    margin-bottom: 1.2rem;
+    margin-left: 0.4rem;
   }
 
   .sidebar.right {
-    padding-right: 1.5rem !important;
-    padding-left: 1.2rem !important;
+    padding: 2rem 1.5rem 2rem 1rem !important;
     right: 0 !important;
     margin-right: 0 !important;
   }
 
-  // 中間文章區保留舒適留白
   .center {
     max-width: 820px !important;
     margin: 0 auto !important;
@@ -66,12 +75,51 @@
   }
 }
 
-// 5. 隱藏破壞畫面的 Graph View 線框
+// 5. 還原 Finder 側邊欄選單質感（深灰黑文字 + 橘色小箭頭/圖示 + 圓角灰底選取）
+[class*="explorer"] a {
+  display: block;
+  color: var(--darkgray) !important; // Finder 選單文字是沉穩的深灰黑，才像原生 App！
+  font-weight: 400 !important;
+  font-size: 0.9rem !important;
+  padding: 5px 10px !important;
+  border-radius: 7px !important;
+  transition: background-color 0.12s ease;
+}
+
+[class*="explorer"] a:hover {
+  background-color: rgba(0, 0, 0, 0.06) !important; // Finder 經典圓角選取底色
+  text-decoration: none !important;
+}
+
+// Finder 資料夾展開箭頭與標題點綴為你指定的 RGB(255, 77, 0) 橘色
+[class*="explorer"] svg, .page-title a {
+  color: rgb(255, 77, 0) !important;
+}
+
+// 6. 文章內文連結與右側目錄使用精準 RGB(255, 77, 0) 橘色（無底線，懸停才浮現）
+article a, .toc a {
+  color: rgb(255, 77, 0) !important;
+  text-decoration: none !important;
+  background-color: transparent !important;
+}
+
+article a:hover, .toc a:hover {
+  text-decoration: underline !important;
+}
+
+// 7. 隱藏破壞畫面的 Graph View 線框
 .graph, [class*="graph"] {
   display: none !important;
 }
 
-// 6. 隱形細捲軸（拿掉醜醜的 Windows 粗捲軸）
+// 8. macOS Spotlight 圓角搜尋框 & 隱形細捲軸
+button[class*="search"], .search-button {
+  border-radius: 8px !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -82,53 +130,4 @@
 }
 ::-webkit-scrollbar-track {
   background: transparent;
-}
-
-// 7. Apple 風格圓角卡片表格
-table {
-  width: 100%;
-  border-collapse: separate !important;
-  border-spacing: 0 !important;
-  border: 1px solid rgba(128, 128, 128, 0.2) !important;
-  border-radius: 12px !important;
-  overflow: hidden;
-  margin: 1.5rem 0 !important;
-}
-
-th {
-  background-color: var(--lightgray) !important;
-  font-weight: 600 !important;
-  padding: 12px 16px !important;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.2) !important;
-}
-
-td {
-  padding: 12px 16px !important;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.1) !important;
-}
-
-tr:last-child td {
-  border-bottom: none !important;
-}
-
-// 8. 搜尋框、選單與連結統一換成 Apple 橘色質感
-button[class*="search"], .search-button {
-  border-radius: 10px !important;
-  border: 1px solid rgba(128, 128, 128, 0.2) !important;
-  background-color: var(--light) !important;
-}
-
-[class*="explorer"] a, a.internal, a.external, .toc a {
-  color: var(--secondary) !important;
-}
-
-[class*="explorer"] a {
-  display: block;
-  padding: 5px 10px !important;
-  border-radius: 8px !important;
-  transition: background-color 0.15s ease;
-}
-
-[class*="explorer"] a:hover {
-  background-color: rgba(255, 149, 0, 0.12) !important; // 滑鼠移過帶有淡淡暖橘光暈
 }
