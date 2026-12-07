@@ -904,3 +904,43 @@ article blockquote table {
   width: 100% !important;
 }
 
+// =========================================================
+// 【最終完美修正】歸零 table 本身內距消除外白邊 + 修正第二列多餘圓弧
+// =========================================================
+
+// 1. 消除 table 本身的 padding，讓儲存格 100% 貼齊外框（徹底消滅圖 2 外白邊）
+article table {
+  padding: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+  margin: 1.2em 0 !important;
+}
+
+// 2. 拿掉 tbody 第一列（如「主要目的」）誤套的左上/右上圓弧（消除圖 1 多餘圓弧）
+article table tbody tr:first-child th:first-child,
+article table tbody tr:first-child td:first-child {
+  border-top-left-radius: 0 !important;
+}
+article table tbody tr:first-child th:last-child,
+article table tbody tr:first-child td:last-child {
+  border-top-right-radius: 0 !important;
+}
+
+// 3. 只保留最頂端表頭（thead）與最底端（last-child）的精準圓角
+article table thead tr:first-child th:first-child {
+  border-top-left-radius: 15px !important;
+}
+article table thead tr:first-child th:last-child {
+  border-top-right-radius: 15px !important;
+}
+article table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 15px !important;
+}
+article table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 15px !important;
+}
+
