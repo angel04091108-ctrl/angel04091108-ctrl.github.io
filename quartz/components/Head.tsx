@@ -119,7 +119,6 @@ export default (() => {
             return resource
           }
         })}
-        <script src="https://jsdelivr.net"></script>
         <script dangerouslySetInnerHTML={{__html: `
           document.addEventListener("nav", () => {
             document.querySelectorAll('pre[data-language="dataviewjs"], code.language-dataviewjs').forEach((block) => {
@@ -137,39 +136,49 @@ export default (() => {
                 return { label: c[0], x: parseFloat(c[1]), y: parseFloat(c[2]) };
               }).filter(p => !isNaN(p.x) && !isNaN(p.y));
               if (pts.length < 2) return;
+
               const n = pts.length, sX = pts.reduce((a, p) => a + p.x, 0), sY = pts.reduce((a, p) => a + p.y, 0);
               const sXY = pts.reduce((a, p) => a + p.x * p.y, 0), sXX = pts.reduce((a, p) => a + p.x * p.x, 0), sYY = pts.reduce((a, p) => a + p.y * p.y, 0);
               const m = (n * sXY - sX * sY) / (n * sXX - sX * sX), b = (sY - m * sX) / n;
               const r2 = Math.pow((n * sXY - sX * sY) / Math.sqrt((n * sXX - sX * sX) * (n * sYY - sY * sY)), 2);
-              const minX = Math.min(...pts.map(p => p.x)), maxX = Math.max(...pts.map(p => p.x));
+
+              const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+              const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+              const padX = (maxX - minX) * 0.15 || 1, padY = (maxY - minY) * 0.18 || 1;
+              const x0 = minX - padX, x1 = maxX + padX, y0 = minY - padY, y1 = maxY + padY;
+
+              const W = 560, H = 360, L = 68, R = 24, T = 44, B = 54;
+              const sx = x => L + ((x - x0) / (x1 - x0)) * (W - L - R);
+              const sy = y => H - B - ((y - y0) / (y1 - y0)) * (H - T - B);
+
+              let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;font-family:-apple-system,sans-serif">';
+              svg += '<circle cx="' + (W - 295) + '" cy="18" r="5" fill="#8da6b8"/><text x="' + (W - 285) + '" y="22" font-size="12.5" fill="#334155">實驗數據</text>';
+              svg += '<line x1="' + (W - 215) + '" y1="18" x2="' + (W - 195) + '" y2="18" stroke="#e29ca3" stroke-width="2.5"/><text x="' + (W - 188) + '" y="22" font-size="12.5" fill="#334155">y = ' + m.toFixed(3) + 'x + ' + b.toFixed(3) + ' (R² = ' + r2.toFixed(3) + ')</text>';
+
+              for (let i = 0; i <= 5; i++) {
+                const gx = L + (i / 5) * (W - L - R), gy = T + (i / 5) * (H - T - B);
+                const vx = x0 + (i / 5) * (x1 - x0), vy = y1 - (i / 5) * (y1 - y0);
+                svg += '<line x1="' + gx + '" y1="' + T + '" x2="' + gx + '" y2="' + (H - B) + '" stroke="#e2e8f0" stroke-width="1"/>';
+                svg += '<line x1="' + L + '" y1="' + gy + '" x2="' + (W - R) + '" y2="' + gy + '" stroke="#e2e8f0" stroke-width="1"/>';
+                svg += '<text x="' + gx + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11.5" fill="#64748b">' + Math.round(vx * 10) / 10 + '</text>';
+                svg += '<text x="' + (L - 10) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="11.5" fill="#64748b">' + Math.round(vy * 10) / 10 + '</text>';
+              }
+              svg += '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (H - B) + '" stroke="#94a3b8" stroke-width="1.3"/>';
+              svg += '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - R) + '" y2="' + (H - B) + '" stroke="#94a3b8" stroke-width="1.3"/>';
+              svg += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="14" fill="#334155">' + (h[1] || 'X 軸') + '</text>';
+              svg += '<text x="18" y="' + ((T + H - B) / 2) + '" text-anchor="middle" font-size="14" fill="#334155" transform="rotate(-90, 18, ' + ((T + H - B) / 2) + ')">' + (h[2] || 'Y 軸') + '</text>';
+
+              svg += '<line x1="' + sx(minX) + '" y1="' + sy(m * minX + b) + '" x2="' + sx(maxX) + '" y2="' + sy(m * maxX + b) + '" stroke="#e29ca3" stroke-width="2.5"/>';
+              pts.forEach(p => {
+                svg += '<circle cx="' + sx(p.x) + '" cy="' + sy(p.y) + '" r="5" fill="#8da6b8" stroke="#fff" stroke-width="1.5"><title>' + p.label + ': (' + p.x + ', ' + p.y + ')</title></circle>';
+              });
+              svg += '</svg>';
+
               const wrap = document.createElement('div');
-              wrap.style.cssText = 'max-width:600px;min-height:400px;margin:16px 0;padding:22px 26px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 1px 3px rgba(15,23,42,.04)';
-              const cvs = document.createElement('canvas'); wrap.appendChild(cvs);
-              pre.style.display = 'none'; pre.parentNode.insertBefore(wrap, pre);
-              const draw = () => {
-                if (typeof Chart === 'undefined') { setTimeout(draw, 100); return; }
-                new Chart(cvs, {
-                  type: 'scatter',
-                  data: {
-                    datasets: [
-                      { label: '實驗數據', data: pts, backgroundColor: 'rgba(141,166,184,0.92)', borderColor: '#fff', borderWidth: 1.5, pointRadius: 4.8, pointHoverRadius: 6.8 },
-                      { label: 'y = ' + m.toFixed(3) + 'x + ' + b.toFixed(3) + '  (R² = ' + r2.toFixed(3) + ')', data: [{ x: minX, y: m * minX + b }, { x: maxX, y: m * maxX + b }], type: 'line', borderColor: '#e29ca3', borderWidth: 2.3, fill: false, pointRadius: 0 }
-                    ]
-                  },
-                  options: {
-                    animation: false, aspectRatio: 1.4,
-                    plugins: {
-                      legend: { position: 'top', align: 'end', labels: { color: '#334155', usePointStyle: true, boxWidth: 8, padding: 18, font: { size: 14 } } },
-                      tooltip: { callbacks: { label: (c) => c.raw.label ? c.raw.label + ': (' + c.raw.x + ', ' + c.raw.y + ')' : '回歸預測: (' + c.raw.x + ', ' + c.raw.y.toFixed(3) + ')' } }
-                    },
-                    scales: {
-                      x: { grace: '10%', grid: { color: 'rgba(148,163,184,0.22)' }, border: { color: '#94a3b8', width: 1.3 }, ticks: { color: '#475569', font: { size: 13.5 } }, title: { display: true, text: h[1] || 'X 軸', color: '#334155', font: { size: 18 } } },
-                      y: { grace: '12%', grid: { color: 'rgba(148,163,184,0.22)' }, border: { color: '#94a3b8', width: 1.3 }, ticks: { color: '#475569', font: { size: 13.5 } }, title: { display: true, text: h[2] || 'Y 軸', color: '#334155', font: { size: 18 } } }
-                    }
-                  }
-                });
-              };
-              draw();
+              wrap.style.cssText = 'max-width:600px;margin:16px 0;padding:22px 26px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 1px 3px rgba(15,23,42,.04)';
+              wrap.innerHTML = svg;
+              pre.style.display = 'none';
+              pre.parentNode.insertBefore(wrap, pre);
             });
           });
         `}} />
