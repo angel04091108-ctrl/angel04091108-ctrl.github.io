@@ -886,15 +886,21 @@ article table tr:last-child td:last-child {
 }
 
 
-// 恢復表格本體 16px 圓角
-article table {
-  border-collapse: separate !important;
-  border-spacing: 0 !important;
-  border: 1px solid #cbd5e1 !important;
-  border-radius: 16px !important;
+// =========================================================
+// 【一舉兩得】把外層 Callout 卡片內距歸零，讓內部表格 100% 貼齊外框！
+// =========================================================
+article .callout,
+article blockquote {
+  padding: 0 !important;
   overflow: hidden !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
-  margin: 1.2em 0 !important;
+}
+
+// 讓表格本體零外距、無多餘邊框，完美貼合外層圓角框
+article .callout table,
+article blockquote table {
+  margin: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
   width: 100% !important;
 }
 
