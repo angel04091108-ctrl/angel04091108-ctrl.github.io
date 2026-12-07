@@ -714,3 +714,30 @@ body, h1, h2, h3, h4, h5, h6, p, li, a, th, td, span, button, input, .callout-ti
 code, pre, code * {
   font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace !important;
 }
+
+// =========================================================
+// 【修復】還原數學公式間距 + 放大流程圖卡片內文字級
+// =========================================================
+
+// 1. 排除 KaTeX 數學公式，避免中文字體覆蓋導致分數上下重疊壓縮
+.katex, .katex * {
+  font-family: KaTeX_Main, "Times New Roman", serif !important;
+  line-height: normal !important;
+}
+
+.katex-display {
+  margin: 1.4em 0 !important;
+  line-height: 1.6 !important;
+}
+
+// 2. 放大 Flow 流程圖卡片內的標題與說明文字
+.callout[data-callout="flow"] .callout-title {
+  font-size: 19px !important;
+  margin-bottom: 6px !important;
+}
+
+.callout[data-callout="flow"] .callout-content,
+.callout[data-callout="flow"] .callout-content p {
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+}
