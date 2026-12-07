@@ -1,8 +1,5 @@
 @use "./variables.scss" as *;
 
-// =========================================================
-// 一、網站全局骨架：macOS Finder 側邊欄 + 720px 黃金閱讀寬度 + RGB(255, 77, 0)
-// =========================================================
 :root, body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "PingFangTC-Regular", "Noto Sans TC", sans-serif !important;
   -webkit-font-smoothing: antialiased;
@@ -30,16 +27,27 @@
 }
 
 @media all and (min-width: 1024px) {
-  #quartz-body, .page, .page > #quartz-body {
+  html, body, .page, #quartz-body {
+    height: 100vh !important;
+    max-height: 100vh !important;
     max-width: 100vw !important;
     width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
+    overflow: hidden !important;
     box-sizing: border-box !important;
   }
 
-  #quartz-body {
-    grid-template-columns: 260px minmax(0, 1fr) 240px !important;
+  #quartz-body { grid-template-columns: 260px minmax(0, 1fr) 240px !important; }
+
+  .sidebar.left, .sidebar.right {
+    height: 100vh !important;
+    max-height: 100vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    position: relative !important;
+    top: 0 !important;
+    box-sizing: border-box !important;
   }
 
   .sidebar.left {
@@ -48,7 +56,6 @@
     background-color: var(--lightgray) !important;
     border-right: 1px solid rgba(0, 0, 0, 0.08) !important;
     padding: 1.2rem 1rem !important;
-    box-sizing: border-box !important;
   }
 
   .sidebar.left::before {
@@ -63,18 +70,20 @@
     margin-left: 0.4rem;
   }
 
-  .sidebar.right {
-    width: 240px !important;
-    min-width: 240px !important;
-    padding: 2.5rem 1.8rem 2rem 1rem !important;
+  .sidebar.right { width: 240px !important; min-width: 240px !important; padding: 2.5rem 1.8rem 2rem 1rem !important; }
+
+  .center {
+    max-width: 100% !important;
+    width: 100% !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 2.5rem 2rem !important;
     box-sizing: border-box !important;
   }
 
-  .center,
-  .center > article,
-  .center > div,
-  .popover-hint,
-  .page-header {
+  .center > article, .center > div, .center > footer, .popover-hint, .page-header {
     max-width: 1000px !important;
     width: 100% !important;
     margin-left: auto !important;
@@ -82,89 +91,49 @@
     box-sizing: border-box !important;
   }
 
-  .center {
-    padding: 2.5rem 2rem !important;
+  #quartz-body:has([class*="canvas"]) { display: flex !important; width: 100vw !important; height: 100vh !important; }
+  #quartz-body:has([class*="canvas"]) .sidebar { display: none !important; }
+  #quartz-body:has([class*="canvas"]) .center,
+  #quartz-body:has([class*="canvas"]) .center > div,
+  #quartz-body:has([class*="canvas"]) .center > article,
+  #quartz-body:has([class*="canvas"]) .popover-hint {
+    max-width: 100vw !important; width: 100vw !important; height: 100vh !important; padding: 0 !important; margin: 0 !important; overflow: hidden !important;
   }
 }
 
-[class*="explorer"] a {
-  display: block;
-  color: var(--darkgray) !important;
-  font-weight: 400 !important;
-  font-size: 0.9rem !important;
-  padding: 6px 10px !important;
-  border-radius: 8px !important;
-  margin-bottom: 2px;
-  transition: background-color 0.15s ease;
-}
-
-[class*="explorer"] a:hover {
-  background-color: rgba(0, 0, 0, 0.06) !important;
-  text-decoration: none !important;
-}
-
-[class*="explorer"] a.active,
-[class*="explorer"] li.active > a,
-[class*="explorer"] a[aria-current="page"],
-[class*="explorer"] [data-active="true"],
-.explorer-content ul li a.active {
-  background-color: rgba(0, 0, 0, 0.16) !important;
-  font-weight: 600 !important;
-  color: #000000 !important;
-}
-
-:root[saved-theme="dark"] [class*="explorer"] a.active,
-:root[saved-theme="dark"] [class*="explorer"] li.active > a,
-:root[saved-theme="dark"] [class*="explorer"] a[aria-current="page"],
-:root[saved-theme="dark"] [class*="explorer"] [data-active="true"] {
-  background-color: rgba(255, 255, 255, 0.22) !important;
-  color: #ffffff !important;
-}
-
-[class*="explorer"] svg, .page-title a {
-  color: rgb(255, 77, 0) !important;
-}
-
-article a, .toc a {
-  color: rgb(255, 77, 0) !important;
-  text-decoration: none !important;
-  background-color: transparent !important;
-}
-
-article a:hover, .toc a:hover {
-  text-decoration: underline !important;
-}
-
-.graph, [class*="graph"] {
-  display: none !important;
+[class*="explorer"] a { display: block; color: var(--darkgray) !important; font-weight: 400 !important; font-size: 0.9rem !important; padding: 6px 10px !important; border-radius: 8px !important; margin-bottom: 2px; transition: background-color 0.15s ease; }
+[class*="explorer"] a:hover { background-color: rgba(0, 0, 0, 0.06) !important; text-decoration: none !important; }
+[class*="explorer"] a.active, [class*="explorer"] li.active > a, [class*="explorer"] a[aria-current="page"], [class*="explorer"] [data-active="true"], .explorer-content ul li a.active { background-color: rgba(0, 0, 0, 0.16) !important; font-weight: 600 !important; color: #000000 !important; }
+:root[saved-theme="dark"] [class*="explorer"] a.active, :root[saved-theme="dark"] [class*="explorer"] li.active > a, :root[saved-theme="dark"] [class*="explorer"] a[aria-current="page"] { background-color: rgba(255, 255, 255, 0.22) !important; color: #ffffff !important; }
+[class*="explorer"] svg, .page-title a, article a, .toc a { color: rgb(255, 77, 0) !important; text-decoration: none !important; }
+article a:hover, .toc a:hover { text-decoration: underline !important; }
+.graph, [class*="graph"] { display: none !important; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.3); border-radius: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+// =========================================================
+// 二、全站統一 Apple Squircle 超橢圓曲線 (16px + superellipse(1.6))
+// =========================================================
+article table,
+article pre,
+article blockquote:not(:has(table)),
+article .callout:not(:has(table)),
+button[class*="search"],
+.search-button,
+article div[style*="border: 1px solid"] {
+  border-radius: 16px !important;
+  corner-shape: superellipse(1.6) !important;
 }
 
 button[class*="search"], .search-button {
-  border-radius: 8px !important;
   border: 1px solid rgba(0, 0, 0, 0.08) !important;
   background-color: rgba(255, 255, 255, 0.85) !important;
 }
 
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(128, 128, 128, 0.3);
-  border-radius: 10px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
 // =========================================================
-// 二、斑馬螢光筆 6 色高亮 & 清單階層輔助線
+// 三、斑馬螢光筆 6 色 & 清單實心灰點、灰數字、寬縮排輔助線
 // =========================================================
-article mark:not([data-highlight]) {
-  background-color: rgba(253, 242, 132, 1) !important;
-  border-radius: 3px;
-  padding: 0 2px;
-}
+article mark:not([data-highlight]) { background-color: rgba(253, 242, 132, 1) !important; border-radius: 3px; padding: 0 2px; }
 article mark[data-highlight="red"] { background-color: rgba(252, 185, 194, 0.6) !important; }
 article mark[data-highlight="orange"] { background-color: rgba(255, 169, 77, 0.5) !important; }
 article mark[data-highlight="yellow"] { background-color: rgba(253, 242, 132, 1) !important; }
@@ -172,49 +141,48 @@ article mark[data-highlight="green"] { background-color: rgba(227, 231, 102, 0.6
 article mark[data-highlight="blue"] { background-color: rgba(161, 215, 225, 0.6) !important; }
 article mark[data-highlight="purple"] { background-color: rgba(219, 193, 211, 0.6) !important; }
 
-article {
-  font-size: 16.5px !important;
-  line-height: 1.8 !important;
-  color: var(--darkgray) !important;
-}
+article { font-size: 16.5px !important; line-height: 1.8 !important; color: var(--darkgray) !important; }
+article li { margin-bottom: 0.5em !important; }
+article ul, article ul ul, article ul ul ul, article ol ul { list-style-type: disc !important; }
+article ul > li::marker, article ol > li::marker { color: #bdbdbd !important; }
+article > ul, article > ol { border-left: none !important; }
 
-article li {
-  margin-bottom: 0.5em !important;
-}
-
-article ul ul,
-article ol ul,
-article ul ol,
-article ol ol {
+article ul ul, article ol ul, article ul ol, article ol ol {
   margin-top: 0.5em !important;
   margin-bottom: 1.5em !important;
+  margin-left: -0.75em !important;
+  padding-left: 2.4em !important;
   border-left: 1px solid #d0d0d0 !important;
-  padding-left: 1.5em !important;
-  margin-left: 0.35em !important;
   padding-bottom: 0 !important;
 }
-
-article ul ul > li:last-child,
-article ol ul > li:last-child {
-  margin-bottom: 0 !important;
-  padding-bottom: 0 !important;
-}
-
-article li > table:last-child,
-article li > .callout[data-callout="table-left"]:last-child,
-article li > .callout[data-callout="table-left"]:last-child table {
-  margin-bottom: 0 !important;
-}
+article ul ul > li:last-child, article ol ul > li:last-child { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+article li > table:last-child, article li > .callout:last-child, article li > .callout:last-child table { margin-bottom: 0 !important; }
 
 // =========================================================
-// 三、Apple Squircle 圓角表格與 Table A/B/C
+// 四、單層 Apple Squircle 圓角表格 (Table A/B/C)
 // =========================================================
+article .callout[data-callout="table-left"],
+article .callout[data-callout="table-both"],
+article .callout:has(table),
+article blockquote:has(table),
+article .callout:has(table) > .callout-content,
+article .table-container {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+.callout[data-callout="table-left"] > .callout-title,
+.callout[data-callout="table-both"] > .callout-title { display: none !important; }
+
 article table {
   width: 100% !important;
+  padding: 0 !important;
   border-collapse: separate !important;
   border-spacing: 0 !important;
-  border-radius: 16px !important;
-  corner-shape: superellipse(1.6);
   border: 1px solid #cbd5e1 !important;
   overflow: hidden !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
@@ -222,40 +190,19 @@ article table {
   print-color-adjust: exact;
 }
 
-article th,
-article td {
+article th, article td {
   padding: 12px 18px !important;
   border: none !important;
   border-bottom: 1px solid #e2e8f0 !important;
   border-right: 1px solid #e2e8f0 !important;
   vertical-align: middle !important;
 }
-
-article table th:first-child,
-article table td:first-child {
-  padding-left: 20px !important;
-}
-
-article th:last-child,
-article td:last-child {
-  border-right: none !important;
-}
-
-article tbody tr:last-child td {
-  border-bottom: none !important;
-}
-
-article tbody tr:hover td {
-  background-color: #f8fafc !important;
-}
-
-:root[saved-theme="light"] article tbody tr td {
-  background-color: #ffffff !important;
-}
-
-:root[saved-theme="light"] article tbody tr:hover td:not(:first-child) {
-  background-color: #f8fafc !important;
-}
+article table th:first-child, article table td:first-child { padding-left: 20px !important; }
+article th:last-child, article td:last-child { border-right: none !important; }
+article tbody tr:last-child td { border-bottom: none !important; }
+article tbody tr:hover td { background-color: #f8fafc !important; }
+:root[saved-theme="light"] article tbody tr td { background-color: #ffffff !important; }
+:root[saved-theme="light"] article tbody tr:hover td:not(:first-child) { background-color: #f8fafc !important; }
 
 article table thead tr > th {
   background-color: #f1f5f9 !important;
@@ -263,32 +210,11 @@ article table thead tr > th {
   font-weight: 700 !important;
   border-bottom: 1px solid #cbd5e1 !important;
 }
-
-.callout[data-callout="table-left"],
-.callout[data-callout="table-both"] {
-  background-color: transparent !important;
-  border: none !important;
-  padding: 0 !important;
-  box-shadow: none !important;
-}
-
-.callout[data-callout="table-left"] > .callout-title,
-.callout[data-callout="table-both"] > .callout-title {
-  display: none !important;
-}
-
-.callout[data-callout="table-left"] > .callout-content,
-.callout[data-callout="table-both"] > .callout-content {
-  padding: 0 !important;
-  background-color: transparent !important;
-}
-
 .callout[data-callout="table-left"] table thead tr > th:not(:first-child) {
   background-color: transparent !important;
   font-weight: 400 !important;
   border-bottom: 1px solid #e2e8f0 !important;
 }
-
 .callout[data-callout="table-left"] table tr > th:first-child,
 .callout[data-callout="table-left"] table tr > td:first-child,
 .callout[data-callout="table-both"] table tr > th:first-child,
@@ -297,41 +223,31 @@ article table thead tr > th {
   color: #1e293b !important;
   font-weight: 700 !important;
   border-right: 1px solid #cbd5e1 !important;
+  white-space: nowrap !important;
+  width: 1% !important;
 }
-
 .callout[data-callout="table-left"] table tbody tr:hover > td:first-child,
-.callout[data-callout="table-both"] table tbody tr:hover > td:first-child {
-  background-color: #e2e8f0 !important;
-}
+.callout[data-callout="table-both"] table tbody tr:hover > td:first-child { background-color: #e2e8f0 !important; }
 
-:root[saved-theme="dark"] article table {
-  border-color: #475569 !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
-}
+article table tbody tr:first-child th:first-child, article table tbody tr:first-child td:first-child { border-top-left-radius: 0 !important; }
+article table tbody tr:first-child th:last-child, article table tbody tr:first-child td:last-child { border-top-right-radius: 0 !important; }
+article table thead tr:first-child th:first-child { border-top-left-radius: 15px !important; corner-shape: superellipse(1.6) !important; }
+article table thead tr:first-child th:last-child { border-top-right-radius: 15px !important; corner-shape: superellipse(1.6) !important; }
+article table tbody tr:last-child td:first-child { border-bottom-left-radius: 15px !important; corner-shape: superellipse(1.6) !important; }
+article table tbody tr:last-child td:last-child { border-bottom-right-radius: 15px !important; corner-shape: superellipse(1.6) !important; }
 
-:root[saved-theme="dark"] article th,
-:root[saved-theme="dark"] article td {
-  border-bottom-color: #334155 !important;
-  border-right-color: #334155 !important;
-}
-
+:root[saved-theme="dark"] article table { border-color: #475569 !important; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important; }
+:root[saved-theme="dark"] article th, :root[saved-theme="dark"] article td { border-bottom-color: #334155 !important; border-right-color: #334155 !important; }
 :root[saved-theme="dark"] article table thead tr > th,
 :root[saved-theme="dark"] .callout[data-callout="table-left"] table tr > th:first-child,
 :root[saved-theme="dark"] .callout[data-callout="table-left"] table tr > td:first-child,
 :root[saved-theme="dark"] .callout[data-callout="table-both"] table tr > th:first-child,
 :root[saved-theme="dark"] .callout[data-callout="table-both"] table tr > td:first-child {
-  background-color: #1e293b !important;
-  color: #f1f5f9 !important;
-  border-bottom-color: #475569 !important;
-  border-right-color: #475569 !important;
+  background-color: #1e293b !important; color: #f1f5f9 !important; border-bottom-color: #475569 !important; border-right-color: #475569 !important;
 }
-
-:root[saved-theme="dark"] article tbody tr:hover td {
-  background-color: #263147 !important;
-}
-
+:root[saved-theme="dark"] article tbody tr:hover td { background-color: #263147 !important; }
 // =========================================================
-// 四、Linux 目錄樹 [!directory-tree]（上半部）
+// 五、Linux 目錄樹 [!directory-tree]（上半部）
 // =========================================================
 .callout[data-callout="directory-tree"] {
   --tree-line: #94a3b8;
@@ -341,10 +257,6 @@ article table thead tr > th {
   --tree-personal-border: #159a91;
   --tree-personal-ink: #0f6b64;
   --tree-ink: #202124;
-  --tree-corner: 14px;
-  --tree-card-radius: 14px;
-  --tree-squircle: superellipse(1.6);
-
   background: transparent !important;
   border: 0 !important;
   padding: 0 !important;
@@ -364,11 +276,9 @@ article table thead tr > th {
   position: relative !important;
   display: grid !important;
   width: 100% !important;
-  max-width: 100% !important;
   grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
   grid-auto-rows: 62px !important;
   gap: 48px 0 !important;
-  margin: 0 auto !important;
   padding: 8px 2px 12px !important;
   box-sizing: border-box !important;
   overflow: visible !important;
@@ -393,12 +303,10 @@ article table thead tr > th {
   padding: 0 4px !important;
   background: var(--tree-node-bg, var(--tree-system-bg)) !important;
   border: 2px solid var(--tree-node-border, var(--tree-system-border)) !important;
-  border-radius: var(--tree-card-radius) !important;
-  corner-shape: var(--tree-squircle) !important;
+  border-radius: 16px !important;
+  corner-shape: superellipse(1.6) !important;
   font-size: clamp(15px, 2.8cqw, 23px) !important;
   font-weight: 500 !important;
-  text-align: center !important;
-  line-height: 1.2 !important;
   white-space: nowrap !important;
   color: var(--tree-node-ink, var(--tree-ink)) !important;
 }
@@ -415,7 +323,11 @@ article table thead tr > th {
   --tree-node-ink: var(--tree-personal-ink);
 }
 
-.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r1"] > .callout-title { grid-row: 1 !important; grid-column: 6 / 8 !important; font-size: clamp(22px, 4cqw, 32px) !important; }
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r1"] > .callout-title {
+  grid-row: 1 !important;
+  grid-column: 6 / 8 !important;
+  font-size: clamp(22px, 4cqw, 32px) !important;
+}
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r2"] > .callout-title { grid-row: 2 !important; }
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r3"] > .callout-title { grid-row: 3 !important; }
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r4"] > .callout-title { grid-row: 4 !important; }
@@ -428,61 +340,175 @@ article table thead tr > th {
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="c2"] > .callout-title { grid-column: 4 / 7 !important; }
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="c3"] > .callout-title { grid-column: 7 / 10 !important; }
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="c4"] > .callout-title { grid-column: 10 / 13 !important; }
-
 // =========================================================
-// 四、Linux 目錄樹 [!directory-tree]（下半部連線）
+// 五、Linux 目錄樹 [!directory-tree]（下半部連線）
 // =========================================================
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r1"] > .callout-title::after,
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="down"] > .callout-title::after {
-  content: "" !important; position: absolute !important; left: 50% !important; top: 100% !important; width: 2px !important; height: 26px !important; background: var(--tree-line) !important; transform: translateX(-50%) !important;
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 100% !important;
+  width: 2px !important;
+  height: 26px !important;
+  background: var(--tree-line) !important;
+  transform: translateX(-50%) !important;
 }
 
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r2c1"] > .callout-title::before {
-  content: "" !important; position: absolute !important; box-sizing: border-box !important; left: calc(50% - 1px) !important; bottom: 100% !important; width: calc(150% + 23px) !important; height: 26px !important; border-top: 2px solid var(--tree-line) !important; border-left: 2px solid var(--tree-line) !important; border-top-left-radius: var(--tree-corner) !important; corner-shape: var(--tree-squircle) !important; pointer-events: none !important;
+  content: "" !important;
+  position: absolute !important;
+  box-sizing: border-box !important;
+  left: calc(50% - 1px) !important;
+  bottom: 100% !important;
+  width: calc(150% + 23px) !important;
+  height: 26px !important;
+  border-top: 2px solid var(--tree-line) !important;
+  border-left: 2px solid var(--tree-line) !important;
+  border-top-left-radius: 16px !important;
+  corner-shape: superellipse(1.6) !important;
+  pointer-events: none !important;
 }
 
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r2c4"] > .callout-title::before {
-  content: "" !important; position: absolute !important; box-sizing: border-box !important; right: calc(50% - 1px) !important; bottom: 100% !important; width: calc(150% + 23px) !important; height: 26px !important; border-top: 2px solid var(--tree-line) !important; border-right: 2px solid var(--tree-line) !important; border-top-right-radius: var(--tree-corner) !important; corner-shape: var(--tree-squircle) !important; pointer-events: none !important;
+  content: "" !important;
+  position: absolute !important;
+  box-sizing: border-box !important;
+  right: calc(50% - 1px) !important;
+  bottom: 100% !important;
+  width: calc(150% + 23px) !important;
+  height: 26px !important;
+  border-top: 2px solid var(--tree-line) !important;
+  border-right: 2px solid var(--tree-line) !important;
+  border-top-right-radius: 16px !important;
+  corner-shape: superellipse(1.6) !important;
+  pointer-events: none !important;
 }
 
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r2c2"] > .callout-title::before,
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r2c3"] > .callout-title::before,
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="up"] > .callout-title::before {
-  content: "" !important; position: absolute !important; left: 50% !important; bottom: 100% !important; width: 2px !important; height: 24px !important; background: var(--tree-line) !important; transform: translateX(-50%) !important;
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 100% !important;
+  width: 2px !important;
+  height: 24px !important;
+  background: var(--tree-line) !important;
+  transform: translateX(-50%) !important;
 }
 
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="through"] > .callout-title::after {
-  content: "" !important; position: absolute !important; left: 50% !important; top: 100% !important; width: 2px !important; height: 50px !important; background: var(--tree-line) !important; transform: translateX(-50%) !important;
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 100% !important;
+  width: 2px !important;
+  height: 50px !important;
+  background: var(--tree-line) !important;
+  transform: translateX(-50%) !important;
 }
 
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="up-full"] > .callout-title::before {
-  content: "" !important; position: absolute !important; left: 50% !important; bottom: 100% !important; width: 2px !important; height: 50px !important; background: var(--tree-line) !important; transform: translateX(-50%) !important;
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 100% !important;
+  width: 2px !important;
+  height: 50px !important;
+  background: var(--tree-line) !important;
+  transform: translateX(-50%) !important;
 }
 
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="arc-left"] > .callout-title::before {
-  content: "" !important; position: absolute !important; box-sizing: border-box !important; left: calc(50% - 1px) !important; bottom: 100% !important; width: calc(100% + 14px) !important; height: 26px !important; border-top: 2px solid var(--tree-line) !important; border-left: 2px solid var(--tree-line) !important; border-top-left-radius: var(--tree-corner) !important; corner-shape: var(--tree-squircle) !important; pointer-events: none !important;
+  content: "" !important;
+  position: absolute !important;
+  box-sizing: border-box !important;
+  left: calc(50% - 1px) !important;
+  bottom: 100% !important;
+  width: calc(100% + 14px) !important;
+  height: 26px !important;
+  border-top: 2px solid var(--tree-line) !important;
+  border-left: 2px solid var(--tree-line) !important;
+  border-top-left-radius: 16px !important;
+  corner-shape: superellipse(1.6) !important;
+  pointer-events: none !important;
 }
 
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="arc-right"] > .callout-title::before {
-  content: "" !important; position: absolute !important; box-sizing: border-box !important; right: calc(50% - 1px) !important; bottom: 100% !important; width: calc(100% + 14px) !important; height: 26px !important; border-top: 2px solid var(--tree-line) !important; border-right: 2px solid var(--tree-line) !important; border-top-right-radius: var(--tree-corner) !important; corner-shape: var(--tree-squircle) !important; pointer-events: none !important;
+  content: "" !important;
+  position: absolute !important;
+  box-sizing: border-box !important;
+  right: calc(50% - 1px) !important;
+  bottom: 100% !important;
+  width: calc(100% + 14px) !important;
+  height: 26px !important;
+  border-top: 2px solid var(--tree-line) !important;
+  border-right: 2px solid var(--tree-line) !important;
+  border-top-right-radius: 16px !important;
+  corner-shape: superellipse(1.6) !important;
+  pointer-events: none !important;
 }
 
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="s-left"] > .callout-title::after {
-  content: "" !important; position: absolute !important; box-sizing: border-box !important; left: calc(100% + 7px) !important; bottom: calc(100% + 24px) !important; width: calc(50% + 5px) !important; height: 25px !important; border-bottom: 2px solid var(--tree-line) !important; border-right: 2px solid var(--tree-line) !important; border-bottom-right-radius: var(--tree-corner) !important; corner-shape: var(--tree-squircle) !important; pointer-events: none !important;
+  content: "" !important;
+  position: absolute !important;
+  box-sizing: border-box !important;
+  left: calc(100% + 7px) !important;
+  bottom: calc(100% + 24px) !important;
+  width: calc(50% + 5px) !important;
+  height: 25px !important;
+  border-bottom: 2px solid var(--tree-line) !important;
+  border-right: 2px solid var(--tree-line) !important;
+  border-bottom-right-radius: 16px !important;
+  corner-shape: superellipse(1.6) !important;
+  pointer-events: none !important;
 }
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="s-left"] > .callout-title::before {
-  content: "" !important; position: absolute !important; box-sizing: border-box !important; left: calc(50% - 1px) !important; bottom: 100% !important; width: calc(50% + 9px) !important; height: 26px !important; border-top: 2px solid var(--tree-line) !important; border-left: 2px solid var(--tree-line) !important; border-top-left-radius: var(--tree-corner) !important; corner-shape: var(--tree-squircle) !important; pointer-events: none !important;
+  content: "" !important;
+  position: absolute !important;
+  box-sizing: border-box !important;
+  left: calc(50% - 1px) !important;
+  bottom: 100% !important;
+  width: calc(50% + 9px) !important;
+  height: 26px !important;
+  border-top: 2px solid var(--tree-line) !important;
+  border-left: 2px solid var(--tree-line) !important;
+  border-top-left-radius: 16px !important;
+  corner-shape: superellipse(1.6) !important;
+  pointer-events: none !important;
 }
 
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="s-right"] > .callout-title::after {
-  content: "" !important; position: absolute !important; box-sizing: border-box !important; right: calc(100% + 7px) !important; bottom: calc(100% + 24px) !important; width: calc(50% + 5px) !important; height: 25px !important; border-bottom: 2px solid var(--tree-line) !important; border-left: 2px solid var(--tree-line) !important; border-bottom-left-radius: var(--tree-corner) !important; corner-shape: var(--tree-squircle) !important; pointer-events: none !important;
+  content: "" !important;
+  position: absolute !important;
+  box-sizing: border-box !important;
+  right: calc(100% + 7px) !important;
+  bottom: calc(100% + 24px) !important;
+  width: calc(50% + 5px) !important;
+  height: 25px !important;
+  border-bottom: 2px solid var(--tree-line) !important;
+  border-left: 2px solid var(--tree-line) !important;
+  border-bottom-left-radius: 16px !important;
+  corner-shape: superellipse(1.6) !important;
+  pointer-events: none !important;
 }
 .callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="s-right"] > .callout-title::before {
-  content: "" !important; position: absolute !important; box-sizing: border-box !important; right: calc(50% - 1px) !important; bottom: 100% !important; width: calc(50% + 9px) !important; height: 26px !important; border-top: 2px solid var(--tree-line) !important; border-right: 2px solid var(--tree-line) !important; border-top-right-radius: var(--tree-corner) !important; corner-shape: var(--tree-squircle) !important; pointer-events: none !important;
+  content: "" !important;
+  position: absolute !important;
+  box-sizing: border-box !important;
+  right: calc(50% - 1px) !important;
+  bottom: 100% !important;
+  width: calc(50% + 9px) !important;
+  height: 26px !important;
+  border-top: 2px solid var(--tree-line) !important;
+  border-right: 2px solid var(--tree-line) !important;
+  border-top-right-radius: 16px !important;
+  corner-shape: superellipse(1.6) !important;
+  pointer-events: none !important;
 }
-
 // =========================================================
-// 五、你的 Obsidian CSS 移植：Flow 流程圖卡片 [!flow]
+// 六、Flow 流程圖卡片 [!flow]（統一 16px Apple 超橢圓曲線）
 // =========================================================
 .callout[data-callout="flow"] {
   width: 100% !important;
@@ -579,14 +605,8 @@ article table thead tr > th {
 .callout[data-callout="flow-row"] .callout[data-callout="flow"] { margin: 0 !important; width: 100% !important; }
 .callout[data-callout="flow-row"] .callout[data-callout="flow"]::after { display: none !important; }
 
-.callout[data-callout="flow"][data-callout-metadata*="outline"] {
-  background-color: #ffffff !important;
-  border: 1px solid #d2d2d7 !important;
-}
-.callout[data-callout="flow"][data-callout-metadata*="outline"]:hover {
-  background-color: #f5f5f7 !important;
-  border-color: #aeaeb2 !important;
-}
+.callout[data-callout="flow"][data-callout-metadata*="outline"] { background-color: #ffffff !important; border: 1px solid #d2d2d7 !important; }
+.callout[data-callout="flow"][data-callout-metadata*="outline"]:hover { background-color: #f5f5f7 !important; border-color: #aeaeb2 !important; }
 
 .callout[data-callout="flow"][data-callout-metadata*="blue"] { background-color: #eaf2f8 !important; border-color: rgba(27, 79, 114, 0.14) !important; }
 .callout[data-callout="flow"][data-callout-metadata*="blue"]:hover { background-color: #d4e6f1 !important; }
@@ -641,7 +661,7 @@ article table thead tr > th {
 .callout[data-callout="flow"][data-callout-metadata*="box"] {
   background-color: #ffffff !important;
   border: 1px solid #d2d2d7 !important;
-  border-radius: 22px !important;
+  border-radius: 16px !important;
   corner-shape: superellipse(1.6) !important;
   padding: 18px 20px !important;
   margin: 0 0 18px 0 !important;
@@ -676,344 +696,3 @@ article table thead tr > th {
   font-size: 1.35em !important;
   font-weight: 700 !important;
 }
-
-// =========================================================
-// 【最新微調】中間 1000px 寬度 + 所有清單點點與數字改為實心淺灰色
-// =========================================================
-
-// 1. 中間閱讀區寬度改為 1100px
-@media all and (min-width: 1024px) {
-  .center,
-  .center > article,
-  .center > div,
-  .popover-hint,
-  .page-header {
-    max-width: 1100px !important;
-    width: 100% !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    box-sizing: border-box !important;
-  }
-}
-
-// 2. 所有層級的無序清單（第一層、第二層、第三層）全部改成「實心圓點」
-article ul,
-article ul ul,
-article ul ul ul,
-article ol ul {
-  list-style-type: disc !important;
-}
-
-// 3. 所有清單的實心點點與有序清單數字，統一改成柔和灰色 (#bdbdbd)
-article ul > li::marker,
-article ol > li::marker {
-  color: #bdbdbd !important;
-}
-
-// =========================================================
-// 【精準微調】修復表格雙層外框 + 灰線精準對齊在 1. 正下方
-// =========================================================
-
-// 1. 消除 Quartz v5 表格外層多餘的方框 (.table-container)，還原第 2 張圖圓角單框
-article .table-container {
-  border: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  background: transparent !important;
-  overflow: visible !important;
-  width: 100% !important;
-}
-
-// 讓雙向表頭表格的第一欄標題保持單行不折行（像第 1 張圖寬度充裕時的優雅比例）
-.callout[data-callout="table-left"] table tr > th:first-child,
-.callout[data-callout="table-left"] table tr > td:first-child,
-.callout[data-callout="table-both"] table tr > th:first-child,
-.callout[data-callout="table-both"] table tr > td:first-child {
-  white-space: nowrap !important;
-  width: 1% !important;
-}
-
-// 2. 修正清單階層輔助線位置：將灰線往左移至「1.」正下方（還原第 4 張圖對齊效果）
-article ul ul,
-article ol ul,
-article ul ol,
-article ol ol {
-  margin-left: -0.85em !important;
-  padding-left: 1.85em !important;
-  border-left: 1px solid #d0d0d0 !important;
-}
-
-// 隱藏任何外層多餘的垂直線條，只保留子清單正下方的那一條
-article > ul,
-article > ol {
-  border-left: none !important;
-}
-
-// =========================================================
-// 【微調】拉寬多層級清單縮排間距，讓垂直輔助線之間更舒展不擁擠
-// =========================================================
-article ul ul,
-article ol ul,
-article ul ol,
-article ol ol {
-  margin-left: -0.75em !important;  // 保持灰線精準對齊在上一層數字/圓點下方
-  padding-left: 2.4em !important;   // 大幅拉寬線條到下一層文字的距離（不擁擠）
-  border-left: 1px solid #d0d0d0 !important;
-}
-
-// =========================================================
-// 【三欄獨立滾動】鎖定左右兩側欄，讓左、中、右各自擁有獨立滾動軸
-// =========================================================
-@media all and (min-width: 1024px) {
-  // 1. 鎖定整個瀏覽器視窗高度，禁止最外層整頁一起捲動
-  html, body, .page, #quartz-body {
-    height: 100vh !important;
-    max-height: 100vh !important;
-    overflow: hidden !important;
-  }
-
-  // 2. 左側邊欄與右側目錄欄：固定在原地，內容過長時各自獨立滾動
-  .sidebar.left,
-  .sidebar.right {
-    height: 100vh !important;
-    max-height: 100vh !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-    position: relative !important;
-    top: 0 !important;
-  }
-
-  // 3. 中間主畫面容器撐滿中間欄位（讓中間滾動軸貼齊右側欄邊界，不懸空）
-  .center {
-    max-width: 100% !important;
-    width: 100% !important;
-    height: 100vh !important;
-    max-height: 100vh !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-    padding: 2.5rem 2rem !important;
-    box-sizing: border-box !important;
-  }
-
-  // 4. 維持中間文章內容在 1000px 黃金寬度並水平置中
-  .center > article,
-  .center > div,
-  .center > footer,
-  .popover-hint,
-  .page-header {
-    max-width: 1000px !important;
-    width: 100% !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    box-sizing: border-box !important;
-  }
-}
-
-// =========================================================
-// 【徹底修復 Canvas 滿版】只要頁面包含 Canvas 畫布，就解除 1000px 寬度限制
-// =========================================================
-@media all and (min-width: 1024px) {
-  #quartz-body:has([class*="canvas"]) {
-    display: flex !important;
-    width: 100vw !important;
-    height: 100vh !important;
-  }
-
-  // 把 Canvas 頁面裡空著的左右側邊欄隱藏，不佔空間
-  #quartz-body:has([class*="canvas"]) .sidebar {
-    display: none !important;
-  }
-
-  // 解除中間容器與所有內層元素的 1000px 限制，讓畫布真正滿版
-  #quartz-body:has([class*="canvas"]) .center,
-  #quartz-body:has([class*="canvas"]) .center > div,
-  #quartz-body:has([class*="canvas"]) .center > article,
-  #quartz-body:has([class*="canvas"]) .popover-hint {
-    max-width: 100vw !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    overflow: hidden !important;
-  }
-}
-
-// =========================================================
-// 【徹底解決】消除 Callout 外框，還原單層 Apple 圓角表格
-// =========================================================
-
-// 1. 讓包住表格的 .callout 與所有父層容器徹底透明、零內距、零邊框
-article .callout:has(table),
-article .callout:has(table) > .callout-content,
-article .callout:has(table) .table-container,
-article .table-container {
-  background: transparent !important;
-  background-color: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  border-radius: 0 !important;
-  overflow: visible !important;
-}
-
-// 2. 強制表格本體擁有 16px Apple 圓角與細框，且內容不溢出破壞圓角
-article table {
-  border-collapse: separate !important;
-  border-spacing: 0 !important;
-  border: 1px solid #cbd5e1 !important;
-  border-radius: 16px !important;
-  overflow: hidden !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
-  margin: 1.2em 0 !important;
-}
-
-// 3. 雙重保險：強制表格四個角落的儲存格一起切出圓角
-article table tr:first-child th:first-child,
-article table tr:first-child td:first-child {
-  border-top-left-radius: 15px !important;
-}
-article table tr:first-child th:last-child,
-article table tr:first-child td:last-child {
-  border-top-right-radius: 15px !important;
-}
-article table tr:last-child td:first-child {
-  border-bottom-left-radius: 15px !important;
-}
-article table tr:last-child td:last-child {
-  border-bottom-right-radius: 15px !important;
-}
-
-
-// =========================================================
-// 【一舉兩得】把外層 Callout 卡片內距歸零，讓內部表格 100% 貼齊外框！
-// =========================================================
-article .callout,
-article blockquote {
-  padding: 0 !important;
-  overflow: hidden !important;
-}
-
-// 讓表格本體零外距、無多餘邊框，完美貼合外層圓角框
-article .callout table,
-article blockquote table {
-  margin: 0 !important;
-  border: none !important;
-  box-shadow: none !important;
-  width: 100% !important;
-}
-
-// =========================================================
-// 【最終完美修正】歸零 table 本身內距消除外白邊 + 修正第二列多餘圓弧
-// =========================================================
-
-// 1. 消除 table 本身的 padding，讓儲存格 100% 貼齊外框（徹底消滅圖 2 外白邊）
-article table {
-  padding: 0 !important;
-  border-collapse: separate !important;
-  border-spacing: 0 !important;
-  border: 1px solid #cbd5e1 !important;
-  border-radius: 16px !important;
-  overflow: hidden !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
-  margin: 1.2em 0 !important;
-}
-
-// 2. 拿掉 tbody 第一列（如「主要目的」）誤套的左上/右上圓弧（消除圖 1 多餘圓弧）
-article table tbody tr:first-child th:first-child,
-article table tbody tr:first-child td:first-child {
-  border-top-left-radius: 0 !important;
-}
-article table tbody tr:first-child th:last-child,
-article table tbody tr:first-child td:last-child {
-  border-top-right-radius: 0 !important;
-}
-
-// 3. 只保留最頂端表頭（thead）與最底端（last-child）的精準圓角
-article table thead tr:first-child th:first-child {
-  border-top-left-radius: 15px !important;
-}
-article table thead tr:first-child th:last-child {
-  border-top-right-radius: 15px !important;
-}
-article table tbody tr:last-child td:first-child {
-  border-bottom-left-radius: 15px !important;
-}
-article table tbody tr:last-child td:last-child {
-  border-bottom-right-radius: 15px !important;
-}
-
-// =========================================================
-// 【終極統一】還原原始表格 CSS + 全站統一 Apple Squircle 超橢圓弧度
-// =========================================================
-
-// 1. 全站所有有框的元件（搜尋框、程式碼框、提示框、散佈圖卡片）統一套用 Apple 同款超橢圓弧度
-article pre,
-article blockquote:not(:has(table)),
-article .callout:not(:has(table)),
-button[class*="search"],
-.search-button,
-article div[style*="border: 1px solid"] {
-  border-radius: 16px !important;
-  corner-shape: superellipse(1.6) !important;
-}
-
-// 2. 徹底剝除包住表格的外層容器（.callout / blockquote / .table-container）所有框線與內距
-article .callout[data-callout="table-left"],
-article .callout[data-callout="table-both"],
-article .callout:has(table),
-article blockquote:has(table),
-article .callout:has(table) > .callout-content,
-article .table-container {
-  background: transparent !important;
-  background-color: transparent !important;
-  border: none !important;
-  padding: 0 !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
-  overflow: visible !important;
-}
-
-// 3. 100% 還原你原始檔案 的表格本體與 Apple Squircle 圓弧
-article table {
-  width: 100% !important;
-  padding: 0 !important;
-  border-collapse: separate !important;
-  border-spacing: 0 !important;
-  border-radius: 16px !important;
-  corner-shape: superellipse(1.6) !important;
-  border: 1px solid #cbd5e1 !important;
-  overflow: hidden !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
-  margin: 1.2em 0 !important;
-  print-color-adjust: exact;
-}
-
-// 4. 清除內容第一列（如「主要目的」）誤套的圓弧，只保留最外層四個頂點的 Apple 圓弧
-article table tbody tr:first-child th:first-child,
-article table tbody tr:first-child td:first-child {
-  border-top-left-radius: 0 !important;
-}
-article table tbody tr:first-child th:last-child,
-article table tbody tr:first-child td:last-child {
-  border-top-right-radius: 0 !important;
-}
-
-article table thead tr:first-child th:first-child {
-  border-top-left-radius: 15px !important;
-  corner-shape: superellipse(1.6) !important;
-}
-article table thead tr:first-child th:last-child {
-  border-top-right-radius: 15px !important;
-  corner-shape: superellipse(1.6) !important;
-}
-article table tbody tr:last-child td:first-child {
-  border-bottom-left-radius: 15px !important;
-  corner-shape: superellipse(1.6) !important;
-}
-article table tbody tr:last-child td:last-child {
-  border-bottom-right-radius: 15px !important;
-  corner-shape: superellipse(1.6) !important;
-}
-
