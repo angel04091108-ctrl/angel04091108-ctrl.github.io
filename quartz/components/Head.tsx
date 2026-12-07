@@ -121,6 +121,14 @@ export default (() => {
         })}
         <script dangerouslySetInnerHTML={{__html: `
           document.addEventListener("nav", () => {
+            document.querySelectorAll('article table').forEach((tbl) => {
+              let parent = tbl.parentElement;
+              while (parent && parent.tagName !== 'ARTICLE' && parent.tagName !== 'LI') {
+                parent.style.cssText += 'border:none !important; padding:0 !important; background:transparent !important; box-shadow:none !important;';
+                parent = parent.parentElement;
+              }
+            });
+
             document.querySelectorAll('pre[data-language="dataviewjs"], code.language-dataviewjs').forEach((block) => {
               const pre = block.tagName === 'PRE' ? block : block.closest('pre');
               if (!pre || pre.dataset.rendered) return;

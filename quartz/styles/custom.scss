@@ -886,22 +886,15 @@ article table tr:last-child td:last-child {
 }
 
 
-// =========================================================
-// 【終極精準鎖定】直接鎖定 <table> 的第一層與第二層父元素，削平所有外框與內距
-// =========================================================
-article *:has(> table),
-article *:has(> * > table) {
-  border: none !important;
-  outline: none !important;
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  border-radius: 0 !important;
-}
-
-// 確保表格本體保有優雅的上下間距與圓角
+// 恢復表格本體 16px 圓角
 article table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
   margin: 1.2em 0 !important;
   width: 100% !important;
 }
+
