@@ -121,6 +121,15 @@ export default (() => {
         })}
         <script dangerouslySetInnerHTML={{__html: `
           document.addEventListener("nav", () => {
+            document.querySelectorAll('.katex-display .mtable').forEach((tbl) => {
+              if (tbl.dataset.spaced) return;
+              tbl.dataset.spaced = "true";
+              tbl.querySelectorAll('.vlist, .vlist > span, .pstrut').forEach((el) => {
+                if (el.style.top) el.style.top = (parseFloat(el.style.top) * 1.35) + 'em';
+                if (el.style.height) el.style.height = (parseFloat(el.style.height) * 1.35) + 'em';
+              });
+            });
+
             document.querySelectorAll('pre[data-language="dataviewjs"], code.language-dataviewjs').forEach((block) => {
               const pre = block.tagName === 'PRE' ? block : block.closest('pre');
               if (!pre || pre.dataset.rendered) return;
