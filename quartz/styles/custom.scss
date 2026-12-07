@@ -840,47 +840,21 @@ article ol ol {
 }
 
 // =========================================================
-// 【徹底解決】消除 Callout 外框，還原單層 Apple 圓角表格
+// 【終極精準鎖定】直接鎖定 <table> 的第一層與第二層父元素，削平所有外框與內距
 // =========================================================
-
-// 1. 讓包住表格的 .callout 與所有父層容器徹底透明、零內距、零邊框
-article .callout:has(table),
-article .callout:has(table) > .callout-content,
-article .callout:has(table) .table-container,
-article .table-container {
+article *:has(> table),
+article *:has(> * > table) {
+  border: none !important;
+  outline: none !important;
   background: transparent !important;
   background-color: transparent !important;
-  border: none !important;
   box-shadow: none !important;
   padding: 0 !important;
-  margin: 0 !important;
   border-radius: 0 !important;
-  overflow: visible !important;
 }
 
-// 2. 強制表格本體擁有 16px Apple 圓角與細框，且內容不溢出破壞圓角
+// 確保表格本體保有優雅的上下間距與圓角
 article table {
-  border-collapse: separate !important;
-  border-spacing: 0 !important;
-  border: 1px solid #cbd5e1 !important;
-  border-radius: 16px !important;
-  overflow: hidden !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
   margin: 1.2em 0 !important;
-}
-
-// 3. 雙重保險：強制表格四個角落的儲存格一起切出圓角
-article table tr:first-child th:first-child,
-article table tr:first-child td:first-child {
-  border-top-left-radius: 15px !important;
-}
-article table tr:first-child th:last-child,
-article table tr:first-child td:last-child {
-  border-top-right-radius: 15px !important;
-}
-article table tr:last-child td:first-child {
-  border-bottom-left-radius: 15px !important;
-}
-article table tr:last-child td:last-child {
-  border-bottom-right-radius: 15px !important;
+  width: 100% !important;
 }
