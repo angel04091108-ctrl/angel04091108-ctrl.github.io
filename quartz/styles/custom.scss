@@ -681,14 +681,14 @@ article table thead tr > th {
 // 【最新微調】中間 1000px 寬度 + 所有清單點點與數字改為實心淺灰色
 // =========================================================
 
-// 1. 中間閱讀區寬度改為 1000px
+// 1. 中間閱讀區寬度改為 1100px
 @media all and (min-width: 1024px) {
   .center,
   .center > article,
   .center > div,
   .popover-hint,
   .page-header {
-    max-width: 1000px !important;
+    max-width: 1100px !important;
     width: 100% !important;
     margin-left: auto !important;
     margin-right: auto !important;
@@ -751,22 +751,13 @@ article > ol {
 }
 
 // =========================================================
-// 【終極暴力法】任何包住 table 的外層容器，全部強制透明無框、零內距
+// 【微調】拉寬多層級清單縮排間距，讓垂直輔助線之間更舒展不擁擠
 // =========================================================
-article blockquote:has(table),
-article div:has(> table),
-article div:has(> .table-container),
-article blockquote {
-  border: none !important;
-  outline: none !important;
-  background: transparent !important;
-  background-color: transparent !important;
-  padding: 0 !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
-}
-
-// 確保表格本身緊貼上下邊緣，不留多餘空白
-article table {
-  margin: 0 !important;
+article ul ul,
+article ol ul,
+article ul ol,
+article ol ol {
+  margin-left: -0.75em !important;  // 保持灰線精準對齊在上一層數字/圓點下方
+  padding-left: 2.4em !important;   // 大幅拉寬線條到下一層文字的距離（不擁擠）
+  border-left: 1px solid #d0d0d0 !important;
 }
