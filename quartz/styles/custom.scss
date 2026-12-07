@@ -1,7 +1,5 @@
 @use "./variables.scss" as *;
 
-@use "./base.scss";
-// put your custom CSS here!
 // 1. 蘋果原生系統字體與 Obsidian 閱讀模式舒適字級
 :root, body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif !important;
@@ -30,13 +28,20 @@
   --gray: #8e8e93 !important;
 }
 
-// 4. 版面配置：左側貼邊、右側留足空間不裁切、中間內文縮窄至黃金閱讀寬度 (680px)
+// 4. 版面配置：左側貼邊、右側留足空間不裁切、中間內文強制縮窄至 540px
 @media all and (min-width: 1024px) {
   #quartz-body, .page, .page > #quartz-body {
     max-width: 100% !important;
     width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
+  }
+
+  // 直接鎖定 Quartz v5 三欄 Grid 比例，避免中間欄位被撐開
+  #quartz-body {
+    display: grid !important;
+    grid-template-columns: 280px minmax(0, 580px) 240px !important;
+    justify-content: space-between !important;
   }
 
   .sidebar.left {
@@ -68,11 +73,20 @@
     min-width: 240px !important;
   }
 
-  // 縮窄中間內文寬度，呈現第 3 張圖的舒適集中感
+  // 強制縮窄中間內文寬度至 540px，呈現第 3 張圖的舒適集中感
+  .center,
+  .center > article,
+  .center > div,
+  .popover-hint,
+  .page-header {
+    max-width: 540px !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
   .center {
-    max-width: 680px !important;
-    margin: 0 auto !important;
-    padding: 2.5rem 2rem !important;
+    padding: 2.5rem 1.5rem !important;
   }
 }
 
@@ -94,18 +108,22 @@
   text-decoration: none !important;
 }
 
-// 【重點】目前正在瀏覽的檔案（active）：macOS Finder 經典較深灰色圓角高亮底塊！
+// 【重點】目前正在瀏覽的檔案：macOS Finder 經典較深灰色圓角高亮底塊
 [class*="explorer"] a.active,
 [class*="explorer"] li.active > a,
-[class*="explorer"] a[aria-current="page"] {
-  background-color: rgba(0, 0, 0, 0.13) !important;
+[class*="explorer"] a[aria-current="page"],
+[class*="explorer"] [data-active="true"],
+.explorer-content ul li a.active {
+  background-color: rgba(0, 0, 0, 0.16) !important;
   font-weight: 600 !important;
   color: #000000 !important;
 }
 
 :root[saved-theme="dark"] [class*="explorer"] a.active,
-:root[saved-theme="dark"] [class*="explorer"] li.active > a {
-  background-color: rgba(255, 255, 255, 0.18) !important;
+:root[saved-theme="dark"] [class*="explorer"] li.active > a,
+:root[saved-theme="dark"] [class*="explorer"] a[aria-current="page"],
+:root[saved-theme="dark"] [class*="explorer"] [data-active="true"] {
+  background-color: rgba(255, 255, 255, 0.22) !important;
   color: #ffffff !important;
 }
 
@@ -176,7 +194,7 @@ article th:last-child, article td:last-child {
 }
 
 article tbody tr:nth-child(even) {
-  background-color: #fafafa !important; // 斑馬紋微灰底
+  background-color: #fafafa !important;
 }
 
 article tbody tr:last-child td {
