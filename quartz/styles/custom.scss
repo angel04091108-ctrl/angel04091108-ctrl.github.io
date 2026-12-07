@@ -751,16 +751,22 @@ article > ol {
 }
 
 // =========================================================
-// 【徹底消除】包住 table-left / table-both 的外層 blockquote 框線
+// 【終極暴力法】任何包住 table 的外層容器，全部強制透明無框、零內距
 // =========================================================
-article blockquote:has(.callout[data-callout="table-left"]),
-article blockquote:has(.callout[data-callout="table-both"]),
-article blockquote[data-callout="table-left"],
-article blockquote[data-callout="table-both"] {
+article blockquote:has(table),
+article div:has(> table),
+article div:has(> .table-container),
+article blockquote {
   border: none !important;
+  outline: none !important;
   background: transparent !important;
+  background-color: transparent !important;
   padding: 0 !important;
-  margin: 1.2em 0 !important;
   box-shadow: none !important;
   border-radius: 0 !important;
+}
+
+// 確保表格本身緊貼上下邊緣，不留多餘空白
+article table {
+  margin: 0 !important;
 }
