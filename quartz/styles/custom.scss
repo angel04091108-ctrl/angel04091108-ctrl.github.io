@@ -75,7 +75,7 @@
   .center > div,
   .popover-hint,
   .page-header {
-    max-width: 720px !important;
+    max-width: 1000px !important;
     width: 100% !important;
     margin-left: auto !important;
     margin-right: auto !important;
@@ -675,4 +675,37 @@ article table thead tr > th {
   color: #1d1d1f !important;
   font-size: 1.35em !important;
   font-weight: 700 !important;
+}
+
+// =========================================================
+// 【最新微調】中間 1000px 寬度 + 所有清單點點與數字改為實心淺灰色
+// =========================================================
+
+// 1. 中間閱讀區寬度改為 1000px
+@media all and (min-width: 1024px) {
+  .center,
+  .center > article,
+  .center > div,
+  .popover-hint,
+  .page-header {
+    max-width: 1000px !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+}
+
+// 2. 所有層級的無序清單（第一層、第二層、第三層）全部改成「實心圓點」
+article ul,
+article ul ul,
+article ul ul ul,
+article ol ul {
+  list-style-type: disc !important;
+}
+
+// 3. 所有清單的實心點點與有序清單數字，統一改成柔和灰色 (#bdbdbd)
+article ul > li::marker,
+article ol > li::marker {
+  color: #bdbdbd !important;
 }
