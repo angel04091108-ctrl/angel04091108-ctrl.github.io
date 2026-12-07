@@ -709,3 +709,43 @@ article ul > li::marker,
 article ol > li::marker {
   color: #bdbdbd !important;
 }
+
+// =========================================================
+// 【精準微調】修復表格雙層外框 + 灰線精準對齊在 1. 正下方
+// =========================================================
+
+// 1. 消除 Quartz v5 表格外層多餘的方框 (.table-container)，還原第 2 張圖圓角單框
+article .table-container {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  overflow: visible !important;
+  width: 100% !important;
+}
+
+// 讓雙向表頭表格的第一欄標題保持單行不折行（像第 1 張圖寬度充裕時的優雅比例）
+.callout[data-callout="table-left"] table tr > th:first-child,
+.callout[data-callout="table-left"] table tr > td:first-child,
+.callout[data-callout="table-both"] table tr > th:first-child,
+.callout[data-callout="table-both"] table tr > td:first-child {
+  white-space: nowrap !important;
+  width: 1% !important;
+}
+
+// 2. 修正清單階層輔助線位置：將灰線往左移至「1.」正下方（還原第 4 張圖對齊效果）
+article ul ul,
+article ol ul,
+article ul ol,
+article ol ol {
+  margin-left: -0.85em !important;
+  padding-left: 1.85em !important;
+  border-left: 1px solid #d0d0d0 !important;
+}
+
+// 隱藏任何外層多餘的垂直線條，只保留子清單正下方的那一條
+article > ul,
+article > ol {
+  border-left: none !important;
+}
