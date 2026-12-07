@@ -1,13 +1,14 @@
 @use "./variables.scss" as *;
 
-// 1. 蘋果原生系統字體與 Obsidian 閱讀模式舒適字級
+// =========================================================
+// 一、網站全局骨架：macOS Finder 側邊欄 + 720px 黃金閱讀寬度 + RGB(255, 77, 0)
+// =========================================================
 :root, body {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "PingFangTC-Regular", "Noto Sans TC", sans-serif !important;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-// 2. 亮色模式色票（純白畫布 + macOS Finder 冷灰側邊欄 + 指定 RGB(255, 77, 0) 橘色）
 :root[saved-theme="light"] {
   --light: #ffffff !important;
   --lightgray: #eceef2 !important;
@@ -18,7 +19,6 @@
   --gray: #86868b !important;
 }
 
-// 3. 深色模式色票
 :root[saved-theme="dark"] {
   --light: #1e1e1e !important;
   --lightgray: #28282b !important;
@@ -29,7 +29,6 @@
   --gray: #8e8e93 !important;
 }
 
-// 4. 版面配置：左欄 260px 貼左、右欄 240px 完整顯示不裁切、中間調至剛好的 720px
 @media all and (min-width: 1024px) {
   #quartz-body, .page, .page > #quartz-body {
     max-width: 100vw !important;
@@ -52,7 +51,6 @@
     box-sizing: border-box !important;
   }
 
-  // macOS 左上角紅黃綠三色按鈕
   .sidebar.left::before {
     content: "";
     display: block;
@@ -65,7 +63,6 @@
     margin-left: 0.4rem;
   }
 
-  // 右側目錄區：加上 box-sizing 與足夠右邊距，確保文字完整不裁切
   .sidebar.right {
     width: 240px !important;
     min-width: 240px !important;
@@ -73,13 +70,12 @@
     box-sizing: border-box !important;
   }
 
-  // 中間內文寬度調為剛好的 720px（不寬不窄、表格最美比例）
   .center,
   .center > article,
   .center > div,
   .popover-hint,
   .page-header {
-    max-width: 1100px !important;
+    max-width: 720px !important;
     width: 100% !important;
     margin-left: auto !important;
     margin-right: auto !important;
@@ -91,7 +87,6 @@
   }
 }
 
-// 5. 側邊欄選單：仿 macOS Finder「目前所在檔案變成較深灰色圓角底塊」
 [class*="explorer"] a {
   display: block;
   color: var(--darkgray) !important;
@@ -108,7 +103,6 @@
   text-decoration: none !important;
 }
 
-// 目前正在瀏覽的檔案：macOS Finder 經典較深灰色圓角高亮底塊
 [class*="explorer"] a.active,
 [class*="explorer"] li.active > a,
 [class*="explorer"] a[aria-current="page"],
@@ -131,8 +125,6 @@
   color: rgb(255, 77, 0) !important;
 }
 
-
-// 7. 連結精準套用 RGB(255, 77, 0) 橘色
 article a, .toc a {
   color: rgb(255, 77, 0) !important;
   text-decoration: none !important;
@@ -143,7 +135,6 @@ article a:hover, .toc a:hover {
   text-decoration: underline !important;
 }
 
-// 8. 隱藏 Graph View 線框與美化捲軸
 .graph, [class*="graph"] {
   display: none !important;
 }
@@ -164,4 +155,524 @@ button[class*="search"], .search-button {
 }
 ::-webkit-scrollbar-track {
   background: transparent;
+}
+
+// =========================================================
+// 二、斑馬螢光筆 6 色高亮 & 清單階層輔助線
+// =========================================================
+article mark:not([data-highlight]) {
+  background-color: rgba(253, 242, 132, 1) !important;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+article mark[data-highlight="red"] { background-color: rgba(252, 185, 194, 0.6) !important; }
+article mark[data-highlight="orange"] { background-color: rgba(255, 169, 77, 0.5) !important; }
+article mark[data-highlight="yellow"] { background-color: rgba(253, 242, 132, 1) !important; }
+article mark[data-highlight="green"] { background-color: rgba(227, 231, 102, 0.6) !important; }
+article mark[data-highlight="blue"] { background-color: rgba(161, 215, 225, 0.6) !important; }
+article mark[data-highlight="purple"] { background-color: rgba(219, 193, 211, 0.6) !important; }
+
+article {
+  font-size: 16.5px !important;
+  line-height: 1.8 !important;
+  color: var(--darkgray) !important;
+}
+
+article li {
+  margin-bottom: 0.5em !important;
+}
+
+article ul ul,
+article ol ul,
+article ul ol,
+article ol ol {
+  margin-top: 0.5em !important;
+  margin-bottom: 1.5em !important;
+  border-left: 1px solid #d0d0d0 !important;
+  padding-left: 1.5em !important;
+  margin-left: 0.35em !important;
+  padding-bottom: 0 !important;
+}
+
+article ul ul > li:last-child,
+article ol ul > li:last-child {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+article li > table:last-child,
+article li > .callout[data-callout="table-left"]:last-child,
+article li > .callout[data-callout="table-left"]:last-child table {
+  margin-bottom: 0 !important;
+}
+
+// =========================================================
+// 三、Apple Squircle 圓角表格與 Table A/B/C
+// =========================================================
+article table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border-radius: 16px !important;
+  corner-shape: superellipse(1.6);
+  border: 1px solid #cbd5e1 !important;
+  overflow: hidden !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+  margin: 1.2em 0 !important;
+  print-color-adjust: exact;
+}
+
+article th,
+article td {
+  padding: 12px 18px !important;
+  border: none !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  border-right: 1px solid #e2e8f0 !important;
+  vertical-align: middle !important;
+}
+
+article table th:first-child,
+article table td:first-child {
+  padding-left: 20px !important;
+}
+
+article th:last-child,
+article td:last-child {
+  border-right: none !important;
+}
+
+article tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+article tbody tr:hover td {
+  background-color: #f8fafc !important;
+}
+
+:root[saved-theme="light"] article tbody tr td {
+  background-color: #ffffff !important;
+}
+
+:root[saved-theme="light"] article tbody tr:hover td:not(:first-child) {
+  background-color: #f8fafc !important;
+}
+
+article table thead tr > th {
+  background-color: #f1f5f9 !important;
+  color: #1e293b !important;
+  font-weight: 700 !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+}
+
+.callout[data-callout="table-left"],
+.callout[data-callout="table-both"] {
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.callout[data-callout="table-left"] > .callout-title,
+.callout[data-callout="table-both"] > .callout-title {
+  display: none !important;
+}
+
+.callout[data-callout="table-left"] > .callout-content,
+.callout[data-callout="table-both"] > .callout-content {
+  padding: 0 !important;
+  background-color: transparent !important;
+}
+
+.callout[data-callout="table-left"] table thead tr > th:not(:first-child) {
+  background-color: transparent !important;
+  font-weight: 400 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.callout[data-callout="table-left"] table tr > th:first-child,
+.callout[data-callout="table-left"] table tr > td:first-child,
+.callout[data-callout="table-both"] table tr > th:first-child,
+.callout[data-callout="table-both"] table tr > td:first-child {
+  background-color: #f1f5f9 !important;
+  color: #1e293b !important;
+  font-weight: 700 !important;
+  border-right: 1px solid #cbd5e1 !important;
+}
+
+.callout[data-callout="table-left"] table tbody tr:hover > td:first-child,
+.callout[data-callout="table-both"] table tbody tr:hover > td:first-child {
+  background-color: #e2e8f0 !important;
+}
+
+:root[saved-theme="dark"] article table {
+  border-color: #475569 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+}
+
+:root[saved-theme="dark"] article th,
+:root[saved-theme="dark"] article td {
+  border-bottom-color: #334155 !important;
+  border-right-color: #334155 !important;
+}
+
+:root[saved-theme="dark"] article table thead tr > th,
+:root[saved-theme="dark"] .callout[data-callout="table-left"] table tr > th:first-child,
+:root[saved-theme="dark"] .callout[data-callout="table-left"] table tr > td:first-child,
+:root[saved-theme="dark"] .callout[data-callout="table-both"] table tr > th:first-child,
+:root[saved-theme="dark"] .callout[data-callout="table-both"] table tr > td:first-child {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-bottom-color: #475569 !important;
+  border-right-color: #475569 !important;
+}
+
+:root[saved-theme="dark"] article tbody tr:hover td {
+  background-color: #263147 !important;
+}
+
+// =========================================================
+// 四、Linux 目錄樹 [!directory-tree]（上半部）
+// =========================================================
+.callout[data-callout="directory-tree"] {
+  --tree-line: #94a3b8;
+  --tree-system-bg: #e9ebef;
+  --tree-system-border: #94a3b8;
+  --tree-personal-bg: #e1f2ef;
+  --tree-personal-border: #159a91;
+  --tree-personal-ink: #0f6b64;
+  --tree-ink: #202124;
+  --tree-corner: 14px;
+  --tree-card-radius: 14px;
+  --tree-squircle: superellipse(1.6);
+
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 12px 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  width: 100% !important;
+}
+
+.callout[data-callout="directory-tree"] > .callout-title,
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"] > .callout-title > .callout-icon {
+  display: none !important;
+}
+
+.callout[data-callout="directory-tree"] > .callout-content {
+  container-type: inline-size;
+  position: relative !important;
+  display: grid !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+  grid-auto-rows: 62px !important;
+  gap: 48px 0 !important;
+  margin: 0 auto !important;
+  padding: 8px 2px 12px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"],
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"] > .callout-content,
+.callout[data-callout="directory-tree"] > .callout-content > div,
+.callout[data-callout="directory-tree"] > .callout-content > p {
+  display: contents !important;
+}
+
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"] > .callout-title {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  z-index: 2 !important;
+  height: 62px !important;
+  margin: 0 5px !important;
+  padding: 0 4px !important;
+  background: var(--tree-node-bg, var(--tree-system-bg)) !important;
+  border: 2px solid var(--tree-node-border, var(--tree-system-border)) !important;
+  border-radius: var(--tree-card-radius) !important;
+  corner-shape: var(--tree-squircle) !important;
+  font-size: clamp(15px, 2.8cqw, 23px) !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  color: var(--tree-node-ink, var(--tree-ink)) !important;
+}
+
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"] .callout-title-inner {
+  color: inherit !important;
+  white-space: nowrap !important;
+}
+
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="personal"] > .callout-title,
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="green"] > .callout-title {
+  --tree-node-bg: var(--tree-personal-bg);
+  --tree-node-border: var(--tree-personal-border);
+  --tree-node-ink: var(--tree-personal-ink);
+}
+
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r1"] > .callout-title { grid-row: 1 !important; grid-column: 6 / 8 !important; font-size: clamp(22px, 4cqw, 32px) !important; }
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r2"] > .callout-title { grid-row: 2 !important; }
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r3"] > .callout-title { grid-row: 3 !important; }
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r4"] > .callout-title { grid-row: 4 !important; }
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r5"] > .callout-title { grid-row: 5 !important; }
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r6"] > .callout-title { grid-row: 6 !important; }
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r7"] > .callout-title { grid-row: 7 !important; }
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r8"] > .callout-title { grid-row: 8 !important; }
+
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="c1"] > .callout-title { grid-column: 1 / 4 !important; }
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="c2"] > .callout-title { grid-column: 4 / 7 !important; }
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="c3"] > .callout-title { grid-column: 7 / 10 !important; }
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="c4"] > .callout-title { grid-column: 10 / 13 !important; }
+
+// =========================================================
+// 四、Linux 目錄樹 [!directory-tree]（下半部連線）
+// =========================================================
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r1"] > .callout-title::after,
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="down"] > .callout-title::after {
+  content: "" !important; position: absolute !important; left: 50% !important; top: 100% !important; width: 2px !important; height: 26px !important; background: var(--tree-line) !important; transform: translateX(-50%) !important;
+}
+
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r2c1"] > .callout-title::before {
+  content: "" !important; position: absolute !important; box-sizing: border-box !important; left: calc(50% - 1px) !important; bottom: 100% !important; width: calc(150% + 23px) !important; height: 26px !important; border-top: 2px solid var(--tree-line) !important; border-left: 2px solid var(--tree-line) !important; border-top-left-radius: var(--tree-corner) !important; corner-shape: var(--tree-squircle) !important; pointer-events: none !important;
+}
+
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r2c4"] > .callout-title::before {
+  content: "" !important; position: absolute !important; box-sizing: border-box !important; right: calc(50% - 1px) !important; bottom: 100% !important; width: calc(150% + 23px) !important; height: 26px !important; border-top: 2px solid var(--tree-line) !important; border-right: 2px solid var(--tree-line) !important; border-top-right-radius: var(--tree-corner) !important; corner-shape: var(--tree-squircle) !important; pointer-events: none !important;
+}
+
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r2c2"] > .callout-title::before,
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="r2c3"] > .callout-title::before,
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="up"] > .callout-title::before {
+  content: "" !important; position: absolute !important; left: 50% !important; bottom: 100% !important; width: 2px !important; height: 24px !important; background: var(--tree-line) !important; transform: translateX(-50%) !important;
+}
+
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="through"] > .callout-title::after {
+  content: "" !important; position: absolute !important; left: 50% !important; top: 100% !important; width: 2px !important; height: 50px !important; background: var(--tree-line) !important; transform: translateX(-50%) !important;
+}
+
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="up-full"] > .callout-title::before {
+  content: "" !important; position: absolute !important; left: 50% !important; bottom: 100% !important; width: 2px !important; height: 50px !important; background: var(--tree-line) !important; transform: translateX(-50%) !important;
+}
+
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="arc-left"] > .callout-title::before {
+  content: "" !important; position: absolute !important; box-sizing: border-box !important; left: calc(50% - 1px) !important; bottom: 100% !important; width: calc(100% + 14px) !important; height: 26px !important; border-top: 2px solid var(--tree-line) !important; border-left: 2px solid var(--tree-line) !important; border-top-left-radius: var(--tree-corner) !important; corner-shape: var(--tree-squircle) !important; pointer-events: none !important;
+}
+
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="arc-right"] > .callout-title::before {
+  content: "" !important; position: absolute !important; box-sizing: border-box !important; right: calc(50% - 1px) !important; bottom: 100% !important; width: calc(100% + 14px) !important; height: 26px !important; border-top: 2px solid var(--tree-line) !important; border-right: 2px solid var(--tree-line) !important; border-top-right-radius: var(--tree-corner) !important; corner-shape: var(--tree-squircle) !important; pointer-events: none !important;
+}
+
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="s-left"] > .callout-title::after {
+  content: "" !important; position: absolute !important; box-sizing: border-box !important; left: calc(100% + 7px) !important; bottom: calc(100% + 24px) !important; width: calc(50% + 5px) !important; height: 25px !important; border-bottom: 2px solid var(--tree-line) !important; border-right: 2px solid var(--tree-line) !important; border-bottom-right-radius: var(--tree-corner) !important; corner-shape: var(--tree-squircle) !important; pointer-events: none !important;
+}
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="s-left"] > .callout-title::before {
+  content: "" !important; position: absolute !important; box-sizing: border-box !important; left: calc(50% - 1px) !important; bottom: 100% !important; width: calc(50% + 9px) !important; height: 26px !important; border-top: 2px solid var(--tree-line) !important; border-left: 2px solid var(--tree-line) !important; border-top-left-radius: var(--tree-corner) !important; corner-shape: var(--tree-squircle) !important; pointer-events: none !important;
+}
+
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="s-right"] > .callout-title::after {
+  content: "" !important; position: absolute !important; box-sizing: border-box !important; right: calc(100% + 7px) !important; bottom: calc(100% + 24px) !important; width: calc(50% + 5px) !important; height: 25px !important; border-bottom: 2px solid var(--tree-line) !important; border-left: 2px solid var(--tree-line) !important; border-bottom-left-radius: var(--tree-corner) !important; corner-shape: var(--tree-squircle) !important; pointer-events: none !important;
+}
+.callout[data-callout="directory-tree"] .callout[data-callout="dir-node"][data-callout-metadata*="s-right"] > .callout-title::before {
+  content: "" !important; position: absolute !important; box-sizing: border-box !important; right: calc(50% - 1px) !important; bottom: 100% !important; width: calc(50% + 9px) !important; height: 26px !important; border-top: 2px solid var(--tree-line) !important; border-right: 2px solid var(--tree-line) !important; border-top-right-radius: var(--tree-corner) !important; corner-shape: var(--tree-squircle) !important; pointer-events: none !important;
+}
+
+// =========================================================
+// 五、你的 Obsidian CSS 移植：Flow 流程圖卡片 [!flow]
+// =========================================================
+.callout[data-callout="flow"] {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background-color: #f5f5f7 !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 16px !important;
+  corner-shape: superellipse(1.6) !important;
+  padding: 16px 22px !important;
+  margin: 0 0 32px 0 !important;
+  text-align: center !important;
+  position: relative !important;
+  overflow: visible !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease !important;
+}
+
+.callout[data-callout="flow"]:hover {
+  background-color: #ebebf0 !important;
+  border-color: rgba(0, 0, 0, 0.14) !important;
+}
+
+.callout[data-callout="flow"] .callout-icon { display: none !important; }
+
+.callout[data-callout="flow"] .callout-title {
+  display: flex !important;
+  justify-content: center !important;
+  color: #1d1d1f !important;
+  font-size: 1.05em !important;
+  font-weight: 600 !important;
+  margin-bottom: 5px !important;
+}
+
+.callout[data-callout="flow"] .callout-title-inner { color: inherit !important; }
+
+.callout[data-callout="flow"] .callout-content {
+  text-align: center !important;
+  color: #424245 !important;
+  font-size: 0.92em !important;
+  padding: 0 !important;
+}
+
+.callout[data-callout="flow"] .callout-content p { margin: 0 !important; }
+
+.callout[data-callout="flow"]::after {
+  content: "\2193" !important;
+  display: block !important;
+  position: absolute !important;
+  bottom: -26px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  color: #86868b !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  z-index: 10 !important;
+}
+
+.callout[data-callout="flow"][data-callout-metadata*="end"],
+.callout[data-callout="flow"][data-callout-metadata*="next"] { margin-bottom: 14px !important; }
+.callout[data-callout="flow"][data-callout-metadata*="end"]::after,
+.callout[data-callout="flow"][data-callout-metadata*="next"]::after { display: none !important; }
+
+.callout[data-callout="flow"][data-callout-metadata*="dots"]::after {
+  content: "\22EE" !important;
+  font-size: 18px !important;
+  bottom: -27px !important;
+  color: #86868b !important;
+}
+
+.callout[data-callout="flow-row"] {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 0 14px 0 !important;
+  box-shadow: none !important;
+}
+
+.callout[data-callout="flow-row"] > .callout-title { display: none !important; }
+
+.callout[data-callout="flow-row"] > .callout-content {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 14px !important;
+  padding: 0 !important;
+}
+
+.callout[data-callout="flow-row"][data-callout-metadata*="3col"] > .callout-content {
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+
+.callout[data-callout="flow-row"] .callout[data-callout="flow"] { margin: 0 !important; width: 100% !important; }
+.callout[data-callout="flow-row"] .callout[data-callout="flow"]::after { display: none !important; }
+
+.callout[data-callout="flow"][data-callout-metadata*="outline"] {
+  background-color: #ffffff !important;
+  border: 1px solid #d2d2d7 !important;
+}
+.callout[data-callout="flow"][data-callout-metadata*="outline"]:hover {
+  background-color: #f5f5f7 !important;
+  border-color: #aeaeb2 !important;
+}
+
+.callout[data-callout="flow"][data-callout-metadata*="blue"] { background-color: #eaf2f8 !important; border-color: rgba(27, 79, 114, 0.14) !important; }
+.callout[data-callout="flow"][data-callout-metadata*="blue"]:hover { background-color: #d4e6f1 !important; }
+.callout[data-callout="flow"][data-callout-metadata*="blue"] .callout-title { color: #1b4f72 !important; }
+
+.callout[data-callout="flow"][data-callout-metadata*="green"] { background-color: #eafaf1 !important; border-color: rgba(24, 106, 59, 0.14) !important; }
+.callout[data-callout="flow"][data-callout-metadata*="green"]:hover { background-color: #d4efdf !important; }
+.callout[data-callout="flow"][data-callout-metadata*="green"] .callout-title { color: #186a3b !important; }
+
+.callout[data-callout="flow"][data-callout-metadata*="yellow"] { background-color: #fef9e7 !important; border-color: rgba(125, 102, 8, 0.15) !important; }
+.callout[data-callout="flow"][data-callout-metadata*="yellow"]:hover { background-color: #fcf3cf !important; }
+.callout[data-callout="flow"][data-callout-metadata*="yellow"] .callout-title { color: #7d6608 !important; }
+
+.callout[data-callout="flow"][data-callout-metadata*="red"] { background-color: #fdedec !important; border-color: rgba(120, 40, 31, 0.14) !important; }
+.callout[data-callout="flow"][data-callout-metadata*="red"]:hover { background-color: #fadbd8 !important; }
+.callout[data-callout="flow"][data-callout-metadata*="red"] .callout-title { color: #78281f !important; }
+
+.callout[data-callout="flow"][data-callout-metadata*="purple"] { background-color: #f5eef8 !important; border-color: rgba(74, 35, 90, 0.14) !important; }
+.callout[data-callout="flow"][data-callout-metadata*="purple"]:hover { background-color: #ebdef0 !important; }
+.callout[data-callout="flow"][data-callout-metadata*="purple"] .callout-title { color: #4a235a !important; }
+
+.callout[data-callout="flow-row"][data-callout-metadata*="arrow"] > .callout-content {
+  grid-template-columns: 1fr auto 1fr !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+
+.callout[data-callout="flow-row"][data-callout-metadata*="arrow"] > .callout-content::before {
+  content: "\2192" !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  color: #86868b !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+}
+
+.callout[data-callout="flow-row"][data-callout-metadata*="arrow"] > .callout-content > .callout[data-callout="flow"]:nth-child(1) { grid-column: 1 !important; grid-row: 1 !important; }
+.callout[data-callout="flow-row"][data-callout-metadata*="arrow"] > .callout-content > .callout[data-callout="flow"]:nth-child(2) { grid-column: 3 !important; grid-row: 1 !important; }
+
+.callout[data-callout="flow"][data-callout-metadata*="left"],
+.callout[data-callout="flow"][data-callout-metadata*="left"] .callout-content,
+.callout[data-callout="flow"][data-callout-metadata*="left"] .callout-content p { text-align: left !important; }
+.callout[data-callout="flow"][data-callout-metadata*="left"] .callout-title {
+  justify-content: flex-start !important;
+  font-size: 0.9em !important;
+  color: #86868b !important;
+  font-weight: normal !important;
+}
+.callout[data-callout="flow"][data-callout-metadata*="left"]::after { left: 24px !important; transform: none !important; }
+
+.callout[data-callout="flow"][data-callout-metadata*="box"] {
+  background-color: #ffffff !important;
+  border: 1px solid #d2d2d7 !important;
+  border-radius: 22px !important;
+  corner-shape: superellipse(1.6) !important;
+  padding: 18px 20px !important;
+  margin: 0 0 18px 0 !important;
+  text-align: left !important;
+}
+
+.callout[data-callout="flow"][data-callout-metadata*="box"]::after { display: none !important; }
+.callout[data-callout="flow"][data-callout-metadata*="box"] > .callout-title {
+  justify-content: flex-start !important;
+  color: #86868b !important;
+  font-size: 0.9em !important;
+  font-weight: normal !important;
+  margin-bottom: 14px !important;
+}
+
+.callout[data-callout="flow"][data-callout-metadata*="box"] > .callout-content,
+.callout[data-callout="flow"][data-callout="box"] > .callout-content > p {
+  text-align: left !important;
+  color: #1d1d1f !important;
+  font-size: 0.95em !important;
+}
+
+.callout[data-callout="flow"][data-callout-metadata*="box"] > .callout-content > p { margin-top: 14px !important; }
+.callout[data-callout="flow"][data-callout-metadata*="stat"] .callout-title {
+  color: #86868b !important;
+  font-size: 0.85em !important;
+  font-weight: normal !important;
+  margin-bottom: 6px !important;
+}
+.callout[data-callout="flow"][data-callout-metadata*="stat"] .callout-content {
+  color: #1d1d1f !important;
+  font-size: 1.35em !important;
+  font-weight: 700 !important;
 }
