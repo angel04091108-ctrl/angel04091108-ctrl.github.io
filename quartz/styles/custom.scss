@@ -696,3 +696,21 @@ article table tbody tr:last-child td:last-child { border-bottom-right-radius: 15
   font-size: 1.35em !important;
   font-weight: 700 !important;
 }
+
+// =========================================================
+// 【強制修正字體】覆寫 Quartz 5 內建字體變數，優先套用 SF Pro 與蘋方體
+// =========================================================
+:root {
+  --headerFont: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang TC", "PingFangTC-Semibold", "PingFang SC", sans-serif !important;
+  --bodyFont: "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang TC", "PingFangTC-Regular", "PingFang SC", sans-serif !important;
+  --font-text: var(--bodyFont) !important;
+  --font-interface: var(--bodyFont) !important;
+}
+
+body, h1, h2, h3, h4, h5, h6, p, li, a, th, td, span, button, input, .callout-title, .callout-content {
+  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang TC", "PingFangTC-Regular", "PingFang SC", sans-serif !important;
+}
+
+code, pre, code * {
+  font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace !important;
+}
