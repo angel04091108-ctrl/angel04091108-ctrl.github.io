@@ -749,3 +749,18 @@ article > ul,
 article > ol {
   border-left: none !important;
 }
+
+// =========================================================
+// 【徹底消除】包住 table-left / table-both 的外層 blockquote 框線
+// =========================================================
+article blockquote:has(.callout[data-callout="table-left"]),
+article blockquote:has(.callout[data-callout="table-both"]),
+article blockquote[data-callout="table-left"],
+article blockquote[data-callout="table-both"] {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 1.2em 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
