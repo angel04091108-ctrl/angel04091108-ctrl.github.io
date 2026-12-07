@@ -719,17 +719,19 @@ code, pre, code * {
 // 【修復】還原數學公式間距 + 放大流程圖卡片內文字級
 // =========================================================
 
-// 1. 排除 KaTeX 數學公式，避免中文字體覆蓋導致分數上下重疊壓縮
-.katex .mtable .vlist > span {
-  margin-top: 0.45em !important;
-  margin-bottom: 0.45em !important;
+// =========================================================
+// 【精準修復】拉開 KaTeX 多行置中公式（\\ 換行）的上下間距
+// =========================================================
+.katex-display .newline {
+  display: block !important;
+  margin-top: 0.9em !important;
 }
 
 .katex-display {
-  overflow-x: auto !important;
-  overflow-y: visible !important;
-  padding: 0.6em 0 !important;
+  line-height: 1.5 !important;
+  margin: 1.4em 0 !important;
 }
+
 
 // 2. 放大 Flow 流程圖卡片內的標題與說明文字
 .callout[data-callout="flow"] .callout-title {
