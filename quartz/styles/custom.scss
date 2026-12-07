@@ -944,3 +944,76 @@ article table tbody tr:last-child td:last-child {
   border-bottom-right-radius: 15px !important;
 }
 
+// =========================================================
+// 【終極統一】還原原始表格 CSS + 全站統一 Apple Squircle 超橢圓弧度
+// =========================================================
+
+// 1. 全站所有有框的元件（搜尋框、程式碼框、提示框、散佈圖卡片）統一套用 Apple 同款超橢圓弧度
+article pre,
+article blockquote:not(:has(table)),
+article .callout:not(:has(table)),
+button[class*="search"],
+.search-button,
+article div[style*="border: 1px solid"] {
+  border-radius: 16px !important;
+  corner-shape: superellipse(1.6) !important;
+}
+
+// 2. 徹底剝除包住表格的外層容器（.callout / blockquote / .table-container）所有框線與內距
+article .callout[data-callout="table-left"],
+article .callout[data-callout="table-both"],
+article .callout:has(table),
+article blockquote:has(table),
+article .callout:has(table) > .callout-content,
+article .table-container {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+// 3. 100% 還原你原始檔案 的表格本體與 Apple Squircle 圓弧
+article table {
+  width: 100% !important;
+  padding: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border-radius: 16px !important;
+  corner-shape: superellipse(1.6) !important;
+  border: 1px solid #cbd5e1 !important;
+  overflow: hidden !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+  margin: 1.2em 0 !important;
+  print-color-adjust: exact;
+}
+
+// 4. 清除內容第一列（如「主要目的」）誤套的圓弧，只保留最外層四個頂點的 Apple 圓弧
+article table tbody tr:first-child th:first-child,
+article table tbody tr:first-child td:first-child {
+  border-top-left-radius: 0 !important;
+}
+article table tbody tr:first-child th:last-child,
+article table tbody tr:first-child td:last-child {
+  border-top-right-radius: 0 !important;
+}
+
+article table thead tr:first-child th:first-child {
+  border-top-left-radius: 15px !important;
+  corner-shape: superellipse(1.6) !important;
+}
+article table thead tr:first-child th:last-child {
+  border-top-right-radius: 15px !important;
+  corner-shape: superellipse(1.6) !important;
+}
+article table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 15px !important;
+  corner-shape: superellipse(1.6) !important;
+}
+article table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 15px !important;
+  corner-shape: superellipse(1.6) !important;
+}
+
