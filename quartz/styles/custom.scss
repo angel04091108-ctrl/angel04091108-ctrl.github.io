@@ -732,6 +732,16 @@ code, pre, code * {
   margin: 1.4em 0 !important;
 }
 
+// =========================================================
+// 【修復頂部裁切】解除公式容器垂直裁切並補足上方呼吸空間
+// =========================================================
+.katex-display,
+.katex-display > .katex {
+  overflow-y: visible !important;
+  padding-top: 0.5em !important;
+  padding-bottom: 0.5em !important;
+}
+
 
 // 2. 放大 Flow 流程圖卡片內的標題與說明文字
 .callout[data-callout="flow"] .callout-title {
