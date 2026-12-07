@@ -761,3 +761,51 @@ article ol ol {
   padding-left: 2.4em !important;   // 大幅拉寬線條到下一層文字的距離（不擁擠）
   border-left: 1px solid #d0d0d0 !important;
 }
+
+// =========================================================
+// 【三欄獨立滾動】鎖定左右兩側欄，讓左、中、右各自擁有獨立滾動軸
+// =========================================================
+@media all and (min-width: 1024px) {
+  // 1. 鎖定整個瀏覽器視窗高度，禁止最外層整頁一起捲動
+  html, body, .page, #quartz-body {
+    height: 100vh !important;
+    max-height: 100vh !important;
+    overflow: hidden !important;
+  }
+
+  // 2. 左側邊欄與右側目錄欄：固定在原地，內容過長時各自獨立滾動
+  .sidebar.left,
+  .sidebar.right {
+    height: 100vh !important;
+    max-height: 100vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    position: relative !important;
+    top: 0 !important;
+  }
+
+  // 3. 中間主畫面容器撐滿中間欄位（讓中間滾動軸貼齊右側欄邊界，不懸空）
+  .center {
+    max-width: 100% !important;
+    width: 100% !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 2.5rem 2rem !important;
+    box-sizing: border-box !important;
+  }
+
+  // 4. 維持中間文章內容在 1000px 黃金寬度並水平置中
+  .center > article,
+  .center > div,
+  .center > footer,
+  .popover-hint,
+  .page-header {
+    max-width: 1000px !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+}
