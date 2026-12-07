@@ -809,3 +809,21 @@ article ol ol {
     box-sizing: border-box !important;
   }
 }
+
+// =========================================================
+// 【修復 Canvas 全螢幕】沒有左側邊欄時（如 .canvas 頁面），自動撐滿全螢幕
+// =========================================================
+@media all and (min-width: 1024px) {
+  #quartz-body:not(:has(.sidebar.left)) {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+    width: 100vw !important;
+    height: 100vh !important;
+  }
+
+  #quartz-body:not(:has(.sidebar.left)) > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100vh !important;
+  }
+}
