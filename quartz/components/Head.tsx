@@ -119,184 +119,84 @@ export default (() => {
           }
         })}
 
-        <script dangerouslySetInnerHTML={{__html: `
-          (() => {
-            if (window._quartzEnhanced) return;
-            window._quartzEnhanced = true;
-            let lastRect = null;
-
-            document.addEventListener('pointerdown', (e) => {
-              const a = e.target.closest('a');
-              if (a && a.href && a.origin === location.origin) {
-                lastRect = a.getBoundingClientRect();
-              }
-            }, true);
-
-            const runGenie = () => {
-              if (!lastRect || !lastRect.width) return;
-              const src = lastRect;
-              lastRect = null;
-
-              const target = document.querySelector('.center > article') || document.querySelector('.popover-hint');
-              if (!target) return;
-              const dst = target.getBoundingClientRect();
-              if (!dst.width) return;
-
-              const box = document.createElement('div');
-              box.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:99999;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.08));';
-              const svg = document.createElementNS('http://w3.org', 'svg');
-              svg.setAttribute('width', '100%');
-              svg.setAttribute('height', '100%');
-              const path = document.createElementNS('http://w3.org', 'path');
-              path.setAttribute('fill', 'rgba(255, 255, 255, 0.92)');
-              svg.appendChild(path);
-              box.appendChild(svg);
-              document.body.appendChild(box);
-
-              const dstH = Math.min(dst.height, window.innerHeight - dst.top + 20);
-              const t0 = performance.now();
-              const dur = 460;
-              const step = (now) => {
-                const p = Math.min((now - t0) / dur, 1);
-                const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-
-                const ltTop = Math.max(0, Math.min(1, ease / 0.68));
-                const scTop = ltTop * ltTop * (3 - 2 * ltTop);
-                const ltBot = Math.max(0, Math.min(1, (ease - 0.32) / 0.68));
-                const scBot = ltBot * ltBot * (3 - 2 * ltBot);
-
-                const xLT = src.left + (dst.left - src.left) * scTop;
-                const xRT = xLT + src.width + (dst.width - src.width) * scTop;
-                const yT = src.top + (dst.top - src.top) * ease;
-
-                const xLB = src.left + (dst.left - src.left) * scBot;
-                const xRB = xLB + src.width + (dst.width - src.width) * scBot;
-                const yB = (src.top + src.height) + (dst.top + dstH - (src.top + src.height)) * ease;
-
-                const midY = (yT + yB) / 2;
-                const d = 'M ' + xLT + ' ' + yT +
-                          ' L ' + xRT + ' ' + yT +
-                          ' C ' + xRT + ' ' + midY + ', ' + xRB + ' ' + midY + ', ' + xRB + ' ' + yB +
-                          ' L ' + xLB + ' ' + yB +
-                          ' C ' + xLB + ' ' + midY + ', ' + xLT + ' ' + midY + ', ' + xLT + ' ' + yT + ' Z';
-
-                path.setAttribute('d', d);
-                path.style.opacity = p < 0.7 ? 1 : (1 - (p - 0.7) / 0.3);
-
-                if (p < 1) requestAnimationFrame(step);
-                else box.remove();
-              };
-              requestAnimationFrame(step);
-            };
-            const initFeatures = () => {
-              const bodyEl = document.getElementById('quartz-body');
-              if (bodyEl && !document.querySelector('.sidebar-toggle-btn')) {
-                const leftBtn = document.createElement('div');
-                leftBtn.className = 'sidebar-toggle-btn left-btn';
-                leftBtn.innerHTML = '‹';
-                leftBtn.onclick = () => {
-                  bodyEl.classList.toggle('left-collapsed');
-                  leftBtn.innerHTML = bodyEl.classList.contains('left-collapsed') ? '›' : '‹';
-                };
-                const rightBtn = document.createElement('div');
-                rightBtn.className = 'sidebar-toggle-btn right-btn';
-                rightBtn.innerHTML = '›';
-                rightBtn.onclick = () => {
-                  bodyEl.classList.toggle('right-collapsed');
-                  rightBtn.innerHTML = bodyEl.classList.contains('right-collapsed') ? '‹' : '›';
-                };
-                bodyEl.parentNode.appendChild(leftBtn);
-                bodyEl.parentNode.appendChild(rightBtn);
-              }
-
-              document.querySelectorAll('pre[data-language="dataviewjs"], code.language-dataviewjs').forEach((block) => {
-                const pre = block.tagName === 'PRE' ? block : block.closest('pre');
-                if (!pre || pre.dataset.rendered) return;
-                pre.dataset.rendered = "true";
-                const article = pre.closest('article') || document.body;
-                const tables = Array.from(article.querySelectorAll('table')).filter(
-                  t => (t.compareDocumentPosition(pre) & 4) !== 0
-                );
-                if (!tables.length) return;
-                const rows = Array.from(tables[tables.length - 1].querySelectorAll('tr'));
-                if (rows.length < 2) return;
-                const h = Array.from(rows[0].querySelectorAll('th, td')).map(c => c.innerText.trim());
-                const pts = rows.slice(1).map(tr => {
-                  const c = Array.from(tr.querySelectorAll('td, th')).map(x => x.innerText.trim());
-                  return { label: c[0], x: parseFloat(c[1]), y: parseFloat(c[2]) };
-                }).filter(p => !isNaN(p.x) && !isNaN(p.y));
-                if (pts.length < 2) return;
-
-                const n = pts.length;
-                const sX = pts.reduce((a, p) => a + p.x, 0);
-                const sY = pts.reduce((a, p) => a + p.y, 0);
-                const sXY = pts.reduce((a, p) => a + p.x * p.y, 0);
-                const sXX = pts.reduce((a, p) => a + p.x * p.x, 0);
-                const sYY = pts.reduce((a, p) => a + p.y * p.y, 0);
-                const m = (n * sXY - sX * sY) / (n * sXX - sX * sX);
-                const b = (sY - m * sX) / n;
-                const r2 = Math.pow((n * sXY - sX * sY) / Math.sqrt((n * sXX - sX * sX) * (n * sYY - sY * sY)), 2);
-
-                const xs = pts.map(p => p.x);
-                const ys = pts.map(p => p.y);
-                const minX = Math.min(...xs);
-                const maxX = Math.max(...xs);
-                const minY = Math.min(...ys);
-                const maxY = Math.max(...ys);
-                const padX = (maxX - minX) * 0.15 || 1;
-                const padY = (maxY - minY) * 0.18 || 1;
-                const x0 = minX - padX;
-                const x1 = maxX + padX;
-                const y0 = minY - padY;
-                const y1 = maxY + padY;
-
-                const W = 560, H = 360, L = 68, R = 24, T = 44, B = 54;
-                const sx = x => L + ((x - x0) / (x1 - x0)) * (W - L - R);
-                const sy = y => H - B - ((y - y0) / (y1 - y0)) * (H - T - B);
-
-                let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;font-family:-apple-system,sans-serif">';
-                svg += '<circle cx="' + (W - 295) + '" cy="18" r="5" fill="#8da6b8"/>';
-                svg += '<text x="' + (W - 285) + '" y="22" font-size="12.5" fill="#334155">實驗數據</text>';
-                svg += '<line x1="' + (W - 215) + '" y1="18" x2="' + (W - 195) + '" y2="18" stroke="#e29ca3" stroke-width="2.5"/>';
-                svg += '<text x="' + (W - 188) + '" y="22" font-size="12.5" fill="#334155">y = ' + m.toFixed(3) + 'x + ' + b.toFixed(3) + ' (R² = ' + r2.toFixed(3) + ')</text>';
-
-                for (let i = 0; i <= 5; i++) {
-                  const gx = L + (i / 5) * (W - L - R);
-                  const gy = T + (i / 5) * (H - T - B);
-                  const vx = x0 + (i / 5) * (x1 - x0);
-                  const vy = y1 - (i / 5) * (y1 - y0);
-                  svg += '<line x1="' + gx + '" y1="' + T + '" x2="' + gx + '" y2="' + (H - B) + '" stroke="#e2e8f0" stroke-width="1"/>';
-                  svg += '<line x1="' + L + '" y1="' + gy + '" x2="' + (W - R) + '" y2="' + gy + '" stroke="#e2e8f0" stroke-width="1"/>';
-                  svg += '<text x="' + gx + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11.5" fill="#64748b">' + Math.round(vx * 10) / 10 + '</text>';
-                  svg += '<text x="' + (L - 10) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="11.5" fill="#64748b">' + Math.round(vy * 10) / 10 + '</text>';
-                }
-                svg += '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (H - B) + '" stroke="#94a3b8" stroke-width="1.3"/>';
-                svg += '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - R) + '" y2="' + (H - B) + '" stroke="#94a3b8" stroke-width="1.3"/>';
-                svg += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="14" fill="#334155">' + (h[1] || 'X 軸') + '</text>';
-                svg += '<text x="18" y="' + ((T + H - B) / 2) + '" text-anchor="middle" font-size="14" fill="#334155" transform="rotate(-90, 18, ' + ((T + H - B) / 2) + ')">' + (h[2] || 'Y 軸') + '</text>';
-
-                svg += '<line x1="' + sx(minX) + '" y1="' + sy(m * minX + b) + '" x2="' + sx(maxX) + '" y2="' + sy(m * maxX + b) + '" stroke="#e29ca3" stroke-width="2.5"/>';
-                pts.forEach(p => {
-                  svg += '<circle cx="' + sx(p.x) + '" cy="' + sy(p.y) + '" r="5" fill="#8da6b8" stroke="#fff" stroke-width="1.5">';
-                  svg += '<title>' + p.label + ': (' + p.x + ', ' + p.y + ')</title></circle>';
-                });
-                svg += '</svg>';
-
-                const wrap = document.createElement('div');
-                wrap.style.cssText = 'max-width:600px;margin:16px 0;padding:22px 26px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;corner-shape:superellipse(1.6);box-shadow:0 1px 3px rgba(15,23,42,.04)';
-                wrap.innerHTML = svg;
-                pre.style.display = 'none';
-                pre.parentNode.insertBefore(wrap, pre);
-              });
-            };
-
-            document.addEventListener('DOMContentLoaded', initFeatures);
-            document.addEventListener('nav', () => { runGenie(); initFeatures(); });
-            new MutationObserver(() => {
-              if (lastRect) setTimeout(() => { runGenie(); initFeatures(); }, 10);
-            }).observe(document.documentElement, { childList: true, subtree: true });
-          })();
-        `}} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: [
+              "(function(){",
+              "if(window._ok)return;window._ok=1;",
+              "var r=null;",
+              "document.addEventListener('pointerdown',function(e){var a=e.target.closest('a');if(a&&a.origin===location.origin)r=a.getBoundingClientRect();},true);",
+              "function g(){",
+              "if(!r||!r.width)return;var s=r;r=null;",
+              "var t=document.querySelector('.center>article')||document.querySelector('.popover-hint');if(!t)return;",
+              "var d=t.getBoundingClientRect();if(!d.width)return;",
+              "var b=document.createElement('div');b.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:99999;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.08))';",
+              "var svg=document.createElementNS('http://w3.org');svg.setAttribute('width','100%');svg.setAttribute('height','100%');",
+              "var p=document.createElementNS('http://w3.org');p.setAttribute('fill','rgba(255,255,255,0.92)');",
+              "svg.appendChild(p);b.appendChild(svg);document.body.appendChild(b);",
+              "var dh=Math.min(d.height,window.innerHeight-d.top+20),t0=performance.now(),dur=460;",
+              "function step(now){",
+              "var k=Math.min((now-t0)/dur,1),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;",
+              "var lt=Math.max(0,Math.min(1,e/.68)),st=lt*lt*(3-2*lt);",
+              "var lb=Math.max(0,Math.min(1,(e-.32)/.68)),sb=lb*lb*(3-2*lb);",
+              "var x1=s.left+(d.left-s.left)*st,x2=x1+s.width+(d.width-s.width)*st,y1=s.top+(d.top-s.top)*e;",
+              "var x3=s.left+(d.left-s.left)*sb,x4=x3+s.width+(d.width-s.width)*sb,y2=(s.top+s.height)+(d.top+dh-(s.top+s.height))*e;",
+              "var my=(y1+y2)/2;",
+              "p.setAttribute('d',['M',x1,y1,'L',x2,y1,'C',x2,my,x4,my,x4,y2,'L',x3,y2,'C',x3,my,x1,my,x1,y1,'Z'].join(' '));",
+              "p.style.opacity=k<.7?1:(1-(k-.7)/.3);",
+              "if(k<1)requestAnimationFrame(step);else b.remove();",
+              "}requestAnimationFrame(step);",
+              "}",
+"function init(){",
+              "var bodyEl=document.getElementById('quartz-body');",
+              "if(bodyEl&&!document.querySelector('.sidebar-toggle-btn')){",
+              "var lb=document.createElement('div');lb.className='sidebar-toggle-btn left-btn';lb.innerHTML='‹';",
+              "lb.onclick=function(){bodyEl.classList.toggle('left-collapsed');lb.innerHTML=bodyEl.classList.contains('left-collapsed')?'›':'‹';};",
+              "var rb=document.createElement('div');rb.className='sidebar-toggle-btn right-btn';rb.innerHTML='›';",
+              "rb.onclick=function(){bodyEl.classList.toggle('right-collapsed');rb.innerHTML=bodyEl.classList.contains('right-collapsed')?'‹':'›';};",
+              "bodyEl.parentNode.appendChild(lb);bodyEl.parentNode.appendChild(rb);",
+              "}",
+              "document.querySelectorAll('pre[data-language=\"dataviewjs\"],code.language-dataviewjs').forEach(function(blk){",
+              "var pre=blk.tagName==='PRE'?blk:blk.closest('pre');if(!pre||pre.dataset.rendered)return;pre.dataset.rendered='true';",
+              "var art=pre.closest('article')||document.body;",
+              "var tbls=Array.from(art.querySelectorAll('table')).filter(function(t){return(t.compareDocumentPosition(pre)&4)!==0;});if(!tbls.length)return;",
+              "var rows=Array.from(tbls[tbls.length-1].querySelectorAll('tr'));if(rows.length<2)return;",
+              "var h=Array.from(rows[0].querySelectorAll('th,td')).map(function(c){return c.innerText.trim();});",
+              "var pts=rows.slice(1).map(function(tr){var c=Array.from(tr.querySelectorAll('td,th')).map(function(x){return x.innerText.trim();});return{label:c[0],x:parseFloat(c[1]),y:parseFloat(c[2])};}).filter(function(p){return!isNaN(p.x)&&!isNaN(p.y);});if(pts.length<2)return;",
+              "var n=pts.length,sX=pts.reduce(function(a,p){return a+p.x;},0),sY=pts.reduce(function(a,p){return a+p.y;},0);",
+              "var sXY=pts.reduce(function(a,p){return a+p.x*p.y;},0),sXX=pts.reduce(function(a,p){return a+p.x*p.x;},0),sYY=pts.reduce(function(a,p){return a+p.y*p.y;},0);",
+              "var m=(n*sXY-sX*sY)/(n*sXX-sX*sX),b=(sY-m*sX)/n,r2=Math.pow((n*sXY-sX*sY)/Math.sqrt((n*sXX-sX*sX)*(n*sYY-sY*sY)),2);",
+              "var xs=pts.map(function(p){return p.x;}),ys=pts.map(function(p){return p.y;});",
+              "var minX=Math.min.apply(null,xs),maxX=Math.max.apply(null,xs),minY=Math.min.apply(null,ys),maxY=Math.max.apply(null,ys);",
+              "var padX=(maxX-minX)*.15||1,padY=(maxY-minY)*.18||1,x0=minX-padX,x1=maxX+padX,y0=minY-padY,y1=maxY+padY;",
+              "var W=560,H=360,L=68,R=24,T=44,B=54,sx=function(x){return L+((x-x0)/(x1-x0))*(W-L-R);},sy=function(y){return H-B-((y-y0)/(y1-y0))*(H-T-B);};",
+              "var s=['<svg viewBox=\"0 0 560 360\" style=\"width:100%;height:auto;font-family:-apple-system,sans-serif\">',",
+              "'<circle cx=\"265\" cy=\"18\" r=\"5\" fill=\"#8da6b8\"/><text x=\"275\" y=\"22\" font-size=\"12.5\" fill=\"#334155\">實驗數據</text>',",
+              "'<line x1=\"345\" y1=\"18\" x2=\"365\" y2=\"18\" stroke=\"#e29ca3\" stroke-width=\"2.5\"/>',",
+              "'<text x=\"372\" y=\"22\" font-size=\"12.5\" fill=\"#334155\">y = '+m.toFixed(3)+'x + '+b.toFixed(3)+' (R² = '+r2.toFixed(3)+')</text>'];",
+              "for(var i=0;i<=5;i++){var gx=L+(i/5)*(W-L-R),gy=T+(i/5)*(H-T-B),vx=x0+(i/5)*(x1-x0),vy=y1-(i/5)*(y1-y0);",
+              "s.push('<line x1=\"'+gx+'\" y1=\"'+T+'\" x2=\"'+gx+'\" y2=\"'+(H-B)+'\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>');",
+              "s.push('<line x1=\"'+L+'\" y1=\"'+gy+'\" x2=\"'+(W-R)+'\" y2=\"'+gy+'\" stroke=\"#e2e8f0\" stroke-width=\"1\"/>');",
+              "s.push('<text x=\"'+gx+'\" y=\"'+(H-B+18)+'\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#64748b\">'+(Math.round(vx*10)/10)+'</text>');",
+              "s.push('<text x=\"'+(L-10)+'\" y=\"'+(gy+4)+'\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#64748b\">'+(Math.round(vy*10)/10)+'</text>');}",
+              "s.push('<line x1=\"'+L+'\" y1=\"'+T+'\" x2=\"'+L+'\" y2=\"'+(H-B)+'\" stroke=\"#94a3b8\" stroke-width=\"1.3\"/>');",
+              "s.push('<line x1=\"'+L+'\" y1=\"'+(H-B)+'\" x2=\"'+(W-R)+'\" y2=\"'+(H-B)+'\" stroke=\"#94a3b8\" stroke-width=\"1.3\"/>');",
+              "s.push('<text x=\"'+((L+W-R)/2)+'\" y=\"'+(H-12)+'\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">'+(h[1]||'X 軸')+'</text>');",
+              "s.push('<text x=\"18\" y=\"'+((T+H-B)/2)+'\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\" transform=\"rotate(-90,18,'+((T+H-B)/2)+')\">'+(h[2]||'Y 軸')+'</text>');",
+              "s.push('<line x1=\"'+sx(minX)+'\" y1=\"'+sy(m*minX+b)+'\" x2=\"'+sx(maxX)+'\" y2=\"'+sy(m*maxX+b)+'\" stroke=\"#e29ca3\" stroke-width=\"2.5\"/>');",
+              "pts.forEach(function(p){s.push('<circle cx=\"'+sx(p.x)+'\" cy=\"'+sy(p.y)+'\" r=\"5\" fill=\"#8da6b8\" stroke=\"#fff\" stroke-width=\"1.5\"><title>'+p.label+': ('+p.x+', '+p.y+')</title></circle>');});",
+              "s.push('</svg>');",
+              "var w=document.createElement('div');w.style.cssText='max-width:600px;margin:16px 0;padding:22px 26px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;corner-shape:superellipse(1.6);box-shadow:0 1px 3px rgba(15,23,42,.04)';",
+              "w.innerHTML=s.join('');pre.style.display='none';pre.parentNode.insertBefore(w,pre);",
+              "});",
+              "}",
+              "document.addEventListener('DOMContentLoaded',init);",
+              "document.addEventListener('nav',function(){g();init();});",
+              "new MutationObserver(function(){if(r)setTimeout(function(){g();init();},10);}).observe(document.documentElement,{childList:true,subtree:true});",
+              "})();"
+            ].join("")
+          }}
+        />
       </head>
     )
   }
