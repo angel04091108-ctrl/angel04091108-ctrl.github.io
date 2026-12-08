@@ -1222,24 +1222,30 @@ code, pre, code * {
 // 【Apple 物理動態質感】選單點擊彈性回饋 + 切換檔案 A4 紙張絲滑浮現動畫
 // =========================================================
 
-// 1. 定義 Apple 經典物理進場動畫（微縮放大 + 輕柔上浮 + 清晰化）
+// =========================================================
+// 【Apple 從左側欄「扭出來」立體展開動態】
+// =========================================================
 @keyframes appleDocumentReveal {
   0% {
     opacity: 0;
-    transform: translateY(10px) scale(0.985);
+    transform: perspective(1200px) translateX(-48px) scale(0.88) rotateY(-6deg);
+  }
+  65% {
+    opacity: 1;
+    transform: perspective(1200px) translateX(4px) scale(1.008) rotateY(0.8deg);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: perspective(1200px) translateX(0) scale(1) rotateY(0deg);
   }
 }
 
-// 2. 每次點擊切換檔案時，中間 A4 紙張套用 Apple 物理進場動畫
 .center > article,
 .center > div:not(.page-footer),
 .popover-hint {
-  animation: appleDocumentReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
-  transform-origin: center top;
+  animation: appleDocumentReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: left center !important; // 鎖定從左側欄邊緣為起點彈出！
+  will-change: transform, opacity;
 }
 
 
