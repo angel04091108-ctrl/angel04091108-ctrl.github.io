@@ -1193,3 +1193,28 @@ code, pre, code * {
   }
 }
 
+// =========================================================
+// 【調回指定暖灰玻璃色】保留 26px 大圓角與雙層白邊，還原圖中溫潤暖灰漸層
+// =========================================================
+@media all and (min-width: 1024px) {
+  .sidebar.left,
+  .sidebar.right {
+    border-radius: 26px !important;
+    corner-shape: superellipse(1.6) !important;
+    background: linear-gradient(
+      180deg,
+      rgba(242, 241, 239, 0.78) 0%,
+      rgba(232, 228, 226, 0.72) 50%,
+      rgba(226, 220, 218, 0.76) 100%
+    ) !important;
+    backdrop-filter: blur(28px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+    border: none !important;
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.08),
+      inset 0 0 0 1.5px rgba(255, 255, 255, 0.85),
+      0 12px 32px rgba(0, 0, 0, 0.08),
+      0 2px 6px rgba(0, 0, 0, 0.04) !important;
+  }
+}
+
