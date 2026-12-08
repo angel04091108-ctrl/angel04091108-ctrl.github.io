@@ -159,10 +159,10 @@ export default (() => {
 
               const dstH = Math.min(dst.height, window.innerHeight - dst.top + 40);
               const t0 = performance.now();
-              const dur = 500;
+                            const dur = 380;
               const step = (now) => {
                 const p = Math.min((now - t0) / dur, 1);
-                const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+                const ease = 1 - Math.pow(1 - p, 3.5);
                 for (let i = 0; i < slices; i++) {
                   const r = i / (slices - 1);
                   const lt = Math.max(0, Math.min(1, (ease - r * 0.32) / (1 - r * 0.32)));
