@@ -71,7 +71,6 @@ export default (() => {
           </>
         )}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
         <meta property="og:site_name" content={cfg.pageTitle} />
         <meta property="og:title" content={title} />
         <meta property="og:type" content={isArticle ? "article" : "website"} />
@@ -181,7 +180,6 @@ export default (() => {
               };
               requestAnimationFrame(step);
             };
-
             const initFeatures = () => {
               const bodyEl = document.getElementById('quartz-body');
               if (bodyEl && !document.querySelector('.sidebar-toggle-btn')) {
@@ -208,7 +206,9 @@ export default (() => {
                 if (!pre || pre.dataset.rendered) return;
                 pre.dataset.rendered = "true";
                 const article = pre.closest('article') || document.body;
-                const tables = Array.from(article.querySelectorAll('table')).filter(t => (t.compareDocumentPosition(pre) & 4) !== 0);
+                const tables = Array.from(article.querySelectorAll('table')).filter(
+                  t => (t.compareDocumentPosition(pre) & 4) !== 0
+                );
                 if (!tables.length) return;
                 const rows = Array.from(tables[tables.length - 1].querySelectorAll('tr'));
                 if (rows.length < 2) return;
@@ -219,27 +219,44 @@ export default (() => {
                 }).filter(p => !isNaN(p.x) && !isNaN(p.y));
                 if (pts.length < 2) return;
 
-                const n = pts.length, sX = pts.reduce((a, p) => a + p.x, 0), sY = pts.reduce((a, p) => a + p.y, 0);
-                const sXY = pts.reduce((a, p) => a + p.x * p.y, 0), sXX = pts.reduce((a, p) => a + p.x * p.x, 0), sYY = pts.reduce((a, p) => a + p.y * p.y, 0);
-                const m = (n * sXY - sX * sY) / (n * sXX - sX * sX), b = (sY - m * sX) / n;
+                const n = pts.length;
+                const sX = pts.reduce((a, p) => a + p.x, 0);
+                const sY = pts.reduce((a, p) => a + p.y, 0);
+                const sXY = pts.reduce((a, p) => a + p.x * p.y, 0);
+                const sXX = pts.reduce((a, p) => a + p.x * p.x, 0);
+                const sYY = pts.reduce((a, p) => a + p.y * p.y, 0);
+                const m = (n * sXY - sX * sY) / (n * sXX - sX * sX);
+                const b = (sY - m * sX) / n;
                 const r2 = Math.pow((n * sXY - sX * sY) / Math.sqrt((n * sXX - sX * sX) * (n * sYY - sY * sY)), 2);
 
-                const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
-                const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
-                const padX = (maxX - minX) * 0.15 || 1, padY = (maxY - minY) * 0.18 || 1;
-                const x0 = minX - padX, x1 = maxX + padX, y0 = minY - padY, y1 = maxY + padY;
+                const xs = pts.map(p => p.x);
+                const ys = pts.map(p => p.y);
+                const minX = Math.min(...xs);
+                const maxX = Math.max(...xs);
+                const minY = Math.min(...ys);
+                const maxY = Math.max(...ys);
+                const padX = (maxX - minX) * 0.15 || 1;
+                const padY = (maxY - minY) * 0.18 || 1;
+                const x0 = minX - padX;
+                const x1 = maxX + padX;
+                const y0 = minY - padY;
+                const y1 = maxY + padY;
 
                 const W = 560, H = 360, L = 68, R = 24, T = 44, B = 54;
                 const sx = x => L + ((x - x0) / (x1 - x0)) * (W - L - R);
                 const sy = y => H - B - ((y - y0) / (y1 - y0)) * (H - T - B);
 
                 let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;font-family:-apple-system,sans-serif">';
-                svg += '<circle cx="' + (W - 295) + '" cy="18" r="5" fill="#8da6b8"/><text x="' + (W - 285) + '" y="22" font-size="12.5" fill="#334155">實驗數據</text>';
-                svg += '<line x1="' + (W - 215) + '" y1="18" x2="' + (W - 195) + '" y2="18" stroke="#e29ca3" stroke-width="2.5"/><text x="' + (W - 188) + '" y="22" font-size="12.5" fill="#334155">y = ' + m.toFixed(3) + 'x + ' + b.toFixed(3) + ' (R² = ' + r2.toFixed(3) + ')</text>';
+                svg += '<circle cx="' + (W - 295) + '" cy="18" r="5" fill="#8da6b8"/>';
+                svg += '<text x="' + (W - 285) + '" y="22" font-size="12.5" fill="#334155">實驗數據</text>';
+                svg += '<line x1="' + (W - 215) + '" y1="18" x2="' + (W - 195) + '" y2="18" stroke="#e29ca3" stroke-width="2.5"/>';
+                svg += '<text x="' + (W - 188) + '" y="22" font-size="12.5" fill="#334155">y = ' + m.toFixed(3) + 'x + ' + b.toFixed(3) + ' (R² = ' + r2.toFixed(3) + ')</text>';
 
                 for (let i = 0; i <= 5; i++) {
-                  const gx = L + (i / 5) * (W - L - R), gy = T + (i / 5) * (H - T - B);
-                  const vx = x0 + (i / 5) * (x1 - x0), vy = y1 - (i / 5) * (y1 - y0);
+                  const gx = L + (i / 5) * (W - L - R);
+                  const gy = T + (i / 5) * (H - T - B);
+                  const vx = x0 + (i / 5) * (x1 - x0);
+                  const vy = y1 - (i / 5) * (y1 - y0);
                   svg += '<line x1="' + gx + '" y1="' + T + '" x2="' + gx + '" y2="' + (H - B) + '" stroke="#e2e8f0" stroke-width="1"/>';
                   svg += '<line x1="' + L + '" y1="' + gy + '" x2="' + (W - R) + '" y2="' + gy + '" stroke="#e2e8f0" stroke-width="1"/>';
                   svg += '<text x="' + gx + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11.5" fill="#64748b">' + Math.round(vx * 10) / 10 + '</text>';
@@ -252,7 +269,8 @@ export default (() => {
 
                 svg += '<line x1="' + sx(minX) + '" y1="' + sy(m * minX + b) + '" x2="' + sx(maxX) + '" y2="' + sy(m * maxX + b) + '" stroke="#e29ca3" stroke-width="2.5"/>';
                 pts.forEach(p => {
-                  svg += '<circle cx="' + sx(p.x) + '" cy="' + sy(p.y) + '" r="5" fill="#8da6b8" stroke="#fff" stroke-width="1.5"><title>' + p.label + ': (' + p.x + ', ' + p.y + ')</title></circle>';
+                  svg += '<circle cx="' + sx(p.x) + '" cy="' + sy(p.y) + '" r="5" fill="#8da6b8" stroke="#fff" stroke-width="1.5">';
+                  svg += '<title>' + p.label + ': (' + p.x + ', ' + p.y + ')</title></circle>';
                 });
                 svg += '</svg>';
 
@@ -261,27 +279,22 @@ export default (() => {
                 wrap.innerHTML = svg;
                 pre.style.display = 'none';
                 pre.parentNode.insertBefore(wrap, pre);
-              const crumbs = Array.from(document.querySelectorAll('.breadcrumb-container .breadcrumb-element'));
-              crumbs.forEach((el, idx) => {
+              });
+
+              document.querySelectorAll('.breadcrumb-container .breadcrumb-element').forEach((el, idx, arr) => {
                 const target = el.querySelector('a') || el.querySelector('p');
                 if (!target || target.dataset.iconAdded) return;
                 target.dataset.iconAdded = 'true';
-                let svgStr = '';
+                const wrap = document.createElement('span');
+                wrap.style.cssText = 'display:inline-flex;align-items:center;margin-right:5px;flex-shrink:0;';
                 if (idx === 0) {
-                  // Apple iCloud 漸層立體藍雲朵
-                  svgStr = '<svg width="16" height="16" viewBox="0 0 24 24" style="flex-shrink:0;margin-right:5px;filter:drop-shadow(0 1px 1px rgba(0,80,180,0.18))"><defs><linearGradient id="appleCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#80D0FF"/><stop offset="55%" stop-color="#4A9FF5"/><stop offset="100%" stop-color="#2E7CE6"/></linearGradient></defs><path fill="url(#appleCloud)" d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/><circle cx="7.5" cy="14.5" r="4" fill="#ffffff" fill-opacity="0.22"/></svg>';
-                } else if (idx < crumbs.length - 1) {
-                  // macOS 經典漸層雙層立體藍資料夾
-                  svgStr = '<svg width="15" height="15" viewBox="0 0 24 24" style="flex-shrink:0;margin-right:5px;filter:drop-shadow(0 1px 1px rgba(0,80,180,0.15))"><defs><linearGradient id="appleFolderFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CD4FF"/><stop offset="100%" stop-color="#3E9BFF"/></linearGradient></defs><path fill="#2680EB" d="M3 5.5C3 4.67 3.67 4 4.5 4h4.8c.45 0 .88.2 1.16.55L11.6 6H19.5c.83 0 1.5.67 1.5 1.5v2H3v-4z"/><rect x="2" y="7.5" width="20" height="12.5" rx="2.5" fill="url(#appleFolderFront)"/><line x1="3" y1="8.2" x2="21" y2="8.2" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/></svg>';
+                  wrap.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24"><defs><linearGradient id="cG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#80D0FF"/><stop offset="100%" stop-color="#2E7CE6"/></linearGradient></defs><path fill="url(#cG)" d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/><circle cx="7.5" cy="14.5" r="4" fill="#fff" fill-opacity="0.22"/></svg>';
+                } else if (idx < arr.length - 1) {
+                  wrap.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24"><defs><linearGradient id="fG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CD4FF"/><stop offset="100%" stop-color="#3E9BFF"/></linearGradient></defs><path fill="#2680EB" d="M3 5.5C3 4.67 3.67 4 4.5 4h4.8c.45 0 .88.2 1.16.55L11.6 6H19.5c.83 0 1.5.67 1.5 1.5v2H3v-4z"/><rect x="2" y="7.5" width="20" height="12.5" rx="2.5" fill="url(#fG)"/><line x1="3" y1="8.2" x2="21" y2="8.2" stroke="#fff" stroke-opacity="0.55" stroke-width="1"/></svg>';
                 } else {
-                  // macOS 純白折角文件圖示
-                  svgStr = '<svg width="14" height="15" viewBox="0 0 24 24" style="flex-shrink:0;margin-right:5px;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.1))"><path fill="#ffffff" stroke="#98989d" stroke-width="1.5" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="#e5e5ea" d="M14 2v6h6z"/><path fill="none" stroke="#98989d" stroke-width="1.5" d="M14 2v6h6"/></svg>';
+                  wrap.innerHTML = '<svg width="14" height="15" viewBox="0 0 24 24"><path fill="#fff" stroke="#98989d" stroke-width="1.5" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="#e5e5ea" d="M14 2v6h6z"/><path fill="none" stroke="#98989d" stroke-width="1.5" d="M14 2v6h6"/></svg>';
                 }
-                target.insertAdjacentHTML('afterbegin', svgStr);
-              });
-
-              });
-
+                target.prepend(wrap);
               });
             };
 
