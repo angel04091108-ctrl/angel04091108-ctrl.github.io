@@ -328,6 +328,21 @@ export default (() => {
               });
             };
 
+            const scrollTimers = new WeakMap();
+            const showScrollbar = (el) => {
+              if (!el) return;
+              el.classList.add('is-scrolling');
+              clearTimeout(scrollTimers.get(el));
+              scrollTimers.set(el, setTimeout(() => {
+                el.classList.remove('is-scrolling');
+              }, 850));
+            };
+            ['scroll', 'wheel'].forEach((evt) => {
+              document.addEventListener(evt, (e) => {
+                const box = e.target.closest ? e.target.closest('.center, .sidebar.left, .sidebar.right') : null;
+                if (box) showScrollbar(box);
+              }, { passive: true, capture: true });
+            });
 
             document.addEventListener('DOMContentLoaded', () => { initFeatures(); syncFolderIcons(); });
             document.addEventListener('nav', () => { runGenie(); initFeatures(); syncFolderIcons(); });
