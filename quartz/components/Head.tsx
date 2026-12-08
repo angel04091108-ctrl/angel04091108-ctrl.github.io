@@ -144,37 +144,38 @@ export default (() => {
               if (!dst.width) return;
 
               target.style.opacity = '0';
-              const slices = 18;
+              const slices = 32;
               const box = document.createElement('div');
-              box.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:99999;';
+              box.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:99999;filter:drop-shadow(0 6px 24px rgba(0,0,0,0.08));';
               document.body.appendChild(box);
 
               const els = Array.from({ length: slices }, (_, i) => {
                 const d = document.createElement('div');
-                d.style.cssText = 'position:fixed;background:#ffffff;box-shadow:0 4px 24px rgba(0,0,0,0.08);';
+                d.style.cssText = 'position:fixed;background:#ffffff;';
                 if (i === 0) d.style.borderRadius = '16px 16px 0 0';
                 if (i === slices - 1) d.style.borderRadius = '0 0 16px 16px';
                 box.appendChild(d);
                 return d;
               });
 
+              const dstH = Math.min(dst.height, window.innerHeight - dst.top + 40);
               const t0 = performance.now();
-              const dur = 550;
+              const dur = 500;
               const step = (now) => {
                 const p = Math.min((now - t0) / dur, 1);
                 const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
                 for (let i = 0; i < slices; i++) {
                   const r = i / (slices - 1);
-                  const lt = Math.max(0, Math.min(1, (ease - r * 0.38) / (1 - r * 0.38)));
+                  const lt = Math.max(0, Math.min(1, (ease - r * 0.32) / (1 - r * 0.32)));
                   const sc = lt * lt * (3 - 2 * lt);
-                  const sT = src.top + r * src.height, dT = dst.top + r * dst.height;
-                  const sH = src.height / slices + 1, dH = dst.height / slices + 1;
+                  const sT = src.top + r * src.height, dT = dst.top + r * dstH;
+                  const sH = src.height / slices + 2, dH = dstH / slices + 2;
                   const el = els[i];
                   el.style.left = (src.left + (dst.left - src.left) * sc) + 'px';
                   el.style.top = (sT + (dT - sT) * ease) + 'px';
                   el.style.width = (src.width + (dst.width - src.width) * sc) + 'px';
                   el.style.height = (sH + (dH - sH) * ease) + 'px';
-                  el.style.opacity = Math.min(1, p * 3);
+                  el.style.opacity = Math.min(1, p * 3.5);
                 }
                 if (p < 1) requestAnimationFrame(step);
                 else { target.style.opacity = '1'; box.remove(); }
