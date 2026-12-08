@@ -71,7 +71,6 @@ export default (() => {
           </>
         )}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
         <meta property="og:site_name" content={cfg.pageTitle} />
         <meta property="og:title" content={title} />
         <meta property="og:type" content={isArticle ? "article" : "website"} />
@@ -119,11 +118,76 @@ export default (() => {
             return resource
           }
         })}
+
         <script dangerouslySetInnerHTML={{__html: `
           (() => {
             if (window._quartzEnhanced) return;
             window._quartzEnhanced = true;
+            let lastRect = null;
 
+            document.addEventListener('pointerdown', (e) => {
+              const a = e.target.closest('a');
+              if (a && a.href && a.origin === location.origin) {
+                lastRect = a.getBoundingClientRect();
+              }
+            }, true);
+
+            const runGenie = () => {
+              if (!lastRect || !lastRect.width) return;
+              const src = lastRect;
+              lastRect = null;
+
+              const target = document.querySelector('.center > article') || document.querySelector('.popover-hint');
+              if (!target) return;
+              const dst = target.getBoundingClientRect();
+              if (!dst.width) return;
+
+              const box = document.createElement('div');
+              box.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:99999;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.08));';
+              const svg = document.createElementNS('http://w3.org', 'svg');
+              svg.setAttribute('width', '100%');
+              svg.setAttribute('height', '100%');
+              const path = document.createElementNS('http://w3.org', 'path');
+              path.setAttribute('fill', 'rgba(255, 255, 255, 0.92)');
+              svg.appendChild(path);
+              box.appendChild(svg);
+              document.body.appendChild(box);
+
+              const dstH = Math.min(dst.height, window.innerHeight - dst.top + 20);
+              const t0 = performance.now();
+              const dur = 460;
+              const step = (now) => {
+                const p = Math.min((now - t0) / dur, 1);
+                const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+
+                const ltTop = Math.max(0, Math.min(1, ease / 0.68));
+                const scTop = ltTop * ltTop * (3 - 2 * ltTop);
+                const ltBot = Math.max(0, Math.min(1, (ease - 0.32) / 0.68));
+                const scBot = ltBot * ltBot * (3 - 2 * ltBot);
+
+                const xLT = src.left + (dst.left - src.left) * scTop;
+                const xRT = xLT + src.width + (dst.width - src.width) * scTop;
+                const yT = src.top + (dst.top - src.top) * ease;
+
+                const xLB = src.left + (dst.left - src.left) * scBot;
+                const xRB = xLB + src.width + (dst.width - src.width) * scBot;
+                const yB = (src.top + src.height) + (dst.top + dstH - (src.top + src.height)) * ease;
+
+                const midY = (yT + yB) / 2;
+                const d = 'M ' + xLT + ' ' + yT +
+                          ' L ' + xRT + ' ' + yT +
+                          ' C ' + xRT + ' ' + midY + ', ' + xRB + ' ' + midY + ', ' + xRB + ' ' + yB +
+                          ' L ' + xLB + ' ' + yB +
+                          ' C ' + xLB + ' ' + midY + ', ' + xLT + ' ' + midY + ', ' + xLT + ' ' + yT + ' Z';
+
+                path.setAttribute('d', d);
+                path.style.opacity = p < 0.7 ? 1 : (1 - (p - 0.7) / 0.3);
+
+                if (p < 1) requestAnimationFrame(step);
+                else box.remove();
+              };
+              requestAnimationFrame(step);
+            };
             const initFeatures = () => {
               const bodyEl = document.getElementById('quartz-body');
               if (bodyEl && !document.querySelector('.sidebar-toggle-btn')) {
@@ -173,10 +237,18 @@ export default (() => {
                 const b = (sY - m * sX) / n;
                 const r2 = Math.pow((n * sXY - sX * sY) / Math.sqrt((n * sXX - sX * sX) * (n * sYY - sY * sY)), 2);
 
-                const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
-                const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
-                const padX = (maxX - minX) * 0.15 || 1, padY = (maxY - minY) * 0.18 || 1;
-                const x0 = minX - padX, x1 = maxX + padX, y0 = minY - padY, y1 = maxY + padY;
+                const xs = pts.map(p => p.x);
+                const ys = pts.map(p => p.y);
+                const minX = Math.min(...xs);
+                const maxX = Math.max(...xs);
+                const minY = Math.min(...ys);
+                const maxY = Math.max(...ys);
+                const padX = (maxX - minX) * 0.15 || 1;
+                const padY = (maxY - minY) * 0.18 || 1;
+                const x0 = minX - padX;
+                const x1 = maxX + padX;
+                const y0 = minY - padY;
+                const y1 = maxY + padY;
 
                 const W = 560, H = 360, L = 68, R = 24, T = 44, B = 54;
                 const sx = x => L + ((x - x0) / (x1 - x0)) * (W - L - R);
@@ -189,8 +261,10 @@ export default (() => {
                 svg += '<text x="' + (W - 188) + '" y="22" font-size="12.5" fill="#334155">y = ' + m.toFixed(3) + 'x + ' + b.toFixed(3) + ' (R² = ' + r2.toFixed(3) + ')</text>';
 
                 for (let i = 0; i <= 5; i++) {
-                  const gx = L + (i / 5) * (W - L - R), gy = T + (i / 5) * (H - T - B);
-                  const vx = x0 + (i / 5) * (x1 - x0), vy = y1 - (i / 5) * (y1 - y0);
+                  const gx = L + (i / 5) * (W - L - R);
+                  const gy = T + (i / 5) * (H - T - B);
+                  const vx = x0 + (i / 5) * (x1 - x0);
+                  const vy = y1 - (i / 5) * (y1 - y0);
                   svg += '<line x1="' + gx + '" y1="' + T + '" x2="' + gx + '" y2="' + (H - B) + '" stroke="#e2e8f0" stroke-width="1"/>';
                   svg += '<line x1="' + L + '" y1="' + gy + '" x2="' + (W - R) + '" y2="' + gy + '" stroke="#e2e8f0" stroke-width="1"/>';
                   svg += '<text x="' + gx + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11.5" fill="#64748b">' + Math.round(vx * 10) / 10 + '</text>';
@@ -217,7 +291,10 @@ export default (() => {
             };
 
             document.addEventListener('DOMContentLoaded', initFeatures);
-            document.addEventListener('nav', initFeatures);
+            document.addEventListener('nav', () => { runGenie(); initFeatures(); });
+            new MutationObserver(() => {
+              if (lastRect) setTimeout(() => { runGenie(); initFeatures(); }, 10);
+            }).observe(document.documentElement, { childList: true, subtree: true });
           })();
         `}} />
       </head>
