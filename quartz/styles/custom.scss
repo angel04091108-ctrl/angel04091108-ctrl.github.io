@@ -1275,30 +1275,30 @@ code, pre, code * {
   }
 }
 // =========================================================
-// 【macOS Finder 底部狀態路徑列】貼齊視窗底邊、不透明不透字 + 完整藍雲朵/資料夾圖示
+// 【macOS Finder 底部路徑列】將頂端 Breadcrumbs 移至最下方並還原 Finder 圖示與質感
 // =========================================================
 @media all and (min-width: 1024px) {
+  // 1. 留出底部空間避免遮住 A4 紙張最底端內容
   .center {
-    padding-bottom: 3.5rem !important;
+    padding-bottom: 4.5rem !important;
   }
 
-  // 1. 貼齊中間視窗最底邊的 Finder 狀態列（非懸浮圓角、實心微灰底色完全不透後方文字）
+  // 2. 將導覽列固定在中間閱讀區的最下方（左右避開懸浮側邊欄）
   .breadcrumb-container {
     position: fixed !important;
-    bottom: 0 !important;
-    left: 272px !important;
-    right: 252px !important;
-    height: 30px !important;
-    z-index: 50 !important;
+    bottom: 12px !important;
+    left: 284px !important;
+    right: 264px !important;
+    z-index: 15 !important;
     margin: 0 !important;
-    padding: 0 16px !important;
-    background-color: #f4f4f2 !important;
-    border-top: 1px solid rgba(0, 0, 0, 0.1) !important;
-    border-bottom: none !important;
-    border-left: none !important;
-    border-right: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
+    padding: 6px 16px !important;
+    background: rgba(246, 246, 248, 0.85) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    border-radius: 12px !important;
+    corner-shape: superellipse(1.6) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05) !important;
     display: flex !important;
     align-items: center !important;
     flex-wrap: nowrap !important;
@@ -1306,12 +1306,12 @@ code, pre, code * {
     transition: left 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), right 0.25s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
   }
 
-  // 配合左右側邊欄收合狀態自動貼齊視窗兩端
-  #quartz-body.left-collapsed .breadcrumb-container { left: 0 !important; }
-  #quartz-body.right-collapsed .breadcrumb-container { right: 0 !important; }
+  // 3. 配合左右側邊欄收合狀態自動延伸寬度
+  #quartz-body.left-collapsed .breadcrumb-container { left: 24px !important; }
+  #quartz-body.right-collapsed .breadcrumb-container { right: 24px !important; }
 }
 
-// 2. 文字與分隔符號（12px 沉穩系統灰 + 柔和淺灰箭頭）
+// 4. 文字與分隔符號還原圖 1 Finder 風格（沉穩系統灰 + 12.5px 小字）
 .breadcrumb-container .breadcrumb-element {
   display: inline-flex !important;
   align-items: center !important;
@@ -1323,51 +1323,57 @@ code, pre, code * {
   display: inline-flex !important;
   align-items: center !important;
   gap: 5px !important;
-  font-size: 12px !important;
+  font-size: 12.5px !important;
   font-weight: 500 !important;
   color: #515154 !important;
   text-decoration: none !important;
   margin: 0 !important;
-  padding: 2px 5px !important;
-  border-radius: 4px !important;
+  padding: 2px 4px !important;
+  border-radius: 5px !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
 }
 
 .breadcrumb-container .breadcrumb-element a:hover {
   background-color: rgba(0, 0, 0, 0.06) !important;
   color: #1d1d1f !important;
+  text-decoration: none !important;
 }
 
+// 分隔箭頭改為柔和淺灰
 .breadcrumb-container .breadcrumb-element > p:last-child:not(:only-child) {
   color: #aeaeb2 !important;
   font-weight: 600 !important;
-  margin: 0 2px !important;
+  margin: 0 3px !important;
   padding: 0 !important;
 }
 
-// 3. 修復並顯示「藍色小雲朵」、「藍色資料夾」與「純白文件」圖示
-.breadcrumb-container .breadcrumb-element a::before,
-.breadcrumb-container .breadcrumb-element:last-child p::before {
-  content: " " !important;
+// 5. 第一項（Home）：加上圖 1 同款「Apple 藍色雲朵圖示」
+.breadcrumb-container .breadcrumb-element:first-child a::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0 !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%235AC8FA'/%3E%3Cstop offset='100%25' stop-color='%23007AFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23c)' d='M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z'/%3E%3C/svg%3E") !important;
+}
+
+// 6. 中間所有資料夾層級：加上圖 1 同款「macOS 藍色經典資料夾圖示」
+.breadcrumb-container .breadcrumb-element:not(:first-child):not(:last-child) a::before {
+  content: "" !important;
   display: inline-block !important;
   width: 14px !important;
   height: 14px !important;
-  min-width: 14px !important;
+  flex-shrink: 0 !important;
+  background-size: contain !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
-  background-size: 14px 14px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2364D2FF'/%3E%3Cstop offset='100%25' stop-color='%230A84FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='%23007AFF' d='M10 4H4c-1.1 0-2 .9-2 2v3h20V8c0-1.1-.9-2-2-2h-8l-2-2z'/%3E%3Crect fill='url(%23f)' x='2' y='7' width='20' height='13' rx='2.5'/%3E%3C/svg%3E") !important;
 }
 
-// 第一項 Home：Apple 藍色雲朵圖示
-.breadcrumb-container .breadcrumb-element:first-child a::before {
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" viewBox="0 0 24 24"><path fill="%233897f0" d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>') !important;
-}
-
-// 中間所有資料夾層級：macOS 經典藍色資料夾圖示
-.breadcrumb-container .breadcrumb-element:not(:first-child):not(:last-child) a::before {
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" viewBox="0 0 24 24"><path fill="%233897f0" d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>') !important;
-}
-
-// 最後一項目前筆記：純白文件圖示 + 深色粗體字
+// 7. 最後一項（目前筆記名稱）：加上純白筆記文件圖示並微加粗
 .breadcrumb-container .breadcrumb-element:last-child a,
 .breadcrumb-container .breadcrumb-element:last-child p {
   color: #1d1d1f !important;
@@ -1375,19 +1381,27 @@ code, pre, code * {
 }
 .breadcrumb-container .breadcrumb-element:last-child a::before,
 .breadcrumb-container .breadcrumb-element:last-child p::before {
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" viewBox="0 0 24 24"><path fill="%23ffffff" stroke="%238e8e93" stroke-width="1.8" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><polyline fill="none" stroke="%238e8e93" stroke-width="1.8" points="14 2 14 8 20 8"/></svg>') !important;
+  content: "" !important;
+  display: inline-block !important;
+  width: 13px !important;
+  height: 14px !important;
+  flex-shrink: 0 !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' stroke='%238e8e93' stroke-width='1.5' d='M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z'/%3E%3Cpath fill='none' stroke='%238e8e93' stroke-width='1.5' d='M14 2v6h6'/%3E%3C/svg%3E") !important;
 }
 
 // 暗黑模式同步適配
 :root[saved-theme="dark"] .breadcrumb-container {
-  background-color: #252528 !important;
-  border-top-color: rgba(255, 255, 255, 0.12) !important;
+  background: rgba(40, 40, 43, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
 }
 :root[saved-theme="dark"] .breadcrumb-container .breadcrumb-element a,
 :root[saved-theme="dark"] .breadcrumb-container .breadcrumb-element p {
   color: #aeaeb2 !important;
 }
 :root[saved-theme="dark"] .breadcrumb-container .breadcrumb-element:last-child a,
-:root[saved-theme="dark"] .breadcrumb-element:last-child p {
+:root[saved-theme="dark"] .breadcrumb-container .breadcrumb-element:last-child p {
   color: #f5f5f7 !important;
 }
