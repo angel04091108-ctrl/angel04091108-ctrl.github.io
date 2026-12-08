@@ -315,9 +315,10 @@ export default (() => {
                 if (!label || label.dataset.fIcon) return;
                 label.dataset.fIcon = '1';
                 label.style.display = 'inline-flex';
-                label.style.alignItems = 'center';
+                label.style.alignItems = 'flex-start';
                 const sp = document.createElement('span');
-                sp.style.cssText = 'display:inline-flex;align-items:center;margin-right:6px;flex-shrink:0;';
+                sp.style.cssText = 'display:inline-flex;align-items:center;margin-right:6px;margin-top:3px;flex-shrink:0;';
+
                 if (isFolder) {
                   sp.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24"><defs><linearGradient id="sFG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CD4FF"/><stop offset="100%" stop-color="#3E9BFF"/></linearGradient></defs><path fill="#2680EB" d="M3 5.5C3 4.67 3.67 4 4.5 4h4.8c.45 0 .88.2 1.16.55L11.6 6H19.5c.83 0 1.5.67 1.5 1.5v2H3v-4z"/><rect x="2" y="7.5" width="20" height="12.5" rx="2.5" fill="url(#sFG)"/><line x1="3" y1="8.2" x2="21" y2="8.2" stroke="#fff" stroke-opacity="0.55" stroke-width="1"/></svg>';
                 } else {
