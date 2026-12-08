@@ -183,23 +183,25 @@ export default (() => {
             const initFeatures = () => {
               const bodyEl = document.getElementById('quartz-body');
                 if (bodyEl && !document.querySelector('.sidebar-toggle-btn')) {
-                const getLeftSVG = (arrow) => '<svg width="38" height="100" viewBox="0 0 38 100" style="overflow:visible;display:block;filter:drop-shadow(4px 2px 6px rgba(0,0,0,0.16))"><path d="M 0 0 Q 0 24, 6 24 A 26 26 0 0 1 6 76 Q 0 76, 0 100 Z" fill="#eae7e4"/><text x="15" y="55" text-anchor="middle" font-size="16" font-weight="700" fill="rgb(255,77,0)">' + arrow + '</text></svg>';
-                const getRightSVG = (arrow) => '<svg width="38" height="100" viewBox="0 0 38 100" style="overflow:visible;display:block;filter:drop-shadow(-4px 2px 6px rgba(0,0,0,0.16))"><path d="M 38 0 Q 38 24, 32 24 A 26 26 0 0 0 32 76 Q 38 76, 38 100 Z" fill="#eae7e4"/><text x="23" y="55" text-anchor="middle" font-size="16" font-weight="700" fill="rgb(255,77,0)">' + arrow + '</text></svg>';
+                const getLeftSVG = (isOpen) => '<svg width="38" height="100" viewBox="0 0 38 100" style="overflow:visible;display:block;background:none;filter:drop-shadow(3px 2px 5px rgba(0,0,0,0.16))"><path d="M 0 0 Q 0 24, 6 24 A 26 26 0 0 1 6 76 Q 0 76, 0 100 Z" fill="#eae7e4"/><polyline points="' + (isOpen ? '17,44 11,50 17,56' : '12,44 18,50 12,56') + '" fill="none" stroke="rgb(255,77,0)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+                const getRightSVG = (isOpen) => '<svg width="38" height="100" viewBox="0 0 38 100" style="overflow:visible;display:block;background:none;filter:drop-shadow(-3px 2px 5px rgba(0,0,0,0.16))"><path d="M 38 0 Q 38 24, 32 24 A 26 26 0 0 0 32 76 Q 38 76, 38 100 Z" fill="#eae7e4"/><polyline points="' + (isOpen ? '21,44 27,50 21,56' : '26,44 20,50 26,56') + '" fill="none" stroke="rgb(255,77,0)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
                 const leftBtn = document.createElement('div');
                 leftBtn.className = 'sidebar-toggle-btn left-btn';
-                leftBtn.innerHTML = getLeftSVG('‹');
+                leftBtn.setAttribute('style', 'background:transparent!important;background-color:transparent!important;box-shadow:none!important;border:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;');
+                leftBtn.innerHTML = getLeftSVG(true);
                 leftBtn.onclick = () => {
                   bodyEl.classList.toggle('left-collapsed');
-                  leftBtn.innerHTML = getLeftSVG(bodyEl.classList.contains('left-collapsed') ? '›' : '‹');
+                  leftBtn.innerHTML = getLeftSVG(!bodyEl.classList.contains('left-collapsed'));
                 };
 
                 const rightBtn = document.createElement('div');
                 rightBtn.className = 'sidebar-toggle-btn right-btn';
-                rightBtn.innerHTML = getRightSVG('›');
+                rightBtn.setAttribute('style', 'background:transparent!important;background-color:transparent!important;box-shadow:none!important;border:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;');
+                rightBtn.innerHTML = getRightSVG(true);
                 rightBtn.onclick = () => {
                   bodyEl.classList.toggle('right-collapsed');
-                  rightBtn.innerHTML = getRightSVG(bodyEl.classList.contains('right-collapsed') ? '‹' : '›');
+                  rightBtn.innerHTML = getRightSVG(!bodyEl.classList.contains('right-collapsed'));
                 };
 
                 bodyEl.parentNode.appendChild(leftBtn);
