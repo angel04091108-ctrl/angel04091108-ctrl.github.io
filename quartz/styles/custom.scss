@@ -1436,4 +1436,15 @@ footer,
 .page-footer {
   display: none !important;
 }
+// =========================================================
+// 【緊湊對齊】縮小路徑列圖標與文字之間的空隙
+// =========================================================
+.breadcrumb-container .breadcrumb-element a,
+.breadcrumb-container .breadcrumb-element p {
+  gap: 0px !important;
+}
+
+.breadcrumb-container .breadcrumb-element span {
+  margin-right: 4px !important;
+}
 
