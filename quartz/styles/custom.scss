@@ -1447,4 +1447,28 @@ footer,
 .breadcrumb-container .breadcrumb-element span {
   margin-right: 4px !important;
 }
+// =========================================================
+// 【緊湊對齊】縮小路徑列「箭頭 >」與「圖標」之間的距離
+// =========================================================
+.breadcrumb-container {
+  gap: 2px !important;
+}
+
+.breadcrumb-container .breadcrumb-element {
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 2px !important;
+}
+
+.breadcrumb-container .breadcrumb-element a,
+.breadcrumb-container .breadcrumb-element p {
+  padding: 2px 3px !important;
+  margin: 0 !important;
+}
+
+// 縮小分隔箭頭 > 的左右間距
+.breadcrumb-container .breadcrumb-element > p:last-child:not(:only-child) {
+  margin: 0 1px !important;
+  padding: 0 1px !important;
+}
 
