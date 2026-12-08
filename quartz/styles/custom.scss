@@ -842,3 +842,122 @@ code, pre, code * {
   background-color: rgba(255, 255, 255, 0.22) !important;
   color: #ffffff !important;
 }
+
+// =========================================================
+// 【新功能】中間 A4 懸浮紙張卡片 + 左右側邊欄可彈出/收回（顏色完全不變）
+// =========================================================
+@media all and (min-width: 1024px) {
+  // 1. 中間滾動底區換成極淡微灰（襯托出純白 A4 紙張的立體懸浮感）
+  .center {
+    background-color: #f7f7f9 !important;
+    padding: 2.5rem 2.5rem 4rem 2.5rem !important;
+    transition: all 0.25s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
+  }
+
+  :root[saved-theme="dark"] .center {
+    background-color: #161618 !important;
+  }
+
+  // 2. 將中間文章本體打造成一張精緻的「純白 A4 紙張卡片」
+  .center > article,
+  .center > div:not(.page-footer),
+  .popover-hint {
+    background-color: var(--light) !important;
+    border: 1px solid rgba(0, 0, 0, 0.07) !important;
+    border-radius: 16px !important;
+    corner-shape: superellipse(1.6) !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04) !important;
+    padding: 3rem 3.5rem !important;
+    margin-bottom: 2rem !important;
+  }
+
+  :root[saved-theme="dark"] .center > article,
+  :root[saved-theme="dark"] .center > div:not(.page-footer) {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  // 3. 左右側邊欄收合狀態與平滑動畫
+  #quartz-body {
+    transition: grid-template-columns 0.25s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
+  }
+
+  .sidebar.left, .sidebar.right {
+    transition: width 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), padding 0.25s ease, opacity 0.2s ease !important;
+  }
+
+  // 左側欄收回時
+  #quartz-body.left-collapsed .sidebar.left {
+    width: 0px !important;
+    min-width: 0px !important;
+    padding: 0 !important;
+    border-right: none !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+  }
+
+  // 右側欄收回時
+  #quartz-body.right-collapsed .sidebar.right {
+    width: 0px !important;
+    min-width: 0px !important;
+    padding: 0 !important;
+    border-left: none !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+  }
+
+  // 動態調整三欄網格比例
+  #quartz-body.left-collapsed:not(.right-collapsed) {
+    grid-template-columns: 0px minmax(0, 1fr) 240px !important;
+  }
+  #quartz-body.right-collapsed:not(.left-collapsed) {
+    grid-template-columns: 260px minmax(0, 1fr) 0px !important;
+  }
+  #quartz-body.left-collapsed.right-collapsed {
+    grid-template-columns: 0px minmax(0, 1fr) 0px !important;
+  }
+}
+
+// 4. 仿參考圖：左右邊緣「半圓形彈出／收回小耳朵按鈕」
+.sidebar-toggle-btn {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 999;
+  width: 18px;
+  height: 48px;
+  background-color: var(--lightgray);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: rgb(255, 77, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: left 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), right 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), background-color 0.15s ease;
+  user-select: none;
+}
+
+.sidebar-toggle-btn:hover {
+  background-color: #e2e5eb;
+}
+
+.sidebar-toggle-btn.left-btn {
+  left: 260px;
+  border-left: none;
+  border-radius: 0 12px 12px 0;
+}
+
+.sidebar-toggle-btn.right-btn {
+  right: 240px;
+  border-right: none;
+  border-radius: 12px 0 0 12px;
+}
+
+#quartz-body.left-collapsed ~ .sidebar-toggle-btn.left-btn { left: 0px; }
+#quartz-body.right-collapsed ~ .sidebar-toggle-btn.right-btn { right: 0px; }
+
+@media all and (max-width: 1023px) {
+  .sidebar-toggle-btn { display: none !important; }
+}

@@ -121,6 +121,30 @@ export default (() => {
         })}
         <script dangerouslySetInnerHTML={{__html: `
           document.addEventListener("nav", () => {
+            const bodyEl = document.getElementById('quartz-body');
+            if (bodyEl && !document.querySelector('.sidebar-toggle-btn')) {
+              const leftBtn = document.createElement('div');
+              leftBtn.className = 'sidebar-toggle-btn left-btn';
+              leftBtn.innerHTML = '‹';
+              leftBtn.title = '收合/展開左側欄';
+              leftBtn.onclick = () => {
+                bodyEl.classList.toggle('left-collapsed');
+                leftBtn.innerHTML = bodyEl.classList.contains('left-collapsed') ? '›' : '‹';
+              };
+
+              const rightBtn = document.createElement('div');
+              rightBtn.className = 'sidebar-toggle-btn right-btn';
+              rightBtn.innerHTML = '›';
+              rightBtn.title = '收合/展開右側目錄';
+              rightBtn.onclick = () => {
+                bodyEl.classList.toggle('right-collapsed');
+                rightBtn.innerHTML = bodyEl.classList.contains('right-collapsed') ? '‹' : '›';
+              };
+
+              bodyEl.parentNode.appendChild(leftBtn);
+              bodyEl.parentNode.appendChild(rightBtn);
+            }
+
             document.querySelectorAll('pre[data-language="dataviewjs"], code.language-dataviewjs').forEach((block) => {
               const pre = block.tagName === 'PRE' ? block : block.closest('pre');
               if (!pre || pre.dataset.rendered) return;
