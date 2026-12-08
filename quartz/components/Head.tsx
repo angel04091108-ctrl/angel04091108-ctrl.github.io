@@ -121,6 +121,22 @@ export default (() => {
         })}
         <script dangerouslySetInnerHTML={{__html: `
           document.addEventListener("nav", () => {
+            const centerBox = document.querySelector('.center');
+            if (centerBox) {
+              const triggerAnim = () => {
+                centerBox.querySelectorAll('article, .popover-hint').forEach((el) => {
+                  el.style.animation = 'none';
+                  void el.offsetWidth;
+                  el.style.animation = 'appleDocumentReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) both';
+                });
+              };
+              triggerAnim();
+              if (!centerBox.dataset.observed) {
+                centerBox.dataset.observed = "true";
+                new MutationObserver(triggerAnim).observe(centerBox, { childList: true, subtree: false });
+              }
+            }
+
             const bodyEl = document.getElementById('quartz-body');
             if (bodyEl && !document.querySelector('.sidebar-toggle-btn')) {
               const leftBtn = document.createElement('div');
