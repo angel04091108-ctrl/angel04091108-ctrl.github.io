@@ -1523,3 +1523,16 @@ footer,
   display: none !important;
   content: none !important;
 }
+// =========================================================
+// 【消除後方長方形底框】強制按鈕與 hover 狀態背景全透明
+// =========================================================
+.sidebar-toggle-btn,
+.sidebar-toggle-btn:hover,
+.sidebar-toggle-btn:active,
+.sidebar-toggle-btn:focus {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  outline: none !important;
+}
