@@ -1147,3 +1147,49 @@ code, pre, code * {
   }
 }
 
+// =========================================================
+// 【100% 復刻圖 1】macOS 原生大圓角 (26px) + 雙層玻璃白邊高光
+// =========================================================
+@media all and (min-width: 1024px) {
+  .sidebar.left,
+  .sidebar.right {
+    // 1. 強制切出與圖 1 一致的大弧度圓角
+    border-radius: 26px !important;
+    corner-shape: superellipse(1.6) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    // 2. 圖 1 標誌性的「左上純白清透 → 右下微冷藍光暈」玻璃底色
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(248, 249, 251, 0.86) 60%,
+      rgba(235, 243, 248, 0.88) 100%
+    ) !important;
+    backdrop-filter: blur(30px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+
+    // 3. 圖 1 雙層玻璃白邊工藝：外圈極細輪廓線 + 內圈 1.5px 亮白高光邊 + 立體懸浮陰影
+    border: none !important;
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.07),
+      inset 0 0 0 1.5px rgba(255, 255, 255, 0.95),
+      0 12px 32px rgba(0, 0, 0, 0.08),
+      0 2px 6px rgba(0, 0, 0, 0.04) !important;
+  }
+
+  // 4. 暗黑模式同步保留雙層玻璃高光邊框
+  :root[saved-theme="dark"] .sidebar.left,
+  :root[saved-theme="dark"] .sidebar.right {
+    background: linear-gradient(
+      145deg,
+      rgba(48, 48, 52, 0.88) 0%,
+      rgba(36, 36, 40, 0.85) 100%
+    ) !important;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.12),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+      0 12px 32px rgba(0, 0, 0, 0.45) !important;
+  }
+}
+
