@@ -756,58 +756,89 @@ code, pre, code * {
 }
 
 // =========================================================
-// 【方案 A】Apple 懸浮圓角卡片風右側目錄（與左側選單對稱）
+// 【左右對稱】讓右側目錄欄 100% 復刻左側 macOS Finder 側邊欄質感
 // =========================================================
+
+// 1. 右側欄整體改成與左側完全一致的滿版冷灰藍底色與 1px 極細邊框
+@media all and (min-width: 1024px) {
+  .sidebar.right {
+    background-color: var(--lightgray) !important;
+    border-left: 1px solid rgba(0, 0, 0, 0.08) !important;
+    padding: 1.5rem 1rem !important;
+  }
+}
+
+// 2. 清除多餘外框，標題「Table of Contents」比照左側「Explorer」字級與橘色箭頭
 .toc {
-  background-color: #f5f5f7 !important;
-  border: 1px solid rgba(0, 0, 0, 0.06) !important;
-  border-radius: 16px !important;
-  corner-shape: superellipse(1.6) !important;
-  padding: 14px 12px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
 }
 
 .toc button.toc-header h3 {
-  font-size: 11.5px !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.05em !important;
-  text-transform: uppercase !important;
-  color: #86868b !important;
-  padding-left: 8px !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  color: var(--darkgray) !important;
 }
 
+.toc button.toc-header svg {
+  color: rgb(255, 77, 0) !important;
+}
+
+// 3. 移除左側垂直軌道線，讓項目比照左側 Finder 選單排版
 .toc ul.toc-content {
   border-left: none !important;
   padding-left: 0 !important;
+  margin-left: 0 !important;
   margin-top: 8px !important;
 }
 
+.toc ul.toc-content li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+// 4. 平常狀態：沉穩深灰黑文字（與左側檔案名稱完全一致）
 .toc ul.toc-content li a {
   display: block !important;
-  font-size: 13px !important;
+  color: var(--darkgray) !important;
+  font-weight: 400 !important;
+  font-size: 0.9rem !important;
   line-height: 1.45 !important;
-  color: #515154 !important;
   padding: 6px 10px !important;
   border-radius: 8px !important;
+  border-left: none !important;
   margin-bottom: 2px !important;
   text-decoration: none !important;
-  transition: all 0.15s ease !important;
+  transition: background-color 0.15s ease !important;
 }
 
-// 滑鼠經過與當前閱讀段落：浮現圓角高亮底塊 + 國際橘文字
-.toc ul.toc-content li a:hover,
+// 5. 滑鼠經過：微淺灰圓角底色
+.toc ul.toc-content li a:hover {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+  color: var(--darkgray) !important;
+  text-decoration: none !important;
+}
+
+// 6. 目前正在閱讀的章節：與左側選中檔案完全相同的「較深灰圓角底塊 + 黑粗體字」
 .toc ul.toc-content li a.in-view,
 .toc ul.toc-content li a.active {
-  background-color: rgba(255, 77, 0, 0.1) !important;
-  color: rgb(255, 77, 0) !important;
+  background-color: rgba(0, 0, 0, 0.16) !important;
   font-weight: 600 !important;
+  color: #000000 !important;
 }
 
-// 暗黑模式適配
-:root[saved-theme="dark"] .toc {
-  background-color: #28282b !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
+// 暗黑模式同步對稱適配
+:root[saved-theme="dark"] .sidebar.right {
+  border-left-color: rgba(255, 255, 255, 0.1) !important;
 }
-:root[saved-theme="dark"] .toc ul.toc-content li a {
-  color: #aeaeb2 !important;
+:root[saved-theme="dark"] .toc ul.toc-content li a:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
 }
-
+:root[saved-theme="dark"] .toc ul.toc-content li a.in-view,
+:root[saved-theme="dark"] .toc ul.toc-content li a.active {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+}
