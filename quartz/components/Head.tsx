@@ -71,6 +71,7 @@ export default (() => {
           </>
         )}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
         <meta property="og:site_name" content={cfg.pageTitle} />
         <meta property="og:title" content={title} />
         <meta property="og:type" content={isArticle ? "article" : "website"} />
@@ -142,7 +143,7 @@ export default (() => {
               if (!dst.width) return;
 
               target.style.opacity = '0';
-              const slices = 2500;
+              const slices = 80;
               const box = document.createElement('div');
               box.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:99999;filter:drop-shadow(0 6px 24px rgba(0,0,0,0.08));';
               document.body.appendChild(box);
@@ -180,9 +181,10 @@ export default (() => {
               };
               requestAnimationFrame(step);
             };
+
             const initFeatures = () => {
               const bodyEl = document.getElementById('quartz-body');
-                if (bodyEl && !document.querySelector('.sidebar-toggle-btn')) {
+              if (bodyEl && !document.querySelector('.sidebar-toggle-btn')) {
                 const getLeftSVG = (isOpen) => '<svg width="36" height="128" viewBox="0 0 36 128" style="overflow:visible;display:block;background:none;clip-path:inset(-15px -25px -15px 0px);filter:drop-shadow(4px 0px 6px rgba(0,0,0,0.15))"><path d="M -6 0 L 0 0 C 0 34, 34 32, 34 64 C 34 96, 0 94, 0 128 L -6 128 Z" fill="#ebe8e5"/><polyline points="' + (isOpen ? '17,58 11,64 17,70' : '12,58 18,64 12,70') + '" fill="none" stroke="rgb(255,77,0)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
                 const getRightSVG = (isOpen) => '<svg width="36" height="128" viewBox="0 0 36 128" style="overflow:visible;display:block;background:none;clip-path:inset(-15px 0px -15px -25px);filter:drop-shadow(-4px 0px 6px rgba(0,0,0,0.15))"><path d="M 42 0 L 36 0 C 36 34, 2 32, 2 64 C 2 96, 36 94, 36 128 L 42 128 Z" fill="#ebe8e5"/><polyline points="' + (isOpen ? '19,58 25,64 19,70' : '24,58 18,64 24,70') + '" fill="none" stroke="rgb(255,77,0)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -207,9 +209,6 @@ export default (() => {
                 bodyEl.parentNode.appendChild(leftBtn);
                 bodyEl.parentNode.appendChild(rightBtn);
               }
-
-
-
               document.querySelectorAll('pre[data-language="dataviewjs"], code.language-dataviewjs').forEach((block) => {
                 const pre = block.tagName === 'PRE' ? block : block.closest('pre');
                 if (!pre || pre.dataset.rendered) return;
@@ -295,7 +294,7 @@ export default (() => {
                 if (!target || target.dataset.iconAdded) return;
                 target.dataset.iconAdded = 'true';
                 const wrap = document.createElement('span');
-                wrap.style.cssText = 'display:inline-flex;align-items:center;margin-right:5px;flex-shrink:0;';
+                wrap.style.cssText = 'display:inline-flex;align-items:center;margin-right:4px;flex-shrink:0;';
                 if (idx === 0) {
                   wrap.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24"><defs><linearGradient id="cG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#80D0FF"/><stop offset="100%" stop-color="#2E7CE6"/></linearGradient></defs><path fill="url(#cG)" d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/><circle cx="7.5" cy="14.5" r="4" fill="#fff" fill-opacity="0.22"/></svg>';
                 } else if (idx < arr.length - 1) {
@@ -307,7 +306,7 @@ export default (() => {
               });
             };
 
-                       const syncFolderIcons = () => {
+            const syncFolderIcons = () => {
               document.querySelectorAll('.sidebar.left li').forEach((li) => {
                 if (!li.querySelector('svg') || !li.querySelector('ul')) return;
                 const label = li.querySelector(':scope > div a, :scope > div button, :scope > a, :scope > button');
@@ -328,7 +327,7 @@ export default (() => {
               syncFolderIcons();
               if (lastRect) setTimeout(() => { runGenie(); initFeatures(); syncFolderIcons(); }, 10);
             }).observe(document.documentElement, { childList: true, subtree: true });
-
+          })();
         `}} />
       </head>
     )
