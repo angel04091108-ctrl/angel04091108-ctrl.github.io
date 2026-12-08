@@ -1405,3 +1405,28 @@ code, pre, code * {
 :root[saved-theme="dark"] .breadcrumb-container .breadcrumb-element:last-child p {
   color: #f5f5f7 !important;
 }
+// =========================================================
+// 【不穿越底部】讓中間滾動視窗停在底部路徑列正上方，文件絕不穿過底部
+// =========================================================
+@media all and (min-width: 1024px) {
+  // 1. 讓中間滾動區域在底部留出 30px 給路徑列，滾動條與 A4 紙張完全不會穿過去
+  .center {
+    height: calc(100vh - 30px) !important;
+    max-height: calc(100vh - 30px) !important;
+    padding-bottom: 2.5rem !important;
+  }
+
+  // 2. 確保底部路徑列為實心不透明暖灰白底色，完全隔離上下層
+  .breadcrumb-container {
+    background-color: #f2f2ee !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    height: 30px !important;
+    z-index: 50 !important;
+  }
+
+  :root[saved-theme="dark"] .breadcrumb-container {
+    background-color: #161618 !important;
+  }
+}
+
