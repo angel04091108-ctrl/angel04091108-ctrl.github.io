@@ -1481,4 +1481,23 @@ footer,
   text-indent: 0 !important;
   justify-content: flex-start !important;
 }
+// =========================================================
+// 【徹底消除圖示左邊空白】關閉佔位的 ::before 與歸零元素左外距
+// =========================================================
+.breadcrumb-container .breadcrumb-element a::before,
+.breadcrumb-container .breadcrumb-element p::before {
+  display: none !important;
+  content: none !important;
+  width: 0 !important;
+}
+
+.breadcrumb-container .breadcrumb-element {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.breadcrumb-container .breadcrumb-element a,
+.breadcrumb-container .breadcrumb-element p {
+  padding: 2px 4px !important;
+}
 
