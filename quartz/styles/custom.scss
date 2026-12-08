@@ -1501,20 +1501,19 @@ footer,
   padding: 2px 4px !important;
 }
 // =========================================================
-// 【一體成形水滴半圓】零色差、零接縫線、絕對平滑向量曲線
+// 【飽滿正半圓 + 立體外緣陰影】圓潤水滴半圓與柔和立體陰影
 // =========================================================
 .sidebar-toggle-btn {
   width: 28px !important;
-  height: 76px !important;
+  height: 84px !important;
   font-size: 15px !important;
   border: none !important;
   border-radius: 0 !important;
   corner-shape: normal !important;
-  box-shadow: none !important;
-  // 1. 與側邊欄完全同源的暖灰磨砂色調（徹底消除色差）
   background-color: #eae7e4 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
   transition: left 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), right 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), background-color 0.15s ease !important;
 }
 
@@ -1522,29 +1521,36 @@ footer,
   background-color: #e3dfdc !important;
 }
 
-// 清除舊的偽元素，避免產生接縫線
 .sidebar-toggle-btn::before,
 .sidebar-toggle-btn::after {
   display: none !important;
   content: none !important;
 }
 
-// 2. 左側水滴半圓：單一平滑三次貝茲曲線裁切（上下內凹 + 中間飽滿半圓一氣呵成）
+// 1. 左側：飽滿正半圓弧度（頂端垂直切線，絕不尖銳）+ 外緣立體陰影
 .sidebar-toggle-btn.left-btn {
   padding-right: 4px !important;
-  clip-path: path("M 0 0 C 0 18, 26 20, 26 38 C 26 56, 0 58, 0 76 Z") !important;
+  clip-path: path("M 0 0 C 0 18, 26 18, 26 42 C 26 66, 0 66, 0 84 Z") !important;
+  filter: drop-shadow(6px 2px 10px rgba(0, 0, 0, 0.14)) !important;
 }
 
-// 3. 右側水滴半圓：鏡像對稱一氣呵成
+// 2. 右側：鏡像對稱飽滿正半圓 + 外緣立體陰影
 .sidebar-toggle-btn.right-btn {
   padding-left: 4px !important;
-  clip-path: path("M 28 0 C 28 18, 2 20, 2 38 C 2 56, 28 58, 28 76 Z") !important;
+  clip-path: path("M 28 0 C 28 18, 2 18, 2 42 C 2 66, 28 66, 28 84 Z") !important;
+  filter: drop-shadow(-6px 2px 10px rgba(0, 0, 0, 0.14)) !important;
 }
 
-// 4. 暗黑模式同步一體成形
+// 3. 暗黑模式同步適配
 :root[saved-theme="dark"] .sidebar-toggle-btn {
   background-color: #29292c !important;
 }
 :root[saved-theme="dark"] .sidebar-toggle-btn:hover {
   background-color: #323236 !important;
+}
+:root[saved-theme="dark"] .sidebar-toggle-btn.left-btn {
+  filter: drop-shadow(6px 2px 12px rgba(0, 0, 0, 0.55)) !important;
+}
+:root[saved-theme="dark"] .sidebar-toggle-btn.right-btn {
+  filter: drop-shadow(-6px 2px 12px rgba(0, 0, 0, 0.55)) !important;
 }
