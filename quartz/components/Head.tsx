@@ -121,27 +121,82 @@ export default (() => {
         })}
         <script dangerouslySetInnerHTML={{__html: `
           document.addEventListener("nav", () => {
-            const playReveal = () => {
-              document.querySelectorAll('.center > article, .center > div:not(.page-footer), .popover-hint').forEach((el) => {
-                el.style.animation = 'none';
-                void el.offsetHeight;
-                el.style.animation = 'appleDocumentReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1) both';
-              });
-            };
-            playReveal();
-            if (!window._appleNavHooked) {
-              window._appleNavHooked = true;
+                        if (!window._macGenieHooked) {
+              window._macGenieHooked = true;
               document.addEventListener('click', (e) => {
-            const playReveal = () => {
-              document.querySelectorAll('.center > article, .center > div:not(.page-footer), .popover-hint').forEach((el) => {
-                el.style.animation = 'none';
-                void el.offsetHeight;
-                el.style.animation = 'appleGenieTwist 0.52s cubic-bezier(0.22, 1, 0.36, 1) both';
+                const link = e.target.closest('[class*="explorer"] a, a.internal');
+                if (!link) return;
+
+                const srcRect = link.getBoundingClientRect();
+                setTimeout(() => {
+                  const target = document.querySelector('.center > article') || document.querySelector('.popover-hint');
+                  if (!target) return;
+                  const dstRect = target.getBoundingClientRect();
+                  if (!dstRect.width) return;
+
+                  // 先隱藏真實 A4 紙張，讓替身表演完「扭出來」再無縫接手
+                  target.style.opacity = '0';
+
+                  const slices = 18; // 切分成 18 條水平切片，模擬 S 型流體扭曲
+                  const container = document.createElement('div');
+                  container.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9999;';
+                  document.body.appendChild(container);
+
+                  const sliceEls = [];
+                  for (let i = 0; i < slices; i++) {
+                    const el = document.createElement('div');
+                    el.style.cssText = 'position:fixed;background:#ffffff;box-shadow:0 4px 20px rgba(0,0,0,0.06);will-change:transform,left,top,width,height;';
+                    if (i === 0) el.style.borderRadius = '16px 16px 0 0';
+                    if (i === slices - 1) el.style.borderRadius = '0 0 16px 16px';
+                    container.appendChild(el);
+                    sliceEls.push(el);
+                  }
+
+                  const startTime = performance.now();
+                  const duration = 480; // 動畫總時長 (毫秒)
+
+                  const animate = (now) => {
+                    const rawT = Math.min((now - startTime) / duration, 1);
+                    // Apple 經典阻尼加速曲線
+                    const ease = rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
+
+                    for (let i = 0; i < slices; i++) {
+                      const ratio = i / (slices - 1); // 0 (頂端) ~ 1 (底端)
+                      // 讓頂端先拉出、底端延遲跟隨，形成 Mac 神奇效果的「S 型扭動時間差」
+                      const delay = ratio * 0.28;
+                      const localT = Math.max(0, Math.min(1, (ease - delay) / (1 - delay)));
+                      const sCurve = localT * localT * (3 - 2 * localT); // Smoothstep S 型曲線
+
+                      const sTop = srcRect.top + ratio * srcRect.height;
+                      const sH = srcRect.height / slices + 1;
+                      const dTop = dstRect.top + ratio * dstRect.height;
+                      const dH = dstRect.height / slices + 1;
+
+                      const curLeft = srcRect.left + (dstRect.left - srcRect.left) * sCurve;
+                      const curTop = sTop + (dTop - sTop) * ease;
+                      const curW = srcRect.width + (dstRect.width - srcRect.width) * sCurve;
+                      const curH = sH + (dH - sH) * ease;
+
+                      const el = sliceEls[i];
+                      el.style.left = curLeft + 'px';
+                      el.style.top = curTop + 'px';
+                      el.style.width = curW + 'px';
+                      el.style.height = curH + 'px';
+                      el.style.opacity = Math.min(1, rawT * 3);
+                    }
+
+                    if (rawT < 1) {
+                      requestAnimationFrame(animate);
+                    } else {
+                      target.style.opacity = '1';
+                      container.remove();
+                    }
+                  };
+                  requestAnimationFrame(animate);
+                }, 45);
               });
-            };
-            playReveal();
-            if (!window._appleNavHooked) {
-              window._appleNavHooked = true;
+            }
+
               document.addEventListener('click', (e) => {
                 const link = e.target.closest('[class*="explorer"] a, a.internal');
                 if (link) {

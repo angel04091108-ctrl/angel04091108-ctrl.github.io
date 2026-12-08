@@ -1222,29 +1222,6 @@ code, pre, code * {
 // 【Apple 物理動態質感】選單點擊彈性回饋 + 切換檔案 A4 紙張絲滑浮現動畫
 // =========================================================
 
-// =========================================================
-// 【真・Apple 流體膨脹】無斜切、純物理彈簧曲線的絲滑形變展開
-// =========================================================
-@keyframes appleFluidMorph {
-  0% {
-    opacity: 0;
-    transform: scale(0.92);
-    border-radius: 36px;
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-    border-radius: 16px;
-  }
-}
-
-.center > article,
-.center > div:not(.page-footer),
-.popover-hint {
-  animation: appleFluidMorph 0.38s cubic-bezier(0.16, 1, 0.3, 1) both !important;
-  transform-origin: 0px var(--click-y, 25%) !important;
-  will-change: transform, opacity;
-}
 
 
 // 3. 左側檔案清單 & 右側目錄項目：加入 Apple 彈性觸覺回饋（滑過微浮 + 按下微縮彈跳）
