@@ -143,7 +143,7 @@ export default (() => {
               if (!dst.width) return;
 
               target.style.opacity = '0';
-              const slices = 32;
+              const slices = 100;
               const box = document.createElement('div');
               box.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:99999;filter:drop-shadow(0 6px 24px rgba(0,0,0,0.08));';
               document.body.appendChild(box);
