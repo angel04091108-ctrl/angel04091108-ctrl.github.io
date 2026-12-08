@@ -1501,76 +1501,50 @@ footer,
   padding: 2px 4px !important;
 }
 // =========================================================
-// 【放大版 + 水滴圓弧無縫融合】半圓形小耳朵上下交接處零直角
+// 【一體成形水滴半圓】零色差、零接縫線、絕對平滑向量曲線
 // =========================================================
 .sidebar-toggle-btn {
-  width: 26px !important;
-  height: 52px !important;
-  font-size: 16px !important;
-  corner-shape: normal !important;
-  background-color: #ebe9e7 !important;
+  width: 28px !important;
+  height: 76px !important;
+  font-size: 15px !important;
   border: none !important;
-  overflow: visible !important;
+  border-radius: 0 !important;
+  corner-shape: normal !important;
+  box-shadow: none !important;
+  // 1. 與側邊欄完全同源的暖灰磨砂色調（徹底消除色差）
+  background-color: #eae7e4 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: left 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), right 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), background-color 0.15s ease !important;
 }
 
-// 1. 放大外凸正半圓弧度
-.sidebar-toggle-btn.left-btn {
-  border-radius: 0 52px 52px 0 !important;
-  box-shadow: 6px 0 16px rgba(0, 0, 0, 0.1) !important;
+.sidebar-toggle-btn:hover {
+  background-color: #e3dfdc !important;
 }
 
-.sidebar-toggle-btn.right-btn {
-  border-radius: 52px 0 0 52px !important;
-  box-shadow: -6px 0 16px rgba(0, 0, 0, 0.1) !important;
-}
-
-// 2. 利用上下偽元素做出 Apple Liquid Glass 標誌性的「內凹水滴圓弧過渡」
+// 清除舊的偽元素，避免產生接縫線
 .sidebar-toggle-btn::before,
 .sidebar-toggle-btn::after {
-  content: "" !important;
-  position: absolute !important;
-  width: 14px !important;
-  height: 14px !important;
-  pointer-events: none !important;
+  display: none !important;
+  content: none !important;
 }
 
-// 左側按鈕：上方與下方的絲滑內凹圓弧
-.sidebar-toggle-btn.left-btn::before {
-  top: -14px !important;
-  left: 0 !important;
-  background: radial-gradient(circle at 100% 0%, transparent 14px, #ebe9e7 14.5px) !important;
-}
-.sidebar-toggle-btn.left-btn::after {
-  bottom: -14px !important;
-  left: 0 !important;
-  background: radial-gradient(circle at 100% 100%, transparent 14px, #ebe9e7 14.5px) !important;
+// 2. 左側水滴半圓：單一平滑三次貝茲曲線裁切（上下內凹 + 中間飽滿半圓一氣呵成）
+.sidebar-toggle-btn.left-btn {
+  padding-right: 4px !important;
+  clip-path: path("M 0 0 C 0 18, 26 20, 26 38 C 26 56, 0 58, 0 76 Z") !important;
 }
 
-// 右側按鈕：上方與下方的絲滑內凹圓弧
-.sidebar-toggle-btn.right-btn::before {
-  top: -14px !important;
-  right: 0 !important;
-  background: radial-gradient(circle at 0% 0%, transparent 14px, #ebe9e7 14.5px) !important;
-}
-.sidebar-toggle-btn.right-btn::after {
-  bottom: -14px !important;
-  right: 0 !important;
-  background: radial-gradient(circle at 0% 100%, transparent 14px, #ebe9e7 14.5px) !important;
+// 3. 右側水滴半圓：鏡像對稱一氣呵成
+.sidebar-toggle-btn.right-btn {
+  padding-left: 4px !important;
+  clip-path: path("M 28 0 C 28 18, 2 20, 2 38 C 2 56, 28 58, 28 76 Z") !important;
 }
 
-// 暗黑模式同步適配水滴融合色
+// 4. 暗黑模式同步一體成形
 :root[saved-theme="dark"] .sidebar-toggle-btn {
-  background-color: #28282b !important;
+  background-color: #29292c !important;
 }
-:root[saved-theme="dark"] .sidebar-toggle-btn.left-btn::before {
-  background: radial-gradient(circle at 100% 0%, transparent 14px, #28282b 14.5px) !important;
-}
-:root[saved-theme="dark"] .sidebar-toggle-btn.left-btn::after {
-  background: radial-gradient(circle at 100% 100%, transparent 14px, #28282b 14.5px) !important;
-}
-:root[saved-theme="dark"] .sidebar-toggle-btn.right-btn::before {
-  background: radial-gradient(circle at 0% 0%, transparent 14px, #28282b 14.5px) !important;
-}
-:root[saved-theme="dark"] .sidebar-toggle-btn.right-btn::after {
-  background: radial-gradient(circle at 0% 100%, transparent 14px, #28282b 14.5px) !important;
+:root[saved-theme="dark"] .sidebar-toggle-btn:hover {
+  background-color: #323236 !important;
 }
