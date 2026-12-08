@@ -1223,28 +1223,34 @@ code, pre, code * {
 // =========================================================
 
 // =========================================================
-// 【Apple 從左側欄「扭出來」立體展開動態】
+// 【真・Apple Genie 扭曲抽拉展開】從點擊的檔案位置扭轉膨脹成 A4 紙張
 // =========================================================
-@keyframes appleDocumentReveal {
+@keyframes appleGenieTwist {
   0% {
     opacity: 0;
-    transform: perspective(1200px) translateX(-48px) scale(0.88) rotateY(-6deg);
+    transform: translateX(-140px) scale(0.18, 0.08) skewY(-10deg);
+    filter: blur(4px);
   }
-  65% {
+  45% {
     opacity: 1;
-    transform: perspective(1200px) translateX(4px) scale(1.008) rotateY(0.8deg);
+    transform: translateX(-24px) scale(0.72, 0.88) skewY(4deg);
+    filter: blur(0px);
+  }
+  78% {
+    opacity: 1;
+    transform: translateX(6px) scale(1.015, 0.992) skewY(-1deg);
   }
   100% {
     opacity: 1;
-    transform: perspective(1200px) translateX(0) scale(1) rotateY(0deg);
+    transform: translateX(0) scale(1, 1) skewY(0deg);
   }
 }
 
 .center > article,
 .center > div:not(.page-footer),
 .popover-hint {
-  animation: appleDocumentReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
-  transform-origin: left center !important; // 鎖定從左側欄邊緣為起點彈出！
+  animation: appleGenieTwist 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: -120px var(--click-y, 30%);
   will-change: transform, opacity;
 }
 

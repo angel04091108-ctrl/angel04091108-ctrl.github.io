@@ -132,6 +132,25 @@ export default (() => {
             if (!window._appleNavHooked) {
               window._appleNavHooked = true;
               document.addEventListener('click', (e) => {
+            const playReveal = () => {
+              document.querySelectorAll('.center > article, .center > div:not(.page-footer), .popover-hint').forEach((el) => {
+                el.style.animation = 'none';
+                void el.offsetHeight;
+                el.style.animation = 'appleGenieTwist 0.52s cubic-bezier(0.22, 1, 0.36, 1) both';
+              });
+            };
+            playReveal();
+            if (!window._appleNavHooked) {
+              window._appleNavHooked = true;
+              document.addEventListener('click', (e) => {
+                const link = e.target.closest('[class*="explorer"] a, a.internal');
+                if (link) {
+                  document.documentElement.style.setProperty('--click-y', e.clientY + 'px');
+                  setTimeout(playReveal, 35);
+                }
+              });
+            }
+
                 if (e.target.closest('[class*="explorer"] a, a.internal')) {
                   setTimeout(playReveal, 40);
                 }
