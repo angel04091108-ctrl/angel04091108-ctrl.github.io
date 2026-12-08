@@ -1223,34 +1223,26 @@ code, pre, code * {
 // =========================================================
 
 // =========================================================
-// 【真・Apple Genie 扭曲抽拉展開】從點擊的檔案位置扭轉膨脹成 A4 紙張
+// 【真・Apple 流體膨脹】無斜切、純物理彈簧曲線的絲滑形變展開
 // =========================================================
-@keyframes appleGenieTwist {
+@keyframes appleFluidMorph {
   0% {
     opacity: 0;
-    transform: translateX(-140px) scale(0.18, 0.08) skewY(-10deg);
-    filter: blur(4px);
-  }
-  45% {
-    opacity: 1;
-    transform: translateX(-24px) scale(0.72, 0.88) skewY(4deg);
-    filter: blur(0px);
-  }
-  78% {
-    opacity: 1;
-    transform: translateX(6px) scale(1.015, 0.992) skewY(-1deg);
+    transform: scale(0.92);
+    border-radius: 36px;
   }
   100% {
     opacity: 1;
-    transform: translateX(0) scale(1, 1) skewY(0deg);
+    transform: scale(1);
+    border-radius: 16px;
   }
 }
 
 .center > article,
 .center > div:not(.page-footer),
 .popover-hint {
-  animation: appleGenieTwist 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
-  transform-origin: -120px var(--click-y, 30%);
+  animation: appleFluidMorph 0.38s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+  transform-origin: 0px var(--click-y, 25%) !important;
   will-change: transform, opacity;
 }
 
