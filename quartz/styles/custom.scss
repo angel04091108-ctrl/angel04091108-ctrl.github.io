@@ -993,3 +993,62 @@ code, pre, code * {
   }
 }
 
+// =========================================================
+// 【Apple 高強度毛玻璃質感】左右兩欄半透明磨砂 + 玻璃邊緣高光
+// =========================================================
+@media all and (min-width: 1024px) {
+  // 1. 讓左右側邊欄懸浮在底層畫布之上，才能透出後方柔和光影
+  #quartz-body {
+    position: relative !important;
+  }
+
+  .sidebar.left,
+  .sidebar.right {
+    background: linear-gradient(
+      180deg,
+      rgba(242, 241, 239, 0.78) 0%,
+      rgba(232, 228, 226, 0.72) 50%,
+      rgba(226, 220, 218, 0.76) 100%
+    ) !important;
+    backdrop-filter: blur(28px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  }
+
+  // 2. 左側欄：右側加上 Apple 玻璃邊緣高光與極細分隔線
+  .sidebar.left {
+    border-right: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.65), 2px 0 16px rgba(0, 0, 0, 0.03) !important;
+  }
+
+  // 3. 右側欄：左側加上 Apple 玻璃邊緣高光與極細分隔線
+  .sidebar.right {
+    border-left: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.65), -2px 0 16px rgba(0, 0, 0, 0.03) !important;
+  }
+
+  // 4. 收合按鈕小耳朵同步套用同款毛玻璃質感
+  .sidebar-toggle-btn {
+    background-color: rgba(238, 236, 234, 0.82) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  }
+
+  // 5. 暗黑模式下的 Apple 深色毛玻璃同步適配
+  :root[saved-theme="dark"] .sidebar.left,
+  :root[saved-theme="dark"] .sidebar.right {
+    background: linear-gradient(
+      180deg,
+      rgba(44, 44, 46, 0.78) 0%,
+      rgba(36, 36, 38, 0.75) 100%
+    ) !important;
+  }
+  :root[saved-theme="dark"] .sidebar.left {
+    border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.12) !important;
+  }
+  :root[saved-theme="dark"] .sidebar.right {
+    border-left: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.12) !important;
+  }
+}
+
