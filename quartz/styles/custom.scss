@@ -1500,4 +1500,20 @@ footer,
 .breadcrumb-container .breadcrumb-element p {
   padding: 2px 4px !important;
 }
+// =========================================================
+// 【完美半圓形小耳朵】徹底消除上下直角，還原圓潤正半圓造型
+// =========================================================
+.sidebar-toggle-btn {
+  width: 20px !important;
+  height: 40px !important;
+  corner-shape: normal !important;
+}
+
+.sidebar-toggle-btn.left-btn {
+  border-radius: 0 999px 999px 0 !important;
+}
+
+.sidebar-toggle-btn.right-btn {
+  border-radius: 999px 0 0 999px !important;
+}
 
