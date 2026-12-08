@@ -1524,15 +1524,24 @@ footer,
   content: none !important;
 }
 // =========================================================
-// 【消除後方長方形底框】強制按鈕與 hover 狀態背景全透明
+// 【徹底重置】清除一切按鈕底框與陰影，完全交給內部 SVG
 // =========================================================
 .sidebar-toggle-btn,
 .sidebar-toggle-btn:hover,
-.sidebar-toggle-btn:active,
-.sidebar-toggle-btn:focus {
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-  border: none !important;
-  outline: none !important;
+.sidebar-toggle-btn:active {
+  all: unset !important;
+  position: fixed !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 999 !important;
+  width: 38px !important;
+  height: 100px !important;
+  cursor: pointer !important;
+  display: block !important;
+  transition: left 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), right 0.25s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
 }
+
+.sidebar-toggle-btn.left-btn { left: 272px !important; }
+.sidebar-toggle-btn.right-btn { right: 252px !important; }
+#quartz-body.left-collapsed ~ .sidebar-toggle-btn.left-btn { left: 0px !important; }
+#quartz-body.right-collapsed ~ .sidebar-toggle-btn.right-btn { right: 0px !important; }

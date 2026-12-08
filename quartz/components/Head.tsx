@@ -182,10 +182,9 @@ export default (() => {
             };
             const initFeatures = () => {
               const bodyEl = document.getElementById('quartz-body');
-              if (bodyEl && !document.querySelector('.sidebar-toggle-btn')) {
-                                const getLeftSVG = (arrow) => '<svg width="38" height="100" viewBox="0 0 38 100" style="overflow:visible;display:block;filter:drop-shadow(4px 2px 6px rgba(0,0,0,0.16))"><path d="M 0 0 Q 0 24, 6 24 A 26 26 0 0 1 6 76 Q 0 76, 0 100 Z" fill="#eae7e4"/><text x="15" y="55" text-anchor="middle" font-size="16" font-weight="700" fill="rgb(255,77,0)">' + arrow + '</text></svg>';
+                if (bodyEl && !document.querySelector('.sidebar-toggle-btn')) {
+                const getLeftSVG = (arrow) => '<svg width="38" height="100" viewBox="0 0 38 100" style="overflow:visible;display:block;filter:drop-shadow(4px 2px 6px rgba(0,0,0,0.16))"><path d="M 0 0 Q 0 24, 6 24 A 26 26 0 0 1 6 76 Q 0 76, 0 100 Z" fill="#eae7e4"/><text x="15" y="55" text-anchor="middle" font-size="16" font-weight="700" fill="rgb(255,77,0)">' + arrow + '</text></svg>';
                 const getRightSVG = (arrow) => '<svg width="38" height="100" viewBox="0 0 38 100" style="overflow:visible;display:block;filter:drop-shadow(-4px 2px 6px rgba(0,0,0,0.16))"><path d="M 38 0 Q 38 24, 32 24 A 26 26 0 0 0 32 76 Q 38 76, 38 100 Z" fill="#eae7e4"/><text x="23" y="55" text-anchor="middle" font-size="16" font-weight="700" fill="rgb(255,77,0)">' + arrow + '</text></svg>';
-
 
                 const leftBtn = document.createElement('div');
                 leftBtn.className = 'sidebar-toggle-btn left-btn';
@@ -206,6 +205,7 @@ export default (() => {
                 bodyEl.parentNode.appendChild(leftBtn);
                 bodyEl.parentNode.appendChild(rightBtn);
               }
+
 
 
               document.querySelectorAll('pre[data-language="dataviewjs"], code.language-dataviewjs').forEach((block) => {
