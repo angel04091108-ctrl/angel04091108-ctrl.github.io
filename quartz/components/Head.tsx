@@ -306,9 +306,9 @@ export default (() => {
               });
             };
 
-                        const syncFolderIcons = () => {
+            const syncFolderIcons = () => {
               document.querySelectorAll('.sidebar.left li').forEach((li) => {
-                const isFolder = Boolean(li.querySelector(':scope > div svg, :scope > button svg') && li.querySelector(':scope > ul'));
+                const isFolder = Boolean(li.querySelector('svg') && li.querySelector('ul'));
                 const label = isFolder
                   ? li.querySelector(':scope > div a, :scope > div button, :scope > a, :scope > button')
                   : li.querySelector(':scope > a');
