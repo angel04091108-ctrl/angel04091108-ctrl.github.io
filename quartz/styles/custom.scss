@@ -961,3 +961,35 @@ code, pre, code * {
 @media all and (max-width: 1023px) {
   .sidebar-toggle-btn { display: none !important; }
 }
+
+// =========================================================
+// 【修正】消除側邊欄旁白線縫隙 + 將 A4 後方底色塗為圖 2 暖灰白 (#f2f2ee)
+// =========================================================
+@media all and (min-width: 1024px) {
+  // 1. 消除 Quartz 預設的三欄間距，讓中間畫布與左右側邊欄緊密貼合無白線
+  #quartz-body {
+    column-gap: 0 !important;
+    gap: 0 !important;
+  }
+
+  // 2. 將最底層網頁背景與中間 A4 後方底區統一塗成圖 2 的暖灰白 (#f2f2ee)
+  :root[saved-theme="light"] body,
+  :root[saved-theme="light"] .page,
+  :root[saved-theme="light"] #quartz-body,
+  :root[saved-theme="light"] .center {
+    background-color: #f2f2ee !important;
+  }
+
+  // 3. 讓中間滾動軸軌道也融入同色底色，不露出白邊
+  :root[saved-theme="light"] .center::-webkit-scrollbar-track {
+    background-color: #f2f2ee !important;
+  }
+
+  // 4. 維持純白 A4 紙張卡片本體不變
+  :root[saved-theme="light"] .center > article,
+  :root[saved-theme="light"] .center > div:not(.page-footer),
+  :root[saved-theme="light"] .popover-hint {
+    background-color: #ffffff !important;
+  }
+}
+
