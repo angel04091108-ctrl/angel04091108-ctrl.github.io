@@ -1052,3 +1052,98 @@ code, pre, code * {
   }
 }
 
+// =========================================================
+// 【懸浮突出感】左右兩欄升級為 iPadOS / macOS 獨立懸浮毛玻璃面板
+// =========================================================
+@media all and (min-width: 1024px) {
+  // 1. 讓左右兩欄四周留出 12px 呼吸空隙，呈現「懸浮突出」的立體卡片層次
+  .sidebar.left {
+    height: calc(100vh - 24px) !important;
+    max-height: calc(100vh - 24px) !important;
+    margin: 12px 0 12px 12px !important;
+    border-radius: 18px !important;
+    corner-shape: superellipse(1.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.75) !important;
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.08),
+      0 2px 6px rgba(0, 0, 0, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    z-index: 20 !important;
+  }
+
+  .sidebar.right {
+    height: calc(100vh - 24px) !important;
+    max-height: calc(100vh - 24px) !important;
+    margin: 12px 12px 12px 0 !important;
+    border-radius: 18px !important;
+    corner-shape: superellipse(1.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.75) !important;
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.08),
+      0 2px 6px rgba(0, 0, 0, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    z-index: 20 !important;
+  }
+
+  // 2. 調整網格軌道寬度，容納懸浮邊距
+  #quartz-body {
+    grid-template-columns: 272px minmax(0, 1fr) 252px !important;
+  }
+  #quartz-body.left-collapsed:not(.right-collapsed) {
+    grid-template-columns: 0px minmax(0, 1fr) 252px !important;
+  }
+  #quartz-body.right-collapsed:not(.left-collapsed) {
+    grid-template-columns: 272px minmax(0, 1fr) 0px !important;
+  }
+
+  // 3. 收合時同步歸零外邊距
+  #quartz-body.left-collapsed .sidebar.left,
+  #quartz-body.right-collapsed .sidebar.right {
+    margin: 0 !important;
+    border: none !important;
+  }
+
+  // 4. 精準對齊「收合小耳朵按鈕」貼在懸浮面板外側邊緣
+  .sidebar-toggle-btn.left-btn {
+    left: 272px !important;
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.07) !important;
+  }
+  .sidebar-toggle-btn.right-btn {
+    right: 252px !important;
+    box-shadow: -4px 4px 12px rgba(0, 0, 0, 0.07) !important;
+  }
+
+  #quartz-body.left-collapsed ~ .sidebar-toggle-btn.left-btn { left: 0px !important; }
+  #quartz-body.right-collapsed ~ .sidebar-toggle-btn.right-btn { right: 0px !important; }
+
+  // 5. 暗黑模式下的懸浮玻璃立體陰影適配
+  :root[saved-theme="dark"] .sidebar.left,
+  :root[saved-theme="dark"] .sidebar.right {
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow:
+      0 12px 32px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+  }
+}
+
+// =========================================================
+// 【統一圓角】將左右懸浮側邊欄與按鈕完全對齊原始 Table CSS 的 Apple Squircle
+// =========================================================
+@media all and (min-width: 1024px) {
+  .sidebar.left,
+  .sidebar.right {
+    border-radius: 16px !important;
+    corner-shape: superellipse(1.6) !important;
+  }
+
+  .sidebar-toggle-btn.left-btn {
+    border-radius: 0 16px 16px 0 !important;
+    corner-shape: superellipse(1.6) !important;
+  }
+
+  .sidebar-toggle-btn.right-btn {
+    border-radius: 16px 0 0 16px !important;
+    corner-shape: superellipse(1.6) !important;
+  }
+}
+
