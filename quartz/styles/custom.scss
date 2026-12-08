@@ -1546,45 +1546,41 @@ footer,
 #quartz-body.left-collapsed ~ .sidebar-toggle-btn.left-btn { left: 0px !important; }
 #quartz-body.right-collapsed ~ .sidebar-toggle-btn.right-btn { right: 0px !important; }
 // =========================================================
-// 【macOS 原生自動隱藏捲動軸】涵蓋左右側邊欄內部清單與中間文章區
+// 【macOS 原生自動隱藏捲動軸】平時完全隱形，只有滾動時才柔和浮現
 // =========================================================
 .sidebar.left::-webkit-scrollbar,
-.sidebar.left *::-webkit-scrollbar,
 .sidebar.right::-webkit-scrollbar,
-.sidebar.right *::-webkit-scrollbar,
-.center::-webkit-scrollbar,
-.center *::-webkit-scrollbar {
+.center::-webkit-scrollbar {
   width: 6px !important;
   height: 6px !important;
   background: transparent !important;
 }
 
 .sidebar.left::-webkit-scrollbar-track,
-.sidebar.left *::-webkit-scrollbar-track,
 .sidebar.right::-webkit-scrollbar-track,
-.sidebar.right *::-webkit-scrollbar-track,
-.center::-webkit-scrollbar-track,
-.center *::-webkit-scrollbar-track {
+.center::-webkit-scrollbar-track {
   background: transparent !important;
 }
 
-// 1. 平時狀態：所有區域與側邊欄內部清單的捲動軸完全透明隱藏
+// 1. 平時狀態：捲動軸滑塊完全透明隱藏
 .sidebar.left::-webkit-scrollbar-thumb,
-.sidebar.left *::-webkit-scrollbar-thumb,
 .sidebar.right::-webkit-scrollbar-thumb,
-.sidebar.right *::-webkit-scrollbar-thumb,
-.center::-webkit-scrollbar-thumb,
-.center *::-webkit-scrollbar-thumb {
+.center::-webkit-scrollbar-thumb {
   background-color: rgba(128, 128, 128, 0) !important;
   border-radius: 999px !important;
   transition: background-color 0.35s ease !important;
 }
 
-// 2. 只有當該容器正在滾動（加上 .is-scrolling）時才浮現
-.is-scrolling::-webkit-scrollbar-thumb {
+// 2. 滾動進行中（加上 .is-scrolling 狀態）：macOS 半透明深灰膠囊浮現
+.sidebar.left.is-scrolling::-webkit-scrollbar-thumb,
+.sidebar.right.is-scrolling::-webkit-scrollbar-thumb,
+.center.is-scrolling::-webkit-scrollbar-thumb {
   background-color: rgba(110, 110, 115, 0.42) !important;
 }
 
-:root[saved-theme="dark"] .is-scrolling::-webkit-scrollbar-thumb {
+:root[saved-theme="dark"] .sidebar.left.is-scrolling::-webkit-scrollbar-thumb,
+:root[saved-theme="dark"] .sidebar.right.is-scrolling::-webkit-scrollbar-thumb,
+:root[saved-theme="dark"] .center.is-scrolling::-webkit-scrollbar-thumb {
   background-color: rgba(180, 180, 185, 0.42) !important;
 }
+

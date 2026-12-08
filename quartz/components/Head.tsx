@@ -328,28 +328,20 @@ export default (() => {
               });
             };
 
-                        const scrollTimers = new WeakMap();
+            const scrollTimers = new WeakMap();
             const showScrollbar = (el) => {
-              if (!el || !(el instanceof Element)) return;
+              if (!el) return;
               el.classList.add('is-scrolling');
               clearTimeout(scrollTimers.get(el));
               scrollTimers.set(el, setTimeout(() => {
                 el.classList.remove('is-scrolling');
               }, 850));
             };
-            document.addEventListener('scroll', (e) => {
-              showScrollbar(e.target);
-            }, { passive: true, capture: true });
-            document.addEventListener('wheel', (e) => {
-              let el = e.target instanceof Element ? e.target : null;
-              while (el && el !== document.body) {
-                if (el.scrollHeight > el.clientHeight) {
-                  showScrollbar(el);
-                  break;
-                }
-                el = el.parentElement;
-              }
-            }, { passive: true, capture: true });
+            ['scroll', 'wheel'].forEach((evt) => {
+              document.addEventListener(evt, (e) => {
+                const box = e.target.closest ? e.target.closest('.center, .sidebar.left, .sidebar.right') : null;
+                if (box) showScrollbar(box);
+              }, { passive: true, capture: true });
             });
 
             document.addEventListener('DOMContentLoaded', () => { initFeatures(); syncFolderIcons(); });
