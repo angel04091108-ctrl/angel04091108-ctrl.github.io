@@ -306,20 +306,27 @@ export default (() => {
               });
             };
 
-            const syncFolderIcons = () => {
+                        const syncFolderIcons = () => {
               document.querySelectorAll('.sidebar.left li').forEach((li) => {
-                if (!li.querySelector('svg') || !li.querySelector('ul')) return;
-                const label = li.querySelector(':scope > div a, :scope > div button, :scope > a, :scope > button');
+                const isFolder = Boolean(li.querySelector(':scope > div svg, :scope > button svg') && li.querySelector(':scope > ul'));
+                const label = isFolder
+                  ? li.querySelector(':scope > div a, :scope > div button, :scope > a, :scope > button')
+                  : li.querySelector(':scope > a');
                 if (!label || label.dataset.fIcon) return;
                 label.dataset.fIcon = '1';
                 label.style.display = 'inline-flex';
                 label.style.alignItems = 'center';
                 const sp = document.createElement('span');
                 sp.style.cssText = 'display:inline-flex;align-items:center;margin-right:6px;flex-shrink:0;';
-                sp.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24"><defs><linearGradient id="sFG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CD4FF"/><stop offset="100%" stop-color="#3E9BFF"/></linearGradient></defs><path fill="#2680EB" d="M3 5.5C3 4.67 3.67 4 4.5 4h4.8c.45 0 .88.2 1.16.55L11.6 6H19.5c.83 0 1.5.67 1.5 1.5v2H3v-4z"/><rect x="2" y="7.5" width="20" height="12.5" rx="2.5" fill="url(#sFG)"/><line x1="3" y1="8.2" x2="21" y2="8.2" stroke="#fff" stroke-opacity="0.55" stroke-width="1"/></svg>';
+                if (isFolder) {
+                  sp.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24"><defs><linearGradient id="sFG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CD4FF"/><stop offset="100%" stop-color="#3E9BFF"/></linearGradient></defs><path fill="#2680EB" d="M3 5.5C3 4.67 3.67 4 4.5 4h4.8c.45 0 .88.2 1.16.55L11.6 6H19.5c.83 0 1.5.67 1.5 1.5v2H3v-4z"/><rect x="2" y="7.5" width="20" height="12.5" rx="2.5" fill="url(#sFG)"/><line x1="3" y1="8.2" x2="21" y2="8.2" stroke="#fff" stroke-opacity="0.55" stroke-width="1"/></svg>';
+                } else {
+                  sp.innerHTML = '<svg width="14" height="15" viewBox="0 0 24 24"><path fill="#fff" stroke="#98989d" stroke-width="1.5" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="#e5e5ea" d="M14 2v6h6z"/><path fill="none" stroke="#98989d" stroke-width="1.5" d="M14 2v6h6"/></svg>';
+                }
                 label.prepend(sp);
               });
             };
+
 
             document.addEventListener('DOMContentLoaded', () => { initFeatures(); syncFolderIcons(); });
             document.addEventListener('nav', () => { runGenie(); initFeatures(); syncFolderIcons(); });
