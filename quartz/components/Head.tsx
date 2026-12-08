@@ -144,19 +144,16 @@ export default (() => {
               if (!dst.width) return;
 
               target.style.opacity = '0';
-              const slices = 32;
               const box = document.createElement('div');
               box.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:99999;filter:drop-shadow(0 6px 24px rgba(0,0,0,0.08));';
+              const svg = document.createElementNS('http://w3.org', 'svg');
+              svg.setAttribute('width', '100%');
+              svg.setAttribute('height', '100%');
+              const path = document.createElementNS('http://w3.org', 'path');
+              path.setAttribute('fill', '#ffffff');
+              svg.appendChild(path);
+              box.appendChild(svg);
               document.body.appendChild(box);
-
-              const els = Array.from({ length: slices }, (_, i) => {
-                const d = document.createElement('div');
-                d.style.cssText = 'position:fixed;background:#ffffff;';
-                if (i === 0) d.style.borderRadius = '16px 16px 0 0';
-                if (i === slices - 1) d.style.borderRadius = '0 0 16px 16px';
-                box.appendChild(d);
-                return d;
-              });
 
               const dstH = Math.min(dst.height, window.innerHeight - dst.top + 40);
               const t0 = performance.now();
@@ -164,19 +161,30 @@ export default (() => {
               const step = (now) => {
                 const p = Math.min((now - t0) / dur, 1);
                 const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-                for (let i = 0; i < slices; i++) {
-                  const r = i / (slices - 1);
-                  const lt = Math.max(0, Math.min(1, (ease - r * 0.32) / (1 - r * 0.32)));
-                  const sc = lt * lt * (3 - 2 * lt);
-                  const sT = src.top + r * src.height, dT = dst.top + r * dstH;
-                  const sH = src.height / slices + 2, dH = dstH / slices + 2;
-                  const el = els[i];
-                  el.style.left = (src.left + (dst.left - src.left) * sc) + 'px';
-                  el.style.top = (sT + (dT - sT) * ease) + 'px';
-                  el.style.width = (src.width + (dst.width - src.width) * sc) + 'px';
-                  el.style.height = (sH + (dH - sH) * ease) + 'px';
-                  el.style.opacity = Math.min(1, p * 3.5);
-                }
+
+                const ltTop = Math.max(0, Math.min(1, ease / 0.68));
+                const scTop = ltTop * ltTop * (3 - 2 * ltTop);
+                const ltBot = Math.max(0, Math.min(1, (ease - 0.32) / 0.68));
+                const scBot = ltBot * ltBot * (3 - 2 * ltBot);
+
+                const xLT = src.left + (dst.left - src.left) * scTop;
+                const xRT = xLT + src.width + (dst.width - src.width) * scTop;
+                const yT = src.top + (dst.top - src.top) * ease;
+
+                const xLB = src.left + (dst.left - src.left) * scBot;
+                const xRB = xLB + src.width + (dst.width - src.width) * scBot;
+                const yB = (src.top + src.height) + (dst.top + dstH - (src.top + src.height)) * ease;
+
+                const midY = (yT + yB) / 2;
+                const d = 'M ' + xLT + ' ' + yT +
+                          ' L ' + xRT + ' ' + yT +
+                          ' C ' + xRT + ' ' + midY + ', ' + xRB + ' ' + midY + ', ' + xRB + ' ' + yB +
+                          ' L ' + xLB + ' ' + yB +
+                          ' C ' + xLB + ' ' + midY + ', ' + xLT + ' ' + midY + ', ' + xLT + ' ' + yT + ' Z';
+
+                path.setAttribute('d', d);
+                path.style.opacity = Math.min(1, p * 3.5);
+
                 if (p < 1) requestAnimationFrame(step);
                 else { target.style.opacity = '1'; box.remove(); }
               };
@@ -203,13 +211,14 @@ export default (() => {
                 bodyEl.parentNode.appendChild(leftBtn);
                 bodyEl.parentNode.appendChild(rightBtn);
               }
-
               document.querySelectorAll('pre[data-language="dataviewjs"], code.language-dataviewjs').forEach((block) => {
                 const pre = block.tagName === 'PRE' ? block : block.closest('pre');
                 if (!pre || pre.dataset.rendered) return;
                 pre.dataset.rendered = "true";
                 const article = pre.closest('article') || document.body;
-                const tables = Array.from(article.querySelectorAll('table')).filter(t => (t.compareDocumentPosition(pre) & 4) !== 0);
+                const tables = Array.from(article.querySelectorAll('table')).filter(
+                  t => (t.compareDocumentPosition(pre) & 4) !== 0
+                );
                 if (!tables.length) return;
                 const rows = Array.from(tables[tables.length - 1].querySelectorAll('tr'));
                 if (rows.length < 2) return;
@@ -220,27 +229,44 @@ export default (() => {
                 }).filter(p => !isNaN(p.x) && !isNaN(p.y));
                 if (pts.length < 2) return;
 
-                const n = pts.length, sX = pts.reduce((a, p) => a + p.x, 0), sY = pts.reduce((a, p) => a + p.y, 0);
-                const sXY = pts.reduce((a, p) => a + p.x * p.y, 0), sXX = pts.reduce((a, p) => a + p.x * p.x, 0), sYY = pts.reduce((a, p) => a + p.y * p.y, 0);
-                const m = (n * sXY - sX * sY) / (n * sXX - sX * sX), b = (sY - m * sX) / n;
+                const n = pts.length;
+                const sX = pts.reduce((a, p) => a + p.x, 0);
+                const sY = pts.reduce((a, p) => a + p.y, 0);
+                const sXY = pts.reduce((a, p) => a + p.x * p.y, 0);
+                const sXX = pts.reduce((a, p) => a + p.x * p.x, 0);
+                const sYY = pts.reduce((a, p) => a + p.y * p.y, 0);
+                const m = (n * sXY - sX * sY) / (n * sXX - sX * sX);
+                const b = (sY - m * sX) / n;
                 const r2 = Math.pow((n * sXY - sX * sY) / Math.sqrt((n * sXX - sX * sX) * (n * sYY - sY * sY)), 2);
 
-                const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
-                const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
-                const padX = (maxX - minX) * 0.15 || 1, padY = (maxY - minY) * 0.18 || 1;
-                const x0 = minX - padX, x1 = maxX + padX, y0 = minY - padY, y1 = maxY + padY;
+                const xs = pts.map(p => p.x);
+                const ys = pts.map(p => p.y);
+                const minX = Math.min(...xs);
+                const maxX = Math.max(...xs);
+                const minY = Math.min(...ys);
+                const maxY = Math.max(...ys);
+                const padX = (maxX - minX) * 0.15 || 1;
+                const padY = (maxY - minY) * 0.18 || 1;
+                const x0 = minX - padX;
+                const x1 = maxX + padX;
+                const y0 = minY - padY;
+                const y1 = maxY + padY;
 
                 const W = 560, H = 360, L = 68, R = 24, T = 44, B = 54;
                 const sx = x => L + ((x - x0) / (x1 - x0)) * (W - L - R);
                 const sy = y => H - B - ((y - y0) / (y1 - y0)) * (H - T - B);
 
                 let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;font-family:-apple-system,sans-serif">';
-                svg += '<circle cx="' + (W - 295) + '" cy="18" r="5" fill="#8da6b8"/><text x="' + (W - 285) + '" y="22" font-size="12.5" fill="#334155">實驗數據</text>';
-                svg += '<line x1="' + (W - 215) + '" y1="18" x2="' + (W - 195) + '" y2="18" stroke="#e29ca3" stroke-width="2.5"/><text x="' + (W - 188) + '" y="22" font-size="12.5" fill="#334155">y = ' + m.toFixed(3) + 'x + ' + b.toFixed(3) + ' (R² = ' + r2.toFixed(3) + ')</text>';
+                svg += '<circle cx="' + (W - 295) + '" cy="18" r="5" fill="#8da6b8"/>';
+                svg += '<text x="' + (W - 285) + '" y="22" font-size="12.5" fill="#334155">實驗數據</text>';
+                svg += '<line x1="' + (W - 215) + '" y1="18" x2="' + (W - 195) + '" y2="18" stroke="#e29ca3" stroke-width="2.5"/>';
+                svg += '<text x="' + (W - 188) + '" y="22" font-size="12.5" fill="#334155">y = ' + m.toFixed(3) + 'x + ' + b.toFixed(3) + ' (R² = ' + r2.toFixed(3) + ')</text>';
 
                 for (let i = 0; i <= 5; i++) {
-                  const gx = L + (i / 5) * (W - L - R), gy = T + (i / 5) * (H - T - B);
-                  const vx = x0 + (i / 5) * (x1 - x0), vy = y1 - (i / 5) * (y1 - y0);
+                  const gx = L + (i / 5) * (W - L - R);
+                  const gy = T + (i / 5) * (H - T - B);
+                  const vx = x0 + (i / 5) * (x1 - x0);
+                  const vy = y1 - (i / 5) * (y1 - y0);
                   svg += '<line x1="' + gx + '" y1="' + T + '" x2="' + gx + '" y2="' + (H - B) + '" stroke="#e2e8f0" stroke-width="1"/>';
                   svg += '<line x1="' + L + '" y1="' + gy + '" x2="' + (W - R) + '" y2="' + gy + '" stroke="#e2e8f0" stroke-width="1"/>';
                   svg += '<text x="' + gx + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11.5" fill="#64748b">' + Math.round(vx * 10) / 10 + '</text>';
@@ -253,7 +279,8 @@ export default (() => {
 
                 svg += '<line x1="' + sx(minX) + '" y1="' + sy(m * minX + b) + '" x2="' + sx(maxX) + '" y2="' + sy(m * maxX + b) + '" stroke="#e29ca3" stroke-width="2.5"/>';
                 pts.forEach(p => {
-                  svg += '<circle cx="' + sx(p.x) + '" cy="' + sy(p.y) + '" r="5" fill="#8da6b8" stroke="#fff" stroke-width="1.5"><title>' + p.label + ': (' + p.x + ', ' + p.y + ')</title></circle>';
+                  svg += '<circle cx="' + sx(p.x) + '" cy="' + sy(p.y) + '" r="5" fill="#8da6b8" stroke="#fff" stroke-width="1.5">';
+                  svg += '<title>' + p.label + ': (' + p.x + ', ' + p.y + ')</title></circle>';
                 });
                 svg += '</svg>';
 
