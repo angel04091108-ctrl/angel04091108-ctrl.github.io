@@ -296,21 +296,26 @@ export default (() => {
                 }
                 target.prepend(wrap);
               });
-              document.querySelectorAll('[class*="explorer"] .folder-container .folder-button, [class*="explorer"] .folder-container > div > a, [class*="explorer"] .folder-container > a').forEach((folderEl) => {
-                if (folderEl.dataset.folderIconAdded) return;
-                folderEl.dataset.folderIconAdded = 'true';
-                folderEl.style.display = 'inline-flex';
-                folderEl.style.alignItems = 'center';
-                const fWrap = document.createElement('span');
-                fWrap.style.cssText = 'display:inline-flex;align-items:center;margin-right:6px;flex-shrink:0;';
-                fWrap.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24"><defs><linearGradient id="sideFolderG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CD4FF"/><stop offset="100%" stop-color="#3E9BFF"/></linearGradient></defs><path fill="#2680EB" d="M3 5.5C3 4.67 3.67 4 4.5 4h4.8c.45 0 .88.2 1.16.55L11.6 6H19.5c.83 0 1.5.67 1.5 1.5v2H3v-4z"/><rect x="2" y="7.5" width="20" height="12.5" rx="2.5" fill="url(#sideFolderG)"/><line x1="3" y1="8.2" x2="21" y2="8.2" stroke="#fff" stroke-opacity="0.55" stroke-width="1"/></svg>';
-                folderEl.prepend(fWrap);
-              });
-
             };
 
             document.addEventListener('DOMContentLoaded', initFeatures);
             document.addEventListener('nav', () => { runGenie(); initFeatures(); });
+            setInterval(() => {
+              document.querySelectorAll('.sidebar.left li').forEach((li) => {
+                // 只抓「裡面有展開箭頭 (svg) 且有子清單 (ul)」的資料夾項目
+                if (!li.querySelector('svg') || !li.querySelector('ul')) return;
+                const label = li.querySelector(':scope > div a, :scope > div button, :scope > a, :scope > button');
+                if (!label || label.dataset.fIcon) return;
+                label.dataset.fIcon = '1';
+                label.style.display = 'inline-flex';
+                label.style.alignItems = 'center';
+                const sp = document.createElement('span');
+                sp.style.cssText = 'display:inline-flex;align-items:center;margin-right:6px;flex-shrink:0;';
+                sp.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24"><defs><linearGradient id="sFG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CD4FF"/><stop offset="100%" stop-color="#3E9BFF"/></linearGradient></defs><path fill="#2680EB" d="M3 5.5C3 4.67 3.67 4 4.5 4h4.8c.45 0 .88.2 1.16.55L11.6 6H19.5c.83 0 1.5.67 1.5 1.5v2H3v-4z"/><rect x="2" y="7.5" width="20" height="12.5" rx="2.5" fill="url(#sFG)"/><line x1="3" y1="8.2" x2="21" y2="8.2" stroke="#fff" stroke-opacity="0.55" stroke-width="1"/></svg>';
+                label.prepend(sp);
+              });
+            }, 400);
+
             new MutationObserver(() => {
               if (lastRect) setTimeout(() => { runGenie(); initFeatures(); }, 10);
             }).observe(document.documentElement, { childList: true, subtree: true });
