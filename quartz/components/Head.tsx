@@ -268,13 +268,18 @@ export default (() => {
                 target.dataset.iconAdded = 'true';
                 let svgStr = '';
                 if (idx === 0) {
-                  svgStr = '<svg width="15" height="15" viewBox="0 0 24 24" style="flex-shrink:0;margin-right:4px"><path fill="#3897f0" d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>';
+                  // Apple iCloud 漸層立體藍雲朵
+                  svgStr = '<svg width="16" height="16" viewBox="0 0 24 24" style="flex-shrink:0;margin-right:5px;filter:drop-shadow(0 1px 1px rgba(0,80,180,0.18))"><defs><linearGradient id="appleCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#80D0FF"/><stop offset="55%" stop-color="#4A9FF5"/><stop offset="100%" stop-color="#2E7CE6"/></linearGradient></defs><path fill="url(#appleCloud)" d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/><circle cx="7.5" cy="14.5" r="4" fill="#ffffff" fill-opacity="0.22"/></svg>';
                 } else if (idx < crumbs.length - 1) {
-                  svgStr = '<svg width="14" height="14" viewBox="0 0 24 24" style="flex-shrink:0;margin-right:4px"><path fill="#3897f0" d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>';
+                  // macOS 經典漸層雙層立體藍資料夾
+                  svgStr = '<svg width="15" height="15" viewBox="0 0 24 24" style="flex-shrink:0;margin-right:5px;filter:drop-shadow(0 1px 1px rgba(0,80,180,0.15))"><defs><linearGradient id="appleFolderFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CD4FF"/><stop offset="100%" stop-color="#3E9BFF"/></linearGradient></defs><path fill="#2680EB" d="M3 5.5C3 4.67 3.67 4 4.5 4h4.8c.45 0 .88.2 1.16.55L11.6 6H19.5c.83 0 1.5.67 1.5 1.5v2H3v-4z"/><rect x="2" y="7.5" width="20" height="12.5" rx="2.5" fill="url(#appleFolderFront)"/><line x1="3" y1="8.2" x2="21" y2="8.2" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/></svg>';
                 } else {
-                  svgStr = '<svg width="13" height="14" viewBox="0 0 24 24" style="flex-shrink:0;margin-right:4px"><path fill="#ffffff" stroke="#8e8e93" stroke-width="1.8" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><polyline fill="none" stroke="#8e8e93" stroke-width="1.8" points="14 2 14 8 20 8"/></svg>';
+                  // macOS 純白折角文件圖示
+                  svgStr = '<svg width="14" height="15" viewBox="0 0 24 24" style="flex-shrink:0;margin-right:5px;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.1))"><path fill="#ffffff" stroke="#98989d" stroke-width="1.5" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="#e5e5ea" d="M14 2v6h6z"/><path fill="none" stroke="#98989d" stroke-width="1.5" d="M14 2v6h6"/></svg>';
                 }
                 target.insertAdjacentHTML('afterbegin', svgStr);
+              });
+
               });
 
               });
