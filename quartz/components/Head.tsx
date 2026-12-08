@@ -183,23 +183,29 @@ export default (() => {
             const initFeatures = () => {
               const bodyEl = document.getElementById('quartz-body');
               if (bodyEl && !document.querySelector('.sidebar-toggle-btn')) {
+                const getLeftSVG = (arrow) => '<svg width="38" height="100" viewBox="0 0 38 100" style="overflow:visible;display:block"><defs><filter id="shL" x="-20%" y="-20%" width="180%" height="140%"><feDropShadow dx="4" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.18"/></filter></defs><path d="M 0 0 Q 0 24, 6 24 A 26 26 0 0 1 6 76 Q 0 76, 0 100 Z" fill="#eae7e4" filter="url(#shL)"/><text x="14" y="55" text-anchor="middle" font-size="16" font-weight="700" fill="rgb(255,77,0)">' + arrow + '</text></svg>';
+                const getRightSVG = (arrow) => '<svg width="38" height="100" viewBox="0 0 38 100" style="overflow:visible;display:block"><defs><filter id="shR" x="-60%" y="-20%" width="180%" height="140%"><feDropShadow dx="-4" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.18"/></filter></defs><path d="M 38 0 Q 38 24, 32 24 A 26 26 0 0 0 32 76 Q 38 76, 38 100 Z" fill="#eae7e4" filter="url(#shR)"/><text x="24" y="55" text-anchor="middle" font-size="16" font-weight="700" fill="rgb(255,77,0)">' + arrow + '</text></svg>';
+
                 const leftBtn = document.createElement('div');
                 leftBtn.className = 'sidebar-toggle-btn left-btn';
-                leftBtn.innerHTML = '‹';
+                leftBtn.innerHTML = getLeftSVG('‹');
                 leftBtn.onclick = () => {
                   bodyEl.classList.toggle('left-collapsed');
-                  leftBtn.innerHTML = bodyEl.classList.contains('left-collapsed') ? '›' : '‹';
+                  leftBtn.innerHTML = getLeftSVG(bodyEl.classList.contains('left-collapsed') ? '›' : '‹');
                 };
+
                 const rightBtn = document.createElement('div');
                 rightBtn.className = 'sidebar-toggle-btn right-btn';
-                rightBtn.innerHTML = '›';
+                rightBtn.innerHTML = getRightSVG('›');
                 rightBtn.onclick = () => {
                   bodyEl.classList.toggle('right-collapsed');
-                  rightBtn.innerHTML = bodyEl.classList.contains('right-collapsed') ? '‹' : '›';
+                  rightBtn.innerHTML = getRightSVG(bodyEl.classList.contains('right-collapsed') ? '‹' : '›');
                 };
+
                 bodyEl.parentNode.appendChild(leftBtn);
                 bodyEl.parentNode.appendChild(rightBtn);
               }
+
 
               document.querySelectorAll('pre[data-language="dataviewjs"], code.language-dataviewjs').forEach((block) => {
                 const pre = block.tagName === 'PRE' ? block : block.closest('pre');
