@@ -1429,4 +1429,11 @@ code, pre, code * {
     background-color: #161618 !important;
   }
 }
+// =========================================================
+// 【隱藏頁尾版權文字】移除 Created with Quartz v5.5.0
+// =========================================================
+footer,
+.page-footer {
+  display: none !important;
+}
 

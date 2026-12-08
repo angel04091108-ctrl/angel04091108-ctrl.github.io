@@ -261,6 +261,22 @@ export default (() => {
                 wrap.innerHTML = svg;
                 pre.style.display = 'none';
                 pre.parentNode.insertBefore(wrap, pre);
+              const crumbs = Array.from(document.querySelectorAll('.breadcrumb-container .breadcrumb-element'));
+              crumbs.forEach((el, idx) => {
+                const target = el.querySelector('a') || el.querySelector('p');
+                if (!target || target.dataset.iconAdded) return;
+                target.dataset.iconAdded = 'true';
+                let svgStr = '';
+                if (idx === 0) {
+                  svgStr = '<svg width="15" height="15" viewBox="0 0 24 24" style="flex-shrink:0;margin-right:4px"><path fill="#3897f0" d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>';
+                } else if (idx < crumbs.length - 1) {
+                  svgStr = '<svg width="14" height="14" viewBox="0 0 24 24" style="flex-shrink:0;margin-right:4px"><path fill="#3897f0" d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>';
+                } else {
+                  svgStr = '<svg width="13" height="14" viewBox="0 0 24 24" style="flex-shrink:0;margin-right:4px"><path fill="#ffffff" stroke="#8e8e93" stroke-width="1.8" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><polyline fill="none" stroke="#8e8e93" stroke-width="1.8" points="14 2 14 8 20 8"/></svg>';
+                }
+                target.insertAdjacentHTML('afterbegin', svgStr);
+              });
+
               });
             };
 
