@@ -1471,4 +1471,14 @@ footer,
   margin: 0 1px !important;
   padding: 0 1px !important;
 }
+// =========================================================
+// 【徹底消除連結內部左空白】覆寫 Quartz 內建的 padding-left
+// =========================================================
+.breadcrumb-container .breadcrumb-element a,
+.breadcrumb-container .breadcrumb-element p {
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+  text-indent: 0 !important;
+  justify-content: flex-start !important;
+}
 
