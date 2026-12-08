@@ -119,109 +119,157 @@ export default (() => {
             return resource
           }
         })}
+
         <script dangerouslySetInnerHTML={{__html: `
-          document.addEventListener("nav", () => {
-                       f (!window._macGenieHooked) 
+          (() => {
+            if (window._quartzEnhanced) return;
+            window._quartzEnhanced = true;
+            let lastRect = null;
 
-              document.addEventListener('click', (e) => {
-                const link = e.target.closest('[class*="explorer"] a, a.internal');
-                if (link) {
-                  document.documentElement.style.setProperty('--click-y', e.clientY + 'px');
-                  setTimeout(playReveal, 35);
-                }
-              });
-            }
-
-                if (e.target.closest('[class*="explorer"] a, a.internal')) {
-                  setTimeout(playReveal, 40);
-                }
-              });
-            }
-
-            const bodyEl = document.getElementById('quartz-body');
-            if (bodyEl && !document.querySelector('.sidebar-toggle-btn')) {
-              const leftBtn = document.createElement('div');
-              leftBtn.className = 'sidebar-toggle-btn left-btn';
-              leftBtn.innerHTML = '‹';
-              leftBtn.title = '收合/展開左側欄';
-              leftBtn.onclick = () => {
-                bodyEl.classList.toggle('left-collapsed');
-                leftBtn.innerHTML = bodyEl.classList.contains('left-collapsed') ? '›' : '‹';
-              };
-
-              const rightBtn = document.createElement('div');
-              rightBtn.className = 'sidebar-toggle-btn right-btn';
-              rightBtn.innerHTML = '›';
-              rightBtn.title = '收合/展開右側目錄';
-              rightBtn.onclick = () => {
-                bodyEl.classList.toggle('right-collapsed');
-                rightBtn.innerHTML = bodyEl.classList.contains('right-collapsed') ? '‹' : '›';
-              };
-
-              bodyEl.parentNode.appendChild(leftBtn);
-              bodyEl.parentNode.appendChild(rightBtn);
-            }
-
-            document.querySelectorAll('pre[data-language="dataviewjs"], code.language-dataviewjs').forEach((block) => {
-              const pre = block.tagName === 'PRE' ? block : block.closest('pre');
-              if (!pre || pre.dataset.rendered) return;
-              pre.dataset.rendered = "true";
-              const article = pre.closest('article') || document.body;
-              const tables = Array.from(article.querySelectorAll('table')).filter(t => (t.compareDocumentPosition(pre) & 4) !== 0);
-              if (!tables.length) return;
-              const rows = Array.from(tables[tables.length - 1].querySelectorAll('tr'));
-              if (rows.length < 2) return;
-              const h = Array.from(rows[0].querySelectorAll('th, td')).map(c => c.innerText.trim());
-              const pts = rows.slice(1).map(tr => {
-                const c = Array.from(tr.querySelectorAll('td, th')).map(x => x.innerText.trim());
-                return { label: c[0], x: parseFloat(c[1]), y: parseFloat(c[2]) };
-              }).filter(p => !isNaN(p.x) && !isNaN(p.y));
-              if (pts.length < 2) return;
-
-              const n = pts.length, sX = pts.reduce((a, p) => a + p.x, 0), sY = pts.reduce((a, p) => a + p.y, 0);
-              const sXY = pts.reduce((a, p) => a + p.x * p.y, 0), sXX = pts.reduce((a, p) => a + p.x * p.x, 0), sYY = pts.reduce((a, p) => a + p.y * p.y, 0);
-              const m = (n * sXY - sX * sY) / (n * sXX - sX * sX), b = (sY - m * sX) / n;
-              const r2 = Math.pow((n * sXY - sX * sY) / Math.sqrt((n * sXX - sX * sX) * (n * sYY - sY * sY)), 2);
-
-              const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
-              const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
-              const padX = (maxX - minX) * 0.15 || 1, padY = (maxY - minY) * 0.18 || 1;
-              const x0 = minX - padX, x1 = maxX + padX, y0 = minY - padY, y1 = maxY + padY;
-
-              const W = 560, H = 360, L = 68, R = 24, T = 44, B = 54;
-              const sx = x => L + ((x - x0) / (x1 - x0)) * (W - L - R);
-              const sy = y => H - B - ((y - y0) / (y1 - y0)) * (H - T - B);
-
-              let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;font-family:-apple-system,sans-serif">';
-              svg += '<circle cx="' + (W - 295) + '" cy="18" r="5" fill="#8da6b8"/><text x="' + (W - 285) + '" y="22" font-size="12.5" fill="#334155">實驗數據</text>';
-              svg += '<line x1="' + (W - 215) + '" y1="18" x2="' + (W - 195) + '" y2="18" stroke="#e29ca3" stroke-width="2.5"/><text x="' + (W - 188) + '" y="22" font-size="12.5" fill="#334155">y = ' + m.toFixed(3) + 'x + ' + b.toFixed(3) + ' (R² = ' + r2.toFixed(3) + ')</text>';
-
-              for (let i = 0; i <= 5; i++) {
-                const gx = L + (i / 5) * (W - L - R), gy = T + (i / 5) * (H - T - B);
-                const vx = x0 + (i / 5) * (x1 - x0), vy = y1 - (i / 5) * (y1 - y0);
-                svg += '<line x1="' + gx + '" y1="' + T + '" x2="' + gx + '" y2="' + (H - B) + '" stroke="#e2e8f0" stroke-width="1"/>';
-                svg += '<line x1="' + L + '" y1="' + gy + '" x2="' + (W - R) + '" y2="' + gy + '" stroke="#e2e8f0" stroke-width="1"/>';
-                svg += '<text x="' + gx + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11.5" fill="#64748b">' + Math.round(vx * 10) / 10 + '</text>';
-                svg += '<text x="' + (L - 10) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="11.5" fill="#64748b">' + Math.round(vy * 10) / 10 + '</text>';
+            document.addEventListener('pointerdown', (e) => {
+              const a = e.target.closest('a');
+              if (a && a.href && a.origin === location.origin) {
+                lastRect = a.getBoundingClientRect();
               }
-              svg += '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (H - B) + '" stroke="#94a3b8" stroke-width="1.3"/>';
-              svg += '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - R) + '" y2="' + (H - B) + '" stroke="#94a3b8" stroke-width="1.3"/>';
-              svg += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="14" fill="#334155">' + (h[1] || 'X 軸') + '</text>';
-              svg += '<text x="18" y="' + ((T + H - B) / 2) + '" text-anchor="middle" font-size="14" fill="#334155" transform="rotate(-90, 18, ' + ((T + H - B) / 2) + ')">' + (h[2] || 'Y 軸') + '</text>';
+            }, true);
 
-              svg += '<line x1="' + sx(minX) + '" y1="' + sy(m * minX + b) + '" x2="' + sx(maxX) + '" y2="' + sy(m * maxX + b) + '" stroke="#e29ca3" stroke-width="2.5"/>';
-              pts.forEach(p => {
-                svg += '<circle cx="' + sx(p.x) + '" cy="' + sy(p.y) + '" r="5" fill="#8da6b8" stroke="#fff" stroke-width="1.5"><title>' + p.label + ': (' + p.x + ', ' + p.y + ')</title></circle>';
+            const runGenie = () => {
+              if (!lastRect || !lastRect.width) return;
+              const src = lastRect;
+              lastRect = null;
+
+              const target = document.querySelector('.center > article') || document.querySelector('.popover-hint');
+              if (!target) return;
+              const dst = target.getBoundingClientRect();
+              if (!dst.width) return;
+
+              target.style.opacity = '0';
+              const slices = 18;
+              const box = document.createElement('div');
+              box.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:99999;';
+              document.body.appendChild(box);
+
+              const els = Array.from({ length: slices }, (_, i) => {
+                const d = document.createElement('div');
+                d.style.cssText = 'position:fixed;background:#ffffff;box-shadow:0 4px 24px rgba(0,0,0,0.08);';
+                if (i === 0) d.style.borderRadius = '16px 16px 0 0';
+                if (i === slices - 1) d.style.borderRadius = '0 0 16px 16px';
+                box.appendChild(d);
+                return d;
               });
-              svg += '</svg>';
 
-              const wrap = document.createElement('div');
-              wrap.style.cssText = 'max-width:600px;margin:16px 0;padding:22px 26px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 1px 3px rgba(15,23,42,.04)';
-              wrap.innerHTML = svg;
-              pre.style.display = 'none';
-              pre.parentNode.insertBefore(wrap, pre);
-            });
-          });
+              const t0 = performance.now();
+              const dur = 550;
+              const step = (now) => {
+                const p = Math.min((now - t0) / dur, 1);
+                const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+                for (let i = 0; i < slices; i++) {
+                  const r = i / (slices - 1);
+                  const lt = Math.max(0, Math.min(1, (ease - r * 0.38) / (1 - r * 0.38)));
+                  const sc = lt * lt * (3 - 2 * lt);
+                  const sT = src.top + r * src.height, dT = dst.top + r * dst.height;
+                  const sH = src.height / slices + 1, dH = dst.height / slices + 1;
+                  const el = els[i];
+                  el.style.left = (src.left + (dst.left - src.left) * sc) + 'px';
+                  el.style.top = (sT + (dT - sT) * ease) + 'px';
+                  el.style.width = (src.width + (dst.width - src.width) * sc) + 'px';
+                  el.style.height = (sH + (dH - sH) * ease) + 'px';
+                  el.style.opacity = Math.min(1, p * 3);
+                }
+                if (p < 1) requestAnimationFrame(step);
+                else { target.style.opacity = '1'; box.remove(); }
+              };
+              requestAnimationFrame(step);
+            };
+
+            const initFeatures = () => {
+              const bodyEl = document.getElementById('quartz-body');
+              if (bodyEl && !document.querySelector('.sidebar-toggle-btn')) {
+                const leftBtn = document.createElement('div');
+                leftBtn.className = 'sidebar-toggle-btn left-btn';
+                leftBtn.innerHTML = '‹';
+                leftBtn.onclick = () => {
+                  bodyEl.classList.toggle('left-collapsed');
+                  leftBtn.innerHTML = bodyEl.classList.contains('left-collapsed') ? '›' : '‹';
+                };
+                const rightBtn = document.createElement('div');
+                rightBtn.className = 'sidebar-toggle-btn right-btn';
+                rightBtn.innerHTML = '›';
+                rightBtn.onclick = () => {
+                  bodyEl.classList.toggle('right-collapsed');
+                  rightBtn.innerHTML = bodyEl.classList.contains('right-collapsed') ? '‹' : '›';
+                };
+                bodyEl.parentNode.appendChild(leftBtn);
+                bodyEl.parentNode.appendChild(rightBtn);
+              }
+
+              document.querySelectorAll('pre[data-language="dataviewjs"], code.language-dataviewjs').forEach((block) => {
+                const pre = block.tagName === 'PRE' ? block : block.closest('pre');
+                if (!pre || pre.dataset.rendered) return;
+                pre.dataset.rendered = "true";
+                const article = pre.closest('article') || document.body;
+                const tables = Array.from(article.querySelectorAll('table')).filter(t => (t.compareDocumentPosition(pre) & 4) !== 0);
+                if (!tables.length) return;
+                const rows = Array.from(tables[tables.length - 1].querySelectorAll('tr'));
+                if (rows.length < 2) return;
+                const h = Array.from(rows[0].querySelectorAll('th, td')).map(c => c.innerText.trim());
+                const pts = rows.slice(1).map(tr => {
+                  const c = Array.from(tr.querySelectorAll('td, th')).map(x => x.innerText.trim());
+                  return { label: c[0], x: parseFloat(c[1]), y: parseFloat(c[2]) };
+                }).filter(p => !isNaN(p.x) && !isNaN(p.y));
+                if (pts.length < 2) return;
+
+                const n = pts.length, sX = pts.reduce((a, p) => a + p.x, 0), sY = pts.reduce((a, p) => a + p.y, 0);
+                const sXY = pts.reduce((a, p) => a + p.x * p.y, 0), sXX = pts.reduce((a, p) => a + p.x * p.x, 0), sYY = pts.reduce((a, p) => a + p.y * p.y, 0);
+                const m = (n * sXY - sX * sY) / (n * sXX - sX * sX), b = (sY - m * sX) / n;
+                const r2 = Math.pow((n * sXY - sX * sY) / Math.sqrt((n * sXX - sX * sX) * (n * sYY - sY * sY)), 2);
+
+                const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+                const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+                const padX = (maxX - minX) * 0.15 || 1, padY = (maxY - minY) * 0.18 || 1;
+                const x0 = minX - padX, x1 = maxX + padX, y0 = minY - padY, y1 = maxY + padY;
+
+                const W = 560, H = 360, L = 68, R = 24, T = 44, B = 54;
+                const sx = x => L + ((x - x0) / (x1 - x0)) * (W - L - R);
+                const sy = y => H - B - ((y - y0) / (y1 - y0)) * (H - T - B);
+
+                let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;font-family:-apple-system,sans-serif">';
+                svg += '<circle cx="' + (W - 295) + '" cy="18" r="5" fill="#8da6b8"/><text x="' + (W - 285) + '" y="22" font-size="12.5" fill="#334155">實驗數據</text>';
+                svg += '<line x1="' + (W - 215) + '" y1="18" x2="' + (W - 195) + '" y2="18" stroke="#e29ca3" stroke-width="2.5"/><text x="' + (W - 188) + '" y="22" font-size="12.5" fill="#334155">y = ' + m.toFixed(3) + 'x + ' + b.toFixed(3) + ' (R² = ' + r2.toFixed(3) + ')</text>';
+
+                for (let i = 0; i <= 5; i++) {
+                  const gx = L + (i / 5) * (W - L - R), gy = T + (i / 5) * (H - T - B);
+                  const vx = x0 + (i / 5) * (x1 - x0), vy = y1 - (i / 5) * (y1 - y0);
+                  svg += '<line x1="' + gx + '" y1="' + T + '" x2="' + gx + '" y2="' + (H - B) + '" stroke="#e2e8f0" stroke-width="1"/>';
+                  svg += '<line x1="' + L + '" y1="' + gy + '" x2="' + (W - R) + '" y2="' + gy + '" stroke="#e2e8f0" stroke-width="1"/>';
+                  svg += '<text x="' + gx + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11.5" fill="#64748b">' + Math.round(vx * 10) / 10 + '</text>';
+                  svg += '<text x="' + (L - 10) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="11.5" fill="#64748b">' + Math.round(vy * 10) / 10 + '</text>';
+                }
+                svg += '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (H - B) + '" stroke="#94a3b8" stroke-width="1.3"/>';
+                svg += '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - R) + '" y2="' + (H - B) + '" stroke="#94a3b8" stroke-width="1.3"/>';
+                svg += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="14" fill="#334155">' + (h[1] || 'X 軸') + '</text>';
+                svg += '<text x="18" y="' + ((T + H - B) / 2) + '" text-anchor="middle" font-size="14" fill="#334155" transform="rotate(-90, 18, ' + ((T + H - B) / 2) + ')">' + (h[2] || 'Y 軸') + '</text>';
+
+                svg += '<line x1="' + sx(minX) + '" y1="' + sy(m * minX + b) + '" x2="' + sx(maxX) + '" y2="' + sy(m * maxX + b) + '" stroke="#e29ca3" stroke-width="2.5"/>';
+                pts.forEach(p => {
+                  svg += '<circle cx="' + sx(p.x) + '" cy="' + sy(p.y) + '" r="5" fill="#8da6b8" stroke="#fff" stroke-width="1.5"><title>' + p.label + ': (' + p.x + ', ' + p.y + ')</title></circle>';
+                });
+                svg += '</svg>';
+
+                const wrap = document.createElement('div');
+                wrap.style.cssText = 'max-width:600px;margin:16px 0;padding:22px 26px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;corner-shape:superellipse(1.6);box-shadow:0 1px 3px rgba(15,23,42,.04)';
+                wrap.innerHTML = svg;
+                pre.style.display = 'none';
+                pre.parentNode.insertBefore(wrap, pre);
+              });
+            };
+
+            document.addEventListener('DOMContentLoaded', initFeatures);
+            document.addEventListener('nav', () => { runGenie(); initFeatures(); });
+            new MutationObserver(() => {
+              if (lastRect) setTimeout(() => { runGenie(); initFeatures(); }, 10);
+            }).observe(document.documentElement, { childList: true, subtree: true });
+          })();
         `}} />
       </head>
     )
