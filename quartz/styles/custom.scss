@@ -1238,9 +1238,10 @@ code, pre, code * {
 .center > article,
 .center > div:not(.page-footer),
 .popover-hint {
-  animation: appleDocumentReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) both !important;
-  transform-origin: center top !important;
+  animation: appleDocumentReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: center top;
 }
+
 
 // 3. 左側檔案清單 & 右側目錄項目：加入 Apple 彈性觸覺回饋（滑過微浮 + 按下微縮彈跳）
 [class*="explorer"] a,

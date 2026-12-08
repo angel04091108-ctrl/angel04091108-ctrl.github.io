@@ -121,20 +121,21 @@ export default (() => {
         })}
         <script dangerouslySetInnerHTML={{__html: `
           document.addEventListener("nav", () => {
-            const centerBox = document.querySelector('.center');
-            if (centerBox) {
-              const triggerAnim = () => {
-                centerBox.querySelectorAll('article, .popover-hint').forEach((el) => {
-                  el.style.animation = 'none';
-                  void el.offsetWidth;
-                  el.style.animation = 'appleDocumentReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) both';
-                });
-              };
-              triggerAnim();
-              if (!centerBox.dataset.observed) {
-                centerBox.dataset.observed = "true";
-                new MutationObserver(triggerAnim).observe(centerBox, { childList: true, subtree: false });
-              }
+            const playReveal = () => {
+              document.querySelectorAll('.center > article, .center > div:not(.page-footer), .popover-hint').forEach((el) => {
+                el.style.animation = 'none';
+                void el.offsetHeight;
+                el.style.animation = 'appleDocumentReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1) both';
+              });
+            };
+            playReveal();
+            if (!window._appleNavHooked) {
+              window._appleNavHooked = true;
+              document.addEventListener('click', (e) => {
+                if (e.target.closest('[class*="explorer"] a, a.internal')) {
+                  setTimeout(playReveal, 40);
+                }
+              });
             }
 
             const bodyEl = document.getElementById('quartz-body');
