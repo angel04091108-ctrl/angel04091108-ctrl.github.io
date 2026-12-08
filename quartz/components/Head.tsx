@@ -183,8 +183,8 @@ export default (() => {
             const initFeatures = () => {
               const bodyEl = document.getElementById('quartz-body');
                 if (bodyEl && !document.querySelector('.sidebar-toggle-btn')) {
-                                const getLeftSVG = (isOpen) => '<svg width="36" height="128" viewBox="0 0 36 128" style="overflow:visible;display:block;background:none;filter:drop-shadow(3px 2px 6px rgba(0,0,0,0.15))"><path d="M 0 0 C 0 34, 34 32, 34 64 C 34 96, 0 94, 0 128 Z" fill="#edece9"/><polyline points="' + (isOpen ? '17,58 11,64 17,70' : '12,58 18,64 12,70') + '" fill="none" stroke="rgb(255,77,0)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-                const getRightSVG = (isOpen) => '<svg width="36" height="128" viewBox="0 0 36 128" style="overflow:visible;display:block;background:none;filter:drop-shadow(-3px 2px 6px rgba(0,0,0,0.15))"><path d="M 36 0 C 36 34, 2 32, 2 64 C 2 96, 36 94, 36 128 Z" fill="#edece9"/><polyline points="' + (isOpen ? '19,58 25,64 19,70' : '24,58 18,64 24,70') + '" fill="none" stroke="rgb(255,77,0)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+                const getLeftSVG = (isOpen) => '<svg width="36" height="128" viewBox="0 0 36 128" style="overflow:visible;display:block;background:none;filter:drop-shadow(3px 2px 6px rgba(0,0,0,0.15))"><path d="M -2 0 L 0 0 C 0 34, 34 32, 34 64 C 34 96, 0 94, 0 128 L -2 128 Z" fill="#ebe8e5"/><polyline points="' + (isOpen ? '17,58 11,64 17,70' : '12,58 18,64 12,70') + '" fill="none" stroke="rgb(255,77,0)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+                const getRightSVG = (isOpen) => '<svg width="36" height="128" viewBox="0 0 36 128" style="overflow:visible;display:block;background:none;filter:drop-shadow(-3px 2px 6px rgba(0,0,0,0.15))"><path d="M 38 0 L 36 0 C 36 34, 2 32, 2 64 C 2 96, 36 94, 36 128 L 38 128 Z" fill="#ebe8e5"/><polyline points="' + (isOpen ? '19,58 25,64 19,70' : '24,58 18,64 24,70') + '" fill="none" stroke="rgb(255,77,0)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 
 
