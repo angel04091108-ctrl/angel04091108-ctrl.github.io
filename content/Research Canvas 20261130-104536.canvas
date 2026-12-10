@@ -861,6 +861,18 @@
 			"width":640,
 			"height":427,
 			"color":"6"
+		},
+		{
+			"id":"a1cda5225d8ce180",
+			"type":"text",
+			"text":"# **Q & A**\n## **Q1** : 請問作者如何確定 enhancer 的位置 ?\n- 作者使用 PBMC (E062) 找到完整的染色質狀態註解與組蛋白修飾數據，能直接找出 Enhancer（增強子）區域",
+			"dynamicHeight":true,
+			"styleAttributes":{"gbBorder":"#FF5A3D"},
+			"x":12268,
+			"y":9046,
+			"width":673,
+			"height":200,
+			"color":"6"
 		}
 	],
 	"edges":[
@@ -1284,6 +1296,16 @@
 			"fromSide":"bottom",
 			"toNode":"9d16f6596fc207c7",
 			"toSide":"top",
+			"color":"#A3A6AD"
+		},
+		{
+			"id":"f68781399c1df192",
+			"styleAttributes":{},
+			"toFloating":false,
+			"fromNode":"c1fefdcaf5e284ed",
+			"fromSide":"right",
+			"toNode":"a1cda5225d8ce180",
+			"toSide":"left",
 			"color":"#A3A6AD"
 		}
 	],

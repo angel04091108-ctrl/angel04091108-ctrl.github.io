@@ -3,8 +3,8 @@ zotflow-locked: true
 zotero-key: HXKBZVK3
 library-id: 16126240
 item-version: 8644
-item-tree: d2cfb991
-library-version: 8651
+item-tree: 53c3b8b1
+library-version: 8673
 citationKey: DNAmethylationgenes2026Sinke
 title: DNA methylation of genes involved in lipid metabolism drives adiponectin levels and metabolic disease
 itemType: journalArticle

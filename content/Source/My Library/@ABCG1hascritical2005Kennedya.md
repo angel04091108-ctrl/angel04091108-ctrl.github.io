@@ -3,8 +3,8 @@ zotflow-locked: true
 zotero-key: 9R3XR4GL
 library-id: 16126240
 item-version: 8596
-item-tree: aa272d0b
-library-version: 8651
+item-tree: 93c436d5
+library-version: 8674
 citationKey: ABCG1hascritical2005Kennedya
 title: ABCG1 has a critical role in mediating cholesterol efflux to HDL and preventing cellular lipid accumulation
 itemType: journalArticle
@@ -43,6 +43,6 @@ tags:
 > <!-- ZF_ANNO_BEG_UT4RY9PI -->
 > 
 > <!-- ZF_ANNO_END_UT4RY9PI -->
-> 
+> #創新點
 ^UT4RY9PI
 

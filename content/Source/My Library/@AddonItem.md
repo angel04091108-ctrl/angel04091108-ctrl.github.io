@@ -3,8 +3,8 @@ zotflow-locked: true
 zotero-key: ZH9LBH6T
 library-id: 16126240
 item-version: 7427
-item-tree: 119ad25e
-library-version: 8627
+item-tree: 291ed669
+library-version: 8712
 citationKey: AddonItem
 title: Addon Item
 itemType: computerProgram
@@ -24,9 +24,15 @@ N8MANLH5
 
 <!-- ZF_NOTE_END_34CWEFMA -->
 
+<!-- ZF_NOTE_BEG_G8VY6JVI -->
+U7RACMTA
+{"readingTime":{"page":37,"data":{"0":10,"1":10,"4":10,"5":20,"9":10,"14":10}}}
+
+<!-- ZF_NOTE_END_G8VY6JVI -->
+
 <!-- ZF_NOTE_BEG_KV6IXUTL -->
 HXKBZVK3
-{"readingTime":{"page":19,"data":{"0":190,"1":1570,"2":2830,"3":770,"4":240,"5":90,"6":100,"7":10,"8":100,"9":60,"10":70,"11":570,"12":40,"13":70,"14":100,"16":20}}}
+{"readingTime":{"page":19,"data":{"0":190,"1":1580,"2":2870,"3":770,"4":240,"5":90,"6":100,"7":10,"8":100,"9":60,"10":70,"11":570,"12":40,"13":70,"14":100,"16":20}}}
 
 <!-- ZF_NOTE_END_KV6IXUTL -->
 
