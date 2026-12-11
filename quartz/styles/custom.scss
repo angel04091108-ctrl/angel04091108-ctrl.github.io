@@ -1710,8 +1710,15 @@ footer,
     min-height: 0 !important;
   }
 
-  // 2. 隱藏頂部大標題、Properties 表格與日期，唯獨放行底部路徑列
-  .page-header > *:not(.breadcrumb-container) {
+  // 2. 精準隱藏頂部大標題、Properties 表格與日期，絕對不誤傷包著路徑列的外層
+  .page-header h1.article-title,
+  .page-header .article-title,
+  .page-header .content-meta,
+  .page-header ul.tags,
+  .page-header .frontmatter,
+  .page-header .properties,
+  .page-header [class*="properties"],
+  .page-header *:not(.breadcrumb-container):not(:has(.breadcrumb-container)):not(.breadcrumb-container *) {
     display: none !important;
   }
 
