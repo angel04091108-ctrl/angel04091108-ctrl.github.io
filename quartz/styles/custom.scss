@@ -1697,27 +1697,27 @@ footer,
 }
 
 // =========================================================
-// 【精準保留底部路徑列與 tags】只隱藏上方大標題、Properties 與日期
+// 【徹底消除頂部空白大框】只保留下方純淨 A4 筆記卡片與底部路徑列
 // =========================================================
-// 1. 讓外層 .page-header 透明無邊框，但放行內部的 .breadcrumb-container 顯示
-.center > .page-header,
-.center > .popover-hint > .page-header {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  min-height: 0 !important;
-}
-
-// 2. 只隱藏 .page-header 裡面的大標題、Properties 與日期，絕對不動到底部路徑列
-.page-header > *:not(.breadcrumb-container) {
-  display: none !important;
-}
-
-// 3. 恢復單一純白 A4 紙張卡片排版（不破壞內距）
 @media all and (min-width: 1024px) {
-  .center > .popover-hint {
+  // 1. 取消非 article 的外層 div 白框樣式（徹底移除上方空白框）
+  .center > div:not(.page-footer):not(:has(article)) {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+  }
+
+  // 2. 隱藏頂部大標題、Properties 表格與日期，唯獨放行底部路徑列
+  .page-header > *:not(.breadcrumb-container) {
+    display: none !important;
+  }
+
+  // 3. 確保下方正文 A4 紙張維持標準置中與內距
+  .center > article,
+  .center > .popover-hint:has(article) {
     background-color: var(--light) !important;
     border: 1px solid rgba(0, 0, 0, 0.07) !important;
     border-radius: 16px !important;
@@ -1726,13 +1726,5 @@ footer,
     padding: 3rem 3.5rem !important;
     max-width: 1000px !important;
     margin: 0 auto 2rem auto !important;
-  }
-
-  .center > .popover-hint > article {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
   }
 }
