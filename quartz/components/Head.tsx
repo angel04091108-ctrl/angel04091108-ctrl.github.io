@@ -181,13 +181,11 @@ export default (() => {
               };
               requestAnimationFrame(step);
             };
-
             const initFeatures = () => {
               const bodyEl = document.getElementById('quartz-body');
               if (bodyEl && !document.querySelector('.sidebar-toggle-btn')) {
                 const getLeftSVG = (isOpen) => '<svg width="36" height="128" viewBox="0 0 36 128" style="overflow:visible;display:block;background:none;clip-path:inset(-15px -25px -15px 0px);filter:drop-shadow(4px 0px 6px rgba(0,0,0,0.15))"><path d="M -6 0 L 0 0 C 0 34, 34 32, 34 64 C 34 96, 0 94, 0 128 L -6 128 Z" fill="#ebe8e5"/><polyline points="' + (isOpen ? '17,58 11,64 17,70' : '12,58 18,64 12,70') + '" fill="none" stroke="rgb(255,77,0)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
                 const getRightSVG = (isOpen) => '<svg width="36" height="128" viewBox="0 0 36 128" style="overflow:visible;display:block;background:none;clip-path:inset(-15px -3px -15px -25px);filter:drop-shadow(-4px 0px 6px rgba(0,0,0,0.15))"><path d="M 39 0 C 39 34, 2 32, 2 64 C 2 96, 39 94, 39 128 Z" fill="#ebe8e5"/><polyline points="' + (isOpen ? '19,58 25,64 19,70' : '24,58 18,64 24,70') + '" fill="none" stroke="rgb(255,77,0)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
 
                 const leftBtn = document.createElement('div');
                 leftBtn.className = 'sidebar-toggle-btn left-btn';
@@ -210,14 +208,13 @@ export default (() => {
                 bodyEl.parentNode.appendChild(leftBtn);
                 bodyEl.parentNode.appendChild(rightBtn);
               }
+
               document.querySelectorAll('pre[data-language="dataviewjs"], code.language-dataviewjs').forEach((block) => {
                 const pre = block.tagName === 'PRE' ? block : block.closest('pre');
                 if (!pre || pre.dataset.rendered) return;
                 pre.dataset.rendered = "true";
                 const article = pre.closest('article') || document.body;
-                const tables = Array.from(article.querySelectorAll('table')).filter(
-                  t => (t.compareDocumentPosition(pre) & 4) !== 0
-                );
+                const tables = Array.from(article.querySelectorAll('table')).filter(t => (t.compareDocumentPosition(pre) & 4) !== 0);
                 if (!tables.length) return;
                 const rows = Array.from(tables[tables.length - 1].querySelectorAll('tr'));
                 if (rows.length < 2) return;
@@ -228,59 +225,26 @@ export default (() => {
                 }).filter(p => !isNaN(p.x) && !isNaN(p.y));
                 if (pts.length < 2) return;
 
-                const n = pts.length;
-                const sX = pts.reduce((a, p) => a + p.x, 0);
-                const sY = pts.reduce((a, p) => a + p.y, 0);
-                const sXY = pts.reduce((a, p) => a + p.x * p.y, 0);
-                const sXX = pts.reduce((a, p) => a + p.x * p.x, 0);
-                const sYY = pts.reduce((a, p) => a + p.y * p.y, 0);
-                const m = (n * sXY - sX * sY) / (n * sXX - sX * sX);
-                const b = (sY - m * sX) / n;
+                const n = pts.length, sX = pts.reduce((a, p) => a + p.x, 0), sY = pts.reduce((a, p) => a + p.y, 0);
+                const sXY = pts.reduce((a, p) => a + p.x * p.y, 0), sXX = pts.reduce((a, p) => a + p.x * p.x, 0), sYY = pts.reduce((a, p) => a + p.y * p.y, 0);
+                const m = (n * sXY - sX * sY) / (n * sXX - sX * sX), b = (sY - m * sX) / n;
                 const r2 = Math.pow((n * sXY - sX * sY) / Math.sqrt((n * sXX - sX * sX) * (n * sYY - sY * sY)), 2);
-
-                const xs = pts.map(p => p.x);
-                const ys = pts.map(p => p.y);
-                const minX = Math.min(...xs);
-                const maxX = Math.max(...xs);
-                const minY = Math.min(...ys);
-                const maxY = Math.max(...ys);
-                const padX = (maxX - minX) * 0.15 || 1;
-                const padY = (maxY - minY) * 0.18 || 1;
-                const x0 = minX - padX;
-                const x1 = maxX + padX;
-                const y0 = minY - padY;
-                const y1 = maxY + padY;
-
+                const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+                const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+                const padX = (maxX - minX) * 0.15 || 1, padY = (maxY - minY) * 0.18 || 1;
+                const x0 = minX - padX, x1 = maxX + padX, y0 = minY - padY, y1 = maxY + padY;
                 const W = 560, H = 360, L = 68, R = 24, T = 44, B = 54;
                 const sx = x => L + ((x - x0) / (x1 - x0)) * (W - L - R);
                 const sy = y => H - B - ((y - y0) / (y1 - y0)) * (H - T - B);
 
-                let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;font-family:-apple-system,sans-serif">';
-                svg += '<circle cx="' + (W - 295) + '" cy="18" r="5" fill="#8da6b8"/>';
-                svg += '<text x="' + (W - 285) + '" y="22" font-size="12.5" fill="#334155">實驗數據</text>';
-                svg += '<line x1="' + (W - 215) + '" y1="18" x2="' + (W - 195) + '" y2="18" stroke="#e29ca3" stroke-width="2.5"/>';
-                svg += '<text x="' + (W - 188) + '" y="22" font-size="12.5" fill="#334155">y = ' + m.toFixed(3) + 'x + ' + b.toFixed(3) + ' (R² = ' + r2.toFixed(3) + ')</text>';
-
+                let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;font-family:-apple-system,sans-serif"><circle cx="' + (W - 295) + '" cy="18" r="5" fill="#8da6b8"/><text x="' + (W - 285) + '" y="22" font-size="12.5" fill="#334155">實驗數據</text><line x1="' + (W - 215) + '" y1="18" x2="' + (W - 195) + '" y2="18" stroke="#e29ca3" stroke-width="2.5"/><text x="' + (W - 188) + '" y="22" font-size="12.5" fill="#334155">y = ' + m.toFixed(3) + 'x + ' + b.toFixed(3) + ' (R² = ' + r2.toFixed(3) + ')</text>';
                 for (let i = 0; i <= 5; i++) {
-                  const gx = L + (i / 5) * (W - L - R);
-                  const gy = T + (i / 5) * (H - T - B);
-                  const vx = x0 + (i / 5) * (x1 - x0);
-                  const vy = y1 - (i / 5) * (y1 - y0);
-                  svg += '<line x1="' + gx + '" y1="' + T + '" x2="' + gx + '" y2="' + (H - B) + '" stroke="#e2e8f0" stroke-width="1"/>';
-                  svg += '<line x1="' + L + '" y1="' + gy + '" x2="' + (W - R) + '" y2="' + gy + '" stroke="#e2e8f0" stroke-width="1"/>';
-                  svg += '<text x="' + gx + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11.5" fill="#64748b">' + Math.round(vx * 10) / 10 + '</text>';
-                  svg += '<text x="' + (L - 10) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="11.5" fill="#64748b">' + Math.round(vy * 10) / 10 + '</text>';
+                  const gx = L + (i / 5) * (W - L - R), gy = T + (i / 5) * (H - T - B);
+                  const vx = x0 + (i / 5) * (x1 - x0), vy = y1 - (i / 5) * (y1 - y0);
+                  svg += '<line x1="' + gx + '" y1="' + T + '" x2="' + gx + '" y2="' + (H - B) + '" stroke="#e2e8f0" stroke-width="1"/><line x1="' + L + '" y1="' + gy + '" x2="' + (W - R) + '" y2="' + gy + '" stroke="#e2e8f0" stroke-width="1"/><text x="' + gx + '" y="' + (H - B + 18) + '" text-anchor="middle" font-size="11.5" fill="#64748b">' + Math.round(vx * 10) / 10 + '</text><text x="' + (L - 10) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="11.5" fill="#64748b">' + Math.round(vy * 10) / 10 + '</text>';
                 }
-                svg += '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (H - B) + '" stroke="#94a3b8" stroke-width="1.3"/>';
-                svg += '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - R) + '" y2="' + (H - B) + '" stroke="#94a3b8" stroke-width="1.3"/>';
-                svg += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="14" fill="#334155">' + (h[1] || 'X 軸') + '</text>';
-                svg += '<text x="18" y="' + ((T + H - B) / 2) + '" text-anchor="middle" font-size="14" fill="#334155" transform="rotate(-90, 18, ' + ((T + H - B) / 2) + ')">' + (h[2] || 'Y 軸') + '</text>';
-
-                svg += '<line x1="' + sx(minX) + '" y1="' + sy(m * minX + b) + '" x2="' + sx(maxX) + '" y2="' + sy(m * maxX + b) + '" stroke="#e29ca3" stroke-width="2.5"/>';
-                pts.forEach(p => {
-                  svg += '<circle cx="' + sx(p.x) + '" cy="' + sy(p.y) + '" r="5" fill="#8da6b8" stroke="#fff" stroke-width="1.5">';
-                  svg += '<title>' + p.label + ': (' + p.x + ', ' + p.y + ')</title></circle>';
-                });
+                svg += '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (H - B) + '" stroke="#94a3b8" stroke-width="1.3"/><line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - R) + '" y2="' + (H - B) + '" stroke="#94a3b8" stroke-width="1.3"/><text x="' + ((L + W - R) / 2) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="14" fill="#334155">' + (h[1] || 'X 軸') + '</text><text x="18" y="' + ((T + H - B) / 2) + '" text-anchor="middle" font-size="14" fill="#334155" transform="rotate(-90, 18, ' + ((T + H - B) / 2) + ')">' + (h[2] || 'Y 軸') + '</text><line x1="' + sx(minX) + '" y1="' + sy(m * minX + b) + '" x2="' + sx(maxX) + '" y2="' + sy(m * maxX + b) + '" stroke="#e29ca3" stroke-width="2.5"/>';
+                pts.forEach(p => { svg += '<circle cx="' + sx(p.x) + '" cy="' + sy(p.y) + '" r="5" fill="#8da6b8" stroke="#fff" stroke-width="1.5"><title>' + p.label + ': (' + p.x + ', ' + p.y + ')</title></circle>'; });
                 svg += '</svg>';
 
                 const wrap = document.createElement('div');
@@ -289,7 +253,6 @@ export default (() => {
                 pre.style.display = 'none';
                 pre.parentNode.insertBefore(wrap, pre);
               });
-
               document.querySelectorAll('.breadcrumb-container .breadcrumb-element').forEach((el, idx, arr) => {
                 const target = el.querySelector('a') || el.querySelector('p');
                 if (!target || target.dataset.iconAdded) return;
@@ -305,6 +268,31 @@ export default (() => {
                 }
                 target.prepend(wrap);
               });
+
+              const bc = document.querySelector('.breadcrumb-container');
+              if (bc) {
+                let tagBox = bc.querySelector('.breadcrumb-tags-right');
+                if (!tagBox) {
+                  tagBox = document.createElement('div');
+                  tagBox.className = 'breadcrumb-tags-right';
+                  bc.appendChild(tagBox);
+                }
+                tagBox.innerHTML = '';
+                const tagLinks = document.querySelectorAll('.page-header ul.tags li a, a.tag-link, .frontmatter a[href*="/tags/"]');
+                const seen = new Set();
+                tagLinks.forEach((a) => {
+                  const rawText = a.textContent.trim();
+                  if (!rawText) return;
+                  const label = rawText.startsWith('#') ? rawText : '#' + rawText;
+                  if (seen.has(label)) return;
+                  seen.add(label);
+                  const clone = document.createElement('a');
+                  clone.href = a.getAttribute('href') || '#';
+                  clone.textContent = label;
+                  clone.className = 'bc-tag-pill';
+                  tagBox.appendChild(clone);
+                });
+              }
             };
 
             const syncFolderIcons = () => {
@@ -319,7 +307,6 @@ export default (() => {
                 label.style.alignItems = 'flex-start';
                 const sp = document.createElement('span');
                 sp.style.cssText = 'display:inline-flex;align-items:center;margin-right:6px;margin-top:3px;flex-shrink:0;';
-
                 if (isFolder) {
                   sp.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24"><defs><linearGradient id="sFG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7CD4FF"/><stop offset="100%" stop-color="#3E9BFF"/></linearGradient></defs><path fill="#2680EB" d="M3 5.5C3 4.67 3.67 4 4.5 4h4.8c.45 0 .88.2 1.16.55L11.6 6H19.5c.83 0 1.5.67 1.5 1.5v2H3v-4z"/><rect x="2" y="7.5" width="20" height="12.5" rx="2.5" fill="url(#sFG)"/><line x1="3" y1="8.2" x2="21" y2="8.2" stroke="#fff" stroke-opacity="0.55" stroke-width="1"/></svg>';
                 } else {
@@ -334,9 +321,7 @@ export default (() => {
               if (!el) return;
               el.classList.add('is-scrolling');
               clearTimeout(scrollTimers.get(el));
-              scrollTimers.set(el, setTimeout(() => {
-                el.classList.remove('is-scrolling');
-              }, 850));
+              scrollTimers.set(el, setTimeout(() => { el.classList.remove('is-scrolling'); }, 850));
             };
             ['scroll', 'wheel'].forEach((evt) => {
               document.addEventListener(evt, (e) => {
@@ -359,32 +344,3 @@ export default (() => {
 
   return Head
 }) satisfies QuartzComponentConstructor
-
-// 將目前文章的 Tags 搬移到底部路徑列最右側
-const bc = document.querySelector('.breadcrumb-container');
-if (bc) {
-  let tagBox = bc.querySelector('.breadcrumb-tags-right');
-  if (!tagBox) {
-    tagBox = document.createElement('div');
-    tagBox.className = 'breadcrumb-tags-right';
-    bc.appendChild(tagBox);
-  }
-  tagBox.innerHTML = '';
-
-  // 抓取 Quartz 頁面上的標籤連結 (支援內建 TagList 與 frontmatter 屬性)
-  const tagLinks = document.querySelectorAll('.page-header ul.tags li a, a.tag-link, .frontmatter a[href*="/tags/"]');
-  const seen = new Set();
-  tagLinks.forEach((a) => {
-    const rawText = a.textContent.trim();
-    if (!rawText) return;
-    const label = rawText.startsWith('#') ? rawText : '#' + rawText;
-    if (seen.has(label)) return;
-    seen.add(label);
-
-    const clone = document.createElement('a');
-    clone.href = a.getAttribute('href') || '#';
-    clone.textContent = label;
-    clone.className = 'bc-tag-pill';
-    tagBox.appendChild(clone);
-  });
-}
