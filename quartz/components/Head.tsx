@@ -271,27 +271,43 @@ export default (() => {
 
               const bc = document.querySelector('.breadcrumb-container');
               if (bc) {
-                let tagBox = bc.querySelector('.breadcrumb-tags-right');
-                if (!tagBox) {
-                  tagBox = document.createElement('div');
-                  tagBox.className = 'breadcrumb-tags-right';
-                  bc.appendChild(tagBox);
+                let wrap = bc.querySelector('.breadcrumb-tags-dropdown');
+                if (!wrap) {
+                  wrap = document.createElement('div');
+                  wrap.className = 'breadcrumb-tags-dropdown';
+                  wrap.innerHTML = '<button type="button" class="bc-tags-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg><span>tags</span></button><div class="bc-tags-menu"></div>';
+                  bc.appendChild(wrap);
+
+                  const btn = wrap.querySelector('.bc-tags-btn');
+                  btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    wrap.classList.toggle('open');
+                  });
+                  document.addEventListener('click', (e) => {
+                    if (!wrap.contains(e.target)) wrap.classList.remove('open');
+                  });
                 }
-                tagBox.innerHTML = '';
+
+                const menu = wrap.querySelector('.bc-tags-menu');
+                menu.innerHTML = '';
                 const tagLinks = document.querySelectorAll('.page-header ul.tags li a, a.tag-link, .frontmatter a[href*="/tags/"]');
                 const seen = new Set();
+
                 tagLinks.forEach((a) => {
                   const rawText = a.textContent.trim();
                   if (!rawText) return;
                   const label = rawText.startsWith('#') ? rawText : '#' + rawText;
                   if (seen.has(label)) return;
                   seen.add(label);
-                  const clone = document.createElement('a');
-                  clone.href = a.getAttribute('href') || '#';
-                  clone.textContent = label;
-                  clone.className = 'bc-tag-pill';
-                  tagBox.appendChild(clone);
+
+                  const item = document.createElement('a');
+                  item.href = a.getAttribute('href') || '#';
+                  item.textContent = label;
+                  item.className = 'bc-tag-pill';
+                  menu.appendChild(item);
                 });
+
+                wrap.style.display = seen.size > 0 ? 'inline-flex' : 'none';
               }
             };
 
