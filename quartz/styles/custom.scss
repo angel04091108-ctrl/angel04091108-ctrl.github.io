@@ -1591,7 +1591,6 @@ footer,
   justify-content: flex-start !important;
 }
 
-// 標籤容器自動推向路徑列最右邊
 .breadcrumb-container .breadcrumb-tags-right {
   margin-left: auto !important;
   display: inline-flex !important;
@@ -1601,7 +1600,6 @@ footer,
   padding-left: 12px !important;
 }
 
-// 復刻圖 1 標籤膠囊樣式（淺灰圓角底 + 橘紅粗體字）
 .breadcrumb-container .breadcrumb-tags-right a.bc-tag-pill {
   display: inline-flex !important;
   align-items: center !important;
@@ -1621,13 +1619,11 @@ footer,
   text-decoration: none !important;
 }
 
-// 暗黑模式適配
 :root[saved-theme="dark"] .breadcrumb-container .breadcrumb-tags-right a.bc-tag-pill {
   background-color: rgba(255, 255, 255, 0.1) !important;
   color: rgb(255, 95, 25) !important;
 }
 
-// 隱藏原本位於文章頂端的 Properties 與 TagList 區塊，避免重複顯示
 .page-header ul.tags,
 .frontmatter {
   display: none !important;
