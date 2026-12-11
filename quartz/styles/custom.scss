@@ -1708,17 +1708,36 @@ footer,
   display: none !important;
 }
 // =========================================================
-// 【精準隱藏頂部標題與 Properties 大框】保留下方正文 A4 紙張
+// 【完美還原 A4 排版】只隱藏 Properties 卡片，不影響正常文章版面
 // =========================================================
-.page-header {
+// 1. 隱藏任何包含 Properties 或 Tags 的區塊
+.properties,
+[class*="properties"],
+.frontmatter,
+.page-header ul.tags,
+.page-header:has([class*="properties"]),
+.page-header:has(.frontmatter) {
   display: none !important;
 }
 
-// 移除外層 .popover-hint 的重複白框陰影（因為裡面的 article 已經有 A4 卡片樣式了）
-.center > .popover-hint {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  margin-bottom: 0 !important;
+// 2. 防止外層重複套用雙層卡片白框（只讓最內層的 article 呈現 A4 紙張感）
+@media all and (min-width: 1024px) {
+  .center > .popover-hint:has(article) {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .center > .popover-hint > article,
+  .center > article {
+    background-color: var(--light) !important;
+    border: 1px solid rgba(0, 0, 0, 0.07) !important;
+    border-radius: 16px !important;
+    corner-shape: superellipse(1.6) !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04) !important;
+    padding: 3rem 3.5rem !important;
+    max-width: 1000px !important;
+    margin: 0 auto 2rem auto !important;
+  }
 }
