@@ -1697,8 +1697,13 @@ footer,
   color: rgb(255, 95, 25) !important;
 }
 
-// 5. 隱藏原本位於文章頂端的 Properties 與 TagList
+// =========================================================
+// 【隱藏文章頂端 Properties 面板】保留右下角 tags 選單正常抓取
+// =========================================================
 .page-header ul.tags,
-.frontmatter {
+.frontmatter,
+.properties,
+[class*="properties"],
+[class*="frontmatter"] {
   display: none !important;
 }
