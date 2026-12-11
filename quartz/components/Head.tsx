@@ -309,6 +309,44 @@ export default (() => {
 
                 wrap.style.display = seen.size > 0 ? 'inline-flex' : 'none';
               }
+              // 精準控制右側 Table of Contents：只高亮「目前視窗正在閱讀」的單一標題
+              const syncActiveToc = () => {
+                const tocLinks = Array.from(document.querySelectorAll('.toc a, .toc-content a'));
+                if (!tocLinks.length) return;
+
+                const items = tocLinks.map((a) => {
+                  const href = a.getAttribute('href') || '';
+                  const slug = decodeURIComponent(href.replace(/^#/, ''));
+                  const heading = slug ? document.getElementById(slug) : null;
+                  return { a, heading };
+                }).filter((x) => x.heading);
+
+                if (!items.length) return;
+
+                // 以視窗上方 35% 處作為當前閱讀基準線
+                const triggerLine = window.innerHeight * 0.35;
+                let current = items[0];
+
+                for (const item of items) {
+                  const rect = item.heading.getBoundingClientRect();
+                  if (rect.top <= triggerLine) {
+                    current = item;
+                  } else {
+                    break;
+                  }
+                }
+
+                items.forEach(({ a }) => a.classList.remove('active-toc-single'));
+                if (current) current.a.classList.add('active-toc-single');
+              };
+
+              if (!window._tocScrollBound) {
+                window._tocScrollBound = true;
+                window.addEventListener('scroll', syncActiveToc, { passive: true, capture: true });
+                window.addEventListener('resize', syncActiveToc, { passive: true });
+              }
+              setTimeout(syncActiveToc, 80);
+
             };
 
             const syncFolderIcons = () => {

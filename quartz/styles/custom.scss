@@ -1754,4 +1754,48 @@ footer,
     height: 0 !important;
   }
 }
+// =========================================================
+// 【右側目錄單一高亮】取消已讀累積灰底，只顯示目前視窗閱讀的單一章節
+// =========================================================
+.sidebar.right .toc a,
+.sidebar.right .toc a.in-view,
+.sidebar.right .toc-content a,
+.sidebar.right .toc-content a.in-view {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #6e6e73 !important;
+  font-weight: 400 !important;
+  border-radius: 8px !important;
+  padding: 4px 8px !important;
+  transition: background-color 0.18s ease, color 0.18s ease !important;
+}
+
+// 滑鼠懸停時的微亮提示
+.sidebar.right .toc a:hover,
+.sidebar.right .toc-content a:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+  color: #1d1d1f !important;
+}
+
+// 只有目前畫面正在閱讀的「單一標題」顯示深灰色膠囊底
+.sidebar.right .toc a.active-toc-single,
+.sidebar.right .toc-content a.active-toc-single {
+  background-color: rgba(0, 0, 0, 0.09) !important;
+  color: #1d1d1f !important;
+  font-weight: 600 !important;
+}
+
+// 暗黑模式適配
+:root[saved-theme="dark"] .sidebar.right .toc a,
+:root[saved-theme="dark"] .sidebar.right .toc a.in-view,
+:root[saved-theme="dark"] .sidebar.right .toc-content a,
+:root[saved-theme="dark"] .sidebar.right .toc-content a.in-view {
+  color: #98989d !important;
+}
+
+:root[saved-theme="dark"] .sidebar.right .toc a.active-toc-single,
+:root[saved-theme="dark"] .sidebar.right .toc-content a.active-toc-single {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f5f5f7 !important;
+}
 
