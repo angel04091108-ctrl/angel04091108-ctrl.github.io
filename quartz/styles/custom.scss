@@ -1708,9 +1708,17 @@ footer,
   display: none !important;
 }
 // =========================================================
-// 【隱藏文章頂端整個標題與屬性大框】只保留下方純淨內文卡片
+// 【精準隱藏頂部標題與 Properties 大框】保留下方正文 A4 紙張
 // =========================================================
-.page-header,
-.popover-hint {
+.page-header {
   display: none !important;
+}
+
+// 移除外層 .popover-hint 的重複白框陰影（因為裡面的 article 已經有 A4 卡片樣式了）
+.center > .popover-hint {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-bottom: 0 !important;
 }
