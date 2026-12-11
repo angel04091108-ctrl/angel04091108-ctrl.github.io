@@ -1589,7 +1589,7 @@ footer,
 // =========================================================
 .breadcrumb-container {
   justify-content: flex-start !important;
-  overflow: visible !important; // 允許選單向上超出路徑列邊界
+  overflow: visible !important;
 }
 
 .breadcrumb-container .breadcrumb-tags-dropdown {
@@ -1645,7 +1645,6 @@ footer,
   gap: 4px !important;
   z-index: 9999 !important;
 
-  // 預設收合動畫狀態
   opacity: 0 !important;
   visibility: hidden !important;
   transform: translateY(6px) scale(0.96) !important;
@@ -1659,7 +1658,7 @@ footer,
   transform: translateY(0) scale(1) !important;
 }
 
-// 3. 選單內的標籤選項（圖 1 橘紅膠囊樣式）
+// 3. 選單內的標籤選項
 .breadcrumb-container .bc-tags-menu a.bc-tag-pill {
   display: flex !important;
   align-items: center !important;
@@ -1698,39 +1697,27 @@ footer,
 }
 
 // =========================================================
-// 【隱藏文章頂端 Properties 面板】保留右下角 tags 選單正常抓取
+// 【精準保留底部路徑列與 tags】只隱藏上方大標題、Properties 與日期
 // =========================================================
-.page-header ul.tags,
-.frontmatter,
-.properties,
-[class*="properties"],
-[class*="frontmatter"] {
-  display: none !important;
+// 1. 讓外層 .page-header 透明無邊框，但放行內部的 .breadcrumb-container 顯示
+.center > .page-header,
+.center > .popover-hint > .page-header {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
 }
-// =========================================================
-// 【完美還原 A4 排版】只隱藏 Properties 卡片，不影響正常文章版面
-// =========================================================
-// 1. 隱藏任何包含 Properties 或 Tags 的區塊
-.properties,
-[class*="properties"],
-.frontmatter,
-.page-header ul.tags,
-.page-header:has([class*="properties"]),
-.page-header:has(.frontmatter) {
+
+// 2. 只隱藏 .page-header 裡面的大標題、Properties 與日期，絕對不動到底部路徑列
+.page-header > *:not(.breadcrumb-container) {
   display: none !important;
 }
 
-// 2. 防止外層重複套用雙層卡片白框（只讓最內層的 article 呈現 A4 紙張感）
+// 3. 恢復單一純白 A4 紙張卡片排版（不破壞內距）
 @media all and (min-width: 1024px) {
-  .center > .popover-hint:has(article) {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-  }
-
-  .center > .popover-hint > article,
-  .center > article {
+  .center > .popover-hint {
     background-color: var(--light) !important;
     border: 1px solid rgba(0, 0, 0, 0.07) !important;
     border-radius: 16px !important;
@@ -1739,5 +1726,13 @@ footer,
     padding: 3rem 3.5rem !important;
     max-width: 1000px !important;
     margin: 0 auto 2rem auto !important;
+  }
+
+  .center > .popover-hint > article {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 }
