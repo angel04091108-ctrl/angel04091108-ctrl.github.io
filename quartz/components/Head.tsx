@@ -359,3 +359,32 @@ export default (() => {
 
   return Head
 }) satisfies QuartzComponentConstructor
+
+// 將目前文章的 Tags 搬移到底部路徑列最右側
+const bc = document.querySelector('.breadcrumb-container');
+if (bc) {
+  let tagBox = bc.querySelector('.breadcrumb-tags-right');
+  if (!tagBox) {
+    tagBox = document.createElement('div');
+    tagBox.className = 'breadcrumb-tags-right';
+    bc.appendChild(tagBox);
+  }
+  tagBox.innerHTML = '';
+
+  // 抓取 Quartz 頁面上的標籤連結 (支援內建 TagList 與 frontmatter 屬性)
+  const tagLinks = document.querySelectorAll('.page-header ul.tags li a, a.tag-link, .frontmatter a[href*="/tags/"]');
+  const seen = new Set();
+  tagLinks.forEach((a) => {
+    const rawText = a.textContent.trim();
+    if (!rawText) return;
+    const label = rawText.startsWith('#') ? rawText : '#' + rawText;
+    if (seen.has(label)) return;
+    seen.add(label);
+
+    const clone = document.createElement('a');
+    clone.href = a.getAttribute('href') || '#';
+    clone.textContent = label;
+    clone.className = 'bc-tag-pill';
+    tagBox.appendChild(clone);
+  });
+}

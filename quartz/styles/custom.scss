@@ -1584,3 +1584,51 @@ footer,
   background-color: rgba(180, 180, 185, 0.42) !important;
 }
 
+// =========================================================
+// 【路徑列右側標籤】將文章 Tags 靠右顯示為圖 1 橘紅圓角膠囊
+// =========================================================
+.breadcrumb-container {
+  justify-content: flex-start !important;
+}
+
+// 標籤容器自動推向路徑列最右邊
+.breadcrumb-container .breadcrumb-tags-right {
+  margin-left: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+  padding-left: 12px !important;
+}
+
+// 復刻圖 1 標籤膠囊樣式（淺灰圓角底 + 橘紅粗體字）
+.breadcrumb-container .breadcrumb-tags-right a.bc-tag-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 2px 8px !important;
+  border-radius: 6px !important;
+  background-color: rgba(0, 0, 0, 0.06) !important;
+  color: rgb(255, 77, 0) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, transform 0.15s ease !important;
+}
+
+.breadcrumb-container .breadcrumb-tags-right a.bc-tag-pill:hover {
+  background-color: rgba(255, 77, 0, 0.12) !important;
+  text-decoration: none !important;
+}
+
+// 暗黑模式適配
+:root[saved-theme="dark"] .breadcrumb-container .breadcrumb-tags-right a.bc-tag-pill {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: rgb(255, 95, 25) !important;
+}
+
+// 隱藏原本位於文章頂端的 Properties 與 TagList 區塊，避免重複顯示
+.page-header ul.tags,
+.frontmatter {
+  display: none !important;
+}
