@@ -1735,3 +1735,23 @@ footer,
     margin: 0 auto 2rem auto !important;
   }
 }
+
+// =========================================================
+// 【徹底消除上方空白白框】讓頂部容器與路徑列父層完全透明無高度
+// =========================================================
+@media all and (min-width: 1024px) {
+  .center > .page-header,
+  .center > div:not(.page-footer):not(:has(article)),
+  .page-header,
+  .page-header > div:has(.breadcrumb-container) {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    height: 0 !important;
+  }
+}
+
