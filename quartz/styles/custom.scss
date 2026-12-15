@@ -1938,7 +1938,7 @@ footer,
 }
 
 // =========================================================
-// 【macOS 互動式三色圓點】淡粉首頁 + 淡黃搜尋（含隱藏 Quartz 5 標題與長條搜尋框）
+// 【macOS 互動式四色圓點】粉首頁 + 黃搜尋 + 綠資料夾(收合) + 藍書本(閱讀模式)
 // =========================================================
 
 // 1. 關閉原本無法點擊的假 ::before 紅綠燈
@@ -1947,15 +1947,19 @@ footer,
   content: none !important;
 }
 
-// 2. 隱藏「Quartz 5」大字標題與原本的長條搜尋按鈕（保留太陽與閱讀圖示）
+// 2. 隱藏「Quartz 5」標題、長條搜尋框、太陽(亮暗切換)與原本的書本閱讀按鈕
 .sidebar.left .page-title,
 .sidebar.left h2.page-title,
 .sidebar.left .search-button,
-.sidebar.left button[class*="search"] {
+.sidebar.left button[class*="search"],
+.sidebar.left .darkmode,
+.sidebar.left button[class*="darkmode"],
+.sidebar.left .readermode,
+.sidebar.left button[class*="reader"] {
   display: none !important;
 }
 
-// 3. 三色圓點容器排版
+// 3. 四色圓點容器排版
 .macos-traffic-lights {
   display: flex !important;
   align-items: center !important;
@@ -1982,11 +1986,10 @@ footer,
 .macos-traffic-lights .traffic-dot svg {
   width: 9px !important;
   height: 9px !important;
-  opacity: 0.72 !important;
+  opacity: 0.76 !important;
   transition: opacity 0.2s ease, transform 0.2s ease !important;
 }
 
-// 滑鼠移過去時：等比例彈跳放大 + 圖標變清晰
 .macos-traffic-lights .traffic-dot:hover {
   transform: scale(1.42) !important;
 }
@@ -1997,8 +2000,8 @@ footer,
   transform: scale(1.15) !important;
 }
 
-// 5. 各顆圓點的專屬馬卡龍粉彩配色
-// 淡粉色（首頁）
+// 5. 四顆圓點的馬卡龍粉彩配色
+// 淡粉色（首頁 - 小房子）
 .macos-traffic-lights .dot-pink {
   background-color: #ffb7c5 !important;
   border: 1px solid rgba(214, 90, 118, 0.35) !important;
@@ -2006,7 +2009,7 @@ footer,
   box-shadow: 0 1px 3px rgba(255, 140, 165, 0.35) !important;
 }
 
-// 淡黃色（搜尋）
+// 淡黃色（搜尋 - 放大鏡）
 .macos-traffic-lights .dot-yellow {
   background-color: #ffe680 !important;
   border: 1px solid rgba(204, 163, 0, 0.35) !important;
@@ -2014,9 +2017,18 @@ footer,
   box-shadow: 0 1px 3px rgba(245, 200, 50, 0.35) !important;
 }
 
-// 淡綠色（視覺平衡裝飾）
+// 淡綠色（收合／彈出左側欄 - 資料夾）
 .macos-traffic-lights .dot-green {
   background-color: #b5e8b0 !important;
   border: 1px solid rgba(82, 168, 76, 0.35) !important;
-  cursor: default !important;
+  color: #1f5c1a !important;
+  box-shadow: 0 1px 3px rgba(130, 215, 120, 0.35) !important;
+}
+
+// 淡藍色（閱讀模式 - 書本）
+.macos-traffic-lights .dot-blue {
+  background-color: #b3dcff !important;
+  border: 1px solid rgba(65, 145, 215, 0.35) !important;
+  color: #174b7a !important;
+  box-shadow: 0 1px 3px rgba(120, 185, 245, 0.35) !important;
 }

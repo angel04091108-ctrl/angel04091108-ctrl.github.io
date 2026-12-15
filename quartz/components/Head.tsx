@@ -346,21 +346,21 @@ export default (() => {
                 window.addEventListener('resize', syncActiveToc, { passive: true });
               }
               setTimeout(syncActiveToc, 80);
-              // 建立 macOS 互動式三色圓點工具列（淡粉首頁、淡黃搜尋、淡綠裝飾）
+              // 建立 macOS 互動式四色圓點工具列（粉：首頁、黃：搜尋、綠：收合左欄、藍：閱讀模式）
               const leftSidebar = document.querySelector('.sidebar.left');
               if (leftSidebar && !leftSidebar.querySelector('.macos-traffic-lights')) {
                 const homeLink = document.querySelector('.page-title a')?.getAttribute('href') || '/';
                 const dotsWrap = document.createElement('div');
                 dotsWrap.className = 'macos-traffic-lights';
 
-                // 1. 淡粉色圓點：回首頁
+                // 1. 淡粉色圓點：回首頁（小房子圖標）
                 const pinkBtn = document.createElement('a');
                 pinkBtn.href = homeLink;
                 pinkBtn.className = 'traffic-dot dot-pink';
                 pinkBtn.title = '回到首頁';
                 pinkBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>';
 
-                // 2. 淡黃色圓點：開啟搜尋
+                // 2. 淡黃色圓點：開啟搜尋（放大鏡圖標）
                 const yellowBtn = document.createElement('button');
                 yellowBtn.type = 'button';
                 yellowBtn.className = 'traffic-dot dot-yellow';
@@ -376,11 +376,34 @@ export default (() => {
                   }
                 };
 
-                // 3. 淡綠色圓點：保留 macOS 視覺平衡
-                const greenDot = document.createElement('span');
-                greenDot.className = 'traffic-dot dot-green';
+                // 3. 淡綠色圓點：收合／彈出左側欄（資料夾小圖標）
+                const greenBtn = document.createElement('button');
+                greenBtn.type = 'button';
+                greenBtn.className = 'traffic-dot dot-green';
+                greenBtn.title = '收合／展開側邊欄';
+                greenBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
+                greenBtn.onclick = (e) => {
+                  e.preventDefault();
+                  bodyEl.classList.toggle('left-collapsed');
+                  const leftEar = document.querySelector('.sidebar-toggle-btn.left-btn');
+                  if (leftEar) {
+                    leftEar.innerHTML = getLeftSVG(!bodyEl.classList.contains('left-collapsed'));
+                  }
+                };
 
-                dotsWrap.append(pinkBtn, yellowBtn, greenDot);
+                // 4. 淡藍色圓點：切換書本閱讀模式（書本小圖標）
+                const blueBtn = document.createElement('button');
+                blueBtn.type = 'button';
+                blueBtn.className = 'traffic-dot dot-blue';
+                blueBtn.title = '閱讀模式';
+                blueBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
+                blueBtn.onclick = (e) => {
+                  e.preventDefault();
+                  const origReader = document.querySelector('.sidebar.left .readermode, .sidebar.left button[class*="reader"], .sidebar.left [aria-label*="Reader"]');
+                  if (origReader) origReader.click();
+                };
+
+                dotsWrap.append(pinkBtn, yellowBtn, greenBtn, blueBtn);
                 leftSidebar.prepend(dotsWrap);
               }
 
