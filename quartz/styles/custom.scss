@@ -1875,3 +1875,56 @@ footer,
 .sidebar.right .toc ul.toc-content li.depth-4 > a {
   padding-left: 62px !important;
 }
+
+// =========================================================
+// 【加寬左右側邊欄】左側 260px -> 300px / 右側 240px -> 280px（含全連動對齊）
+// =========================================================
+@media all and (min-width: 1024px) {
+  // 1. 調整左右側邊欄本體寬度
+  .sidebar.left {
+    width: 300px !important;
+    min-width: 300px !important;
+  }
+
+  .sidebar.right {
+    width: 280px !important;
+    min-width: 280px !important;
+  }
+
+  // 2. 調整主版面三欄網格軌道寬度（含左右各 12px 懸浮外距）
+  #quartz-body {
+    grid-template-columns: 312px minmax(0, 1fr) 292px !important;
+  }
+  #quartz-body.left-collapsed:not(.right-collapsed) {
+    grid-template-columns: 0px minmax(0, 1fr) 292px !important;
+  }
+  #quartz-body.right-collapsed:not(.left-collapsed) {
+    grid-template-columns: 312px minmax(0, 1fr) 0px !important;
+  }
+
+  // 3. 同步更新左右「收合小耳朵按鈕」的固定位置
+  .sidebar-toggle-btn.left-btn {
+    left: 312px !important;
+  }
+  .sidebar-toggle-btn.right-btn {
+    right: 292px !important;
+  }
+  #quartz-body.left-collapsed ~ .sidebar-toggle-btn.left-btn {
+    left: 0px !important;
+  }
+  #quartz-body.right-collapsed ~ .sidebar-toggle-btn.right-btn {
+    right: 0px !important;
+  }
+
+  // 4. 同步更新底部 macOS Finder 路徑列的左右邊界（加上 12px 間距）
+  .breadcrumb-container {
+    left: 324px !important;
+    right: 304px !important;
+  }
+  #quartz-body.left-collapsed .breadcrumb-container {
+    left: 24px !important;
+  }
+  #quartz-body.right-collapsed .breadcrumb-container {
+    right: 24px !important;
+  }
+}
