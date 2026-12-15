@@ -376,32 +376,36 @@ export default (() => {
                   }
                 };
 
-                // 3. 淡綠色圓點：收合／展開「左側欄」（資料夾小圖標）
+                // 3. 淡綠色圓點：一鍵同時收合／展開「左右兩側欄」（資料夾小圖標）
                 const greenBtn = document.createElement('button');
                 greenBtn.type = 'button';
                 greenBtn.className = 'traffic-dot dot-green';
-                greenBtn.title = '收合／展開左側檔案欄';
+                greenBtn.title = '收合／展開左右側邊欄';
                 greenBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
                 greenBtn.onclick = (e) => {
                   e.preventDefault();
-                  bodyEl.classList.toggle('left-collapsed');
+                  // 若在專注模式下點擊，先退出專注模式並展開左右欄
+                  if (bodyEl.classList.contains('focus-mode')) {
+                    bodyEl.classList.remove('focus-mode', 'left-collapsed', 'right-collapsed');
+                    return;
+                  }
+                  const shouldCollapse = !bodyEl.classList.contains('left-collapsed') || !bodyEl.classList.contains('right-collapsed');
+                  bodyEl.classList.toggle('left-collapsed', shouldCollapse);
+                  bodyEl.classList.toggle('right-collapsed', shouldCollapse);
                 };
 
-                // 4. 淡藍色圓點：切換書本閱讀模式（書本小圖標）
+                // 4. 淡藍色圓點：專注閱讀模式（隱藏左右欄 + 底部路徑列自動隱藏，滑鼠移到底部才浮現）
                 const blueBtn = document.createElement('button');
                 blueBtn.type = 'button';
                 blueBtn.className = 'traffic-dot dot-blue';
-                blueBtn.title = '閱讀模式';
+                blueBtn.title = '專注閱讀模式';
                 blueBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
                 blueBtn.onclick = (e) => {
                   e.preventDefault();
-                  const origReader = document.querySelector('.sidebar.left .readermode, .sidebar.left button[class*="reader"], .sidebar.left [aria-label*="Reader"]');
-                  if (origReader) origReader.click();
+                  const isFocus = bodyEl.classList.toggle('focus-mode');
+                  bodyEl.classList.toggle('left-collapsed', isFocus);
+                  bodyEl.classList.toggle('right-collapsed', isFocus);
                 };
-
-                dotsWrap.append(pinkBtn, yellowBtn, greenBtn, blueBtn);
-                bodyEl.parentNode.appendChild(dotsWrap);
-              }
 
             };
 
