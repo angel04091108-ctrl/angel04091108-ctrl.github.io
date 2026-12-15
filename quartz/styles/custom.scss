@@ -1936,3 +1936,87 @@ footer,
     right: 24px !important;
   }
 }
+
+// =========================================================
+// 【macOS 互動式三色圓點】淡粉首頁 + 淡黃搜尋（含隱藏 Quartz 5 標題與長條搜尋框）
+// =========================================================
+
+// 1. 關閉原本無法點擊的假 ::before 紅綠燈
+.sidebar.left::before {
+  display: none !important;
+  content: none !important;
+}
+
+// 2. 隱藏「Quartz 5」大字標題與原本的長條搜尋按鈕（保留太陽與閱讀圖示）
+.sidebar.left .page-title,
+.sidebar.left h2.page-title,
+.sidebar.left .search-button,
+.sidebar.left button[class*="search"] {
+  display: none !important;
+}
+
+// 3. 三色圓點容器排版
+.macos-traffic-lights {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 1.1rem !important;
+  margin-left: 0.3rem !important;
+  height: 24px !important;
+}
+
+// 4. 圓點基礎外觀與滑鼠移過彈性放大動畫
+.macos-traffic-lights .traffic-dot {
+  all: unset !important;
+  box-sizing: border-box !important;
+  width: 15px !important;
+  height: 15px !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease !important;
+}
+
+.macos-traffic-lights .traffic-dot svg {
+  width: 9px !important;
+  height: 9px !important;
+  opacity: 0.72 !important;
+  transition: opacity 0.2s ease, transform 0.2s ease !important;
+}
+
+// 滑鼠移過去時：等比例彈跳放大 + 圖標變清晰
+.macos-traffic-lights .traffic-dot:hover {
+  transform: scale(1.42) !important;
+}
+.macos-traffic-lights .traffic-dot:hover svg {
+  opacity: 1 !important;
+}
+.macos-traffic-lights .traffic-dot:active {
+  transform: scale(1.15) !important;
+}
+
+// 5. 各顆圓點的專屬馬卡龍粉彩配色
+// 淡粉色（首頁）
+.macos-traffic-lights .dot-pink {
+  background-color: #ffb7c5 !important;
+  border: 1px solid rgba(214, 90, 118, 0.35) !important;
+  color: #7a2337 !important;
+  box-shadow: 0 1px 3px rgba(255, 140, 165, 0.35) !important;
+}
+
+// 淡黃色（搜尋）
+.macos-traffic-lights .dot-yellow {
+  background-color: #ffe680 !important;
+  border: 1px solid rgba(204, 163, 0, 0.35) !important;
+  color: #6e5500 !important;
+  box-shadow: 0 1px 3px rgba(245, 200, 50, 0.35) !important;
+}
+
+// 淡綠色（視覺平衡裝飾）
+.macos-traffic-lights .dot-green {
+  background-color: #b5e8b0 !important;
+  border: 1px solid rgba(82, 168, 76, 0.35) !important;
+  cursor: default !important;
+}
