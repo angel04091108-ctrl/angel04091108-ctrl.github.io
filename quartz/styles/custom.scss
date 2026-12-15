@@ -2056,50 +2056,47 @@ footer,
 // 【專注閱讀模式 (Focus Mode)】底部路徑列自動隱藏，滑鼠移到底部才浮現
 // =========================================================
 @media all and (min-width: 1024px) {
-  // 1. 專注模式下，中間閱讀視窗釋放底部 30px 空間，變成 100vh 滿版沉浸閱讀
+  // 1. 專注模式下，中間閱讀視窗釋放底部空間，變成 100vh 滿版沉浸閱讀
   #quartz-body.focus-mode .center {
     height: 100vh !important;
     max-height: 100vh !important;
     padding-bottom: 4rem !important;
   }
 
-  // 2. 底部路徑列平時向下滑出隱藏（不影響上方視窗透明感）
+  // 2. 平時透明隱形並貼齊螢幕最底緣作為滑鼠感應區
   #quartz-body.focus-mode .breadcrumb-container {
-    bottom: 12px !important;
+    bottom: 0px !important;
     left: 24px !important;
     right: 24px !important;
+    height: 46px !important;
+    padding-bottom: 14px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
     opacity: 0 !important;
-    transform: translateY(14px) !important;
-    pointer-events: none !important;
-    background: rgba(246, 246, 248, 0.88) !important;
-    backdrop-filter: blur(20px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    transform: translateY(8px) !important;
+    pointer-events: auto !important;
     transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
   }
 
-  :root[saved-theme="dark"] #quartz-body.focus-mode .breadcrumb-container {
-    background: rgba(40, 40, 43, 0.88) !important;
-  }
-
-  // 3. 在螢幕最下方建立隱形滑鼠感應區，滑鼠移過去時路徑列平滑浮現
-  #quartz-body.focus-mode::after {
-    content: "" !important;
-    position: fixed !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    height: 48px !important;
-    z-index: 45 !important;
-    background: transparent !important;
-  }
-
-  // 4. 當滑鼠移入底部感應區，或停留在路徑列本身（含打開 tags 選單）時顯示
-  #quartz-body.focus-mode:has(::after:hover) .breadcrumb-container,
+  // 3. 滑鼠移到螢幕最下方（或打開 tags 選單）時，路徑列平滑浮現
   #quartz-body.focus-mode .breadcrumb-container:hover,
   #quartz-body.focus-mode .breadcrumb-container:has(.open) {
     opacity: 1 !important;
     transform: translateY(0) !important;
-    pointer-events: auto !important;
+    bottom: 12px !important;
+    height: 30px !important;
+    padding-bottom: 6px !important;
+    background: rgba(246, 246, 248, 0.9) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  :root[saved-theme="dark"] #quartz-body.focus-mode .breadcrumb-container:hover,
+  :root[saved-theme="dark"] #quartz-body.focus-mode .breadcrumb-container:has(.open) {
+    background: rgba(40, 40, 43, 0.9) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
   }
 }
-

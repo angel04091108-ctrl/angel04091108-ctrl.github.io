@@ -406,7 +406,9 @@ export default (() => {
                   bodyEl.classList.toggle('left-collapsed', isFocus);
                   bodyEl.classList.toggle('right-collapsed', isFocus);
                 };
-
+                dotsWrap.append(pinkBtn, yellowBtn, greenBtn, blueBtn);
+                (bodyEl?.parentNode || document.body).appendChild(dotsWrap);
+              }
             };
 
             const syncFolderIcons = () => {
