@@ -1821,28 +1821,35 @@ footer,
 .sidebar.right .toc ul.toc-content ul ul ul ul ul li > a { padding-left: 78px !important; }
 
 // =========================================================
-// 【右側目錄層級樣式】# 階級粗體、其餘子階級加圓點並縮排
+// 【右側目錄層級樣式】# 一般字重、## 階級粗體、## 以下加圓點並縮排
 // =========================================================
 .sidebar.right .toc ul.toc-content {
   padding-left: 0 !important;
 }
 
-// 1. 最高階級 (# / depth-0 / 第一層 li)：設定為粗體，不加圓點
+// 1. 第一層 (# / depth-0)：維持一般細體、不加圓點
 .sidebar.right .toc ul.toc-content > li.depth-0 > a,
 .sidebar.right .toc ul.toc-content > li:not([class*="depth-"]) > a {
   padding-left: 10px !important;
+  font-weight: 400 !important;
+}
+
+// 2. 第二層 (## / depth-1)：設定為粗體、加深文字顏色、不加圓點
+.sidebar.right .toc ul.toc-content li.depth-1 > a,
+.sidebar.right .toc ul.toc-content > li > ul > li > a {
+  padding-left: 22px !important;
   font-weight: 700 !important;
   color: #1d1d1f !important;
 }
 
-:root[saved-theme="dark"] .sidebar.right .toc ul.toc-content > li.depth-0 > a,
-:root[saved-theme="dark"] .sidebar.right .toc ul.toc-content > li:not([class*="depth-"]) > a {
+:root[saved-theme="dark"] .sidebar.right .toc ul.toc-content li.depth-1 > a,
+:root[saved-theme="dark"] .sidebar.right .toc ul.toc-content > li > ul > li > a {
   color: #f5f5f7 !important;
 }
 
-// 2. 其他子階級 (## / ### 等)：維持細體，並在文字前方加上小圓點
-.sidebar.right .toc ul.toc-content li:not(.depth-0) > a::before,
-.sidebar.right .toc ul.toc-content ul li > a::before {
+// 3. 第三層及以下 (### / #### / depth-2+)：維持細體並加上小圓點
+.sidebar.right .toc ul.toc-content li:not(.depth-0):not(.depth-1) > a::before,
+.sidebar.right .toc ul.toc-content ul ul li > a::before {
   content: "•" !important;
   display: inline-block !important;
   margin-right: 6px !important;
@@ -1850,30 +1857,31 @@ footer,
   font-weight: 700 !important;
 }
 
-// 確保最頂層沒有誤加圓點（針對巢狀 ul 結構的雙重保險）
-.sidebar.right .toc ul.toc-content > li > a::before {
+// 確保 # 與 ## 兩層絕對不會出現圓點
+.sidebar.right .toc ul.toc-content li.depth-0 > a::before,
+.sidebar.right .toc ul.toc-content li.depth-1 > a::before,
+.sidebar.right .toc ul.toc-content > li > a::before,
+.sidebar.right .toc ul.toc-content > li > ul > li > a::before {
   content: none !important;
   display: none !important;
 }
 
-// 3. 子階級的階梯式左縮排
-.sidebar.right .toc ul.toc-content li.depth-1 > a,
-.sidebar.right .toc ul.toc-content ul li > a {
-  padding-left: 20px !important;
-}
-
+// 4. ## 以下各層級的階梯式左縮排
 .sidebar.right .toc ul.toc-content li.depth-2 > a,
 .sidebar.right .toc ul.toc-content ul ul li > a {
   padding-left: 34px !important;
+  font-weight: 400 !important;
 }
 
 .sidebar.right .toc ul.toc-content li.depth-3 > a,
 .sidebar.right .toc ul.toc-content ul ul ul li > a {
   padding-left: 48px !important;
+  font-weight: 400 !important;
 }
 
 .sidebar.right .toc ul.toc-content li.depth-4 > a {
   padding-left: 62px !important;
+  font-weight: 400 !important;
 }
 
 // =========================================================
@@ -1887,8 +1895,8 @@ footer,
   }
 
   .sidebar.right {
-    width: 280px !important;
-    min-width: 280px !important;
+    width: 300px !important;
+    min-width: 300px !important;
   }
 
   // 2. 調整主版面三欄網格軌道寬度（含左右各 12px 懸浮外距）
