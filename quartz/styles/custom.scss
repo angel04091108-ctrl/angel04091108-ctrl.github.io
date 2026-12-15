@@ -1938,16 +1938,24 @@ footer,
 }
 
 // =========================================================
-// 【macOS 互動式四色圓點】粉首頁 + 黃搜尋 + 綠資料夾(收合) + 藍書本(閱讀模式)
+// 【徹底移除左右小耳朵按鈕 + 左上角常駐四色圓點】
 // =========================================================
 
-// 1. 關閉原本無法點擊的假 ::before 紅綠燈
+// 1. 徹底移除左側與右側所有小耳朵按鈕
+.sidebar-toggle-btn,
+.sidebar-toggle-btn.left-btn,
+.sidebar-toggle-btn.right-btn {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+// 2. 關閉原本假圓點與多餘按鈕
 .sidebar.left::before {
   display: none !important;
   content: none !important;
 }
 
-// 2. 隱藏「Quartz 5」標題、長條搜尋框、太陽(亮暗切換)與原本的書本閱讀按鈕
 .sidebar.left .page-title,
 .sidebar.left h2.page-title,
 .sidebar.left .search-button,
@@ -1959,17 +1967,32 @@ footer,
   display: none !important;
 }
 
-// 3. 四色圓點容器排版
+// 3. 為展開中的左側欄頂部留出四色圓點的專屬位置
+@media all and (min-width: 1024px) {
+  .sidebar.left {
+    padding-top: 3.4rem !important;
+  }
+}
+
+// 4. 四色圓點固定於畫面左上角（收合側邊欄時依然常駐顯示）
 .macos-traffic-lights {
+  position: fixed !important;
+  top: 30px !important;
+  left: 32px !important;
+  z-index: 1010 !important;
   display: flex !important;
   align-items: center !important;
   gap: 10px !important;
-  margin-bottom: 1.1rem !important;
-  margin-left: 0.3rem !important;
   height: 24px !important;
 }
 
-// 4. 圓點基礎外觀與滑鼠移過彈性放大動畫
+@media all and (max-width: 1023px) {
+  .macos-traffic-lights {
+    display: none !important;
+  }
+}
+
+// 5. 圓點基礎外觀與滑鼠移過彈性放大動畫
 .macos-traffic-lights .traffic-dot {
   all: unset !important;
   box-sizing: border-box !important;
@@ -1986,7 +2009,7 @@ footer,
 .macos-traffic-lights .traffic-dot svg {
   width: 9px !important;
   height: 9px !important;
-  opacity: 0.76 !important;
+  opacity: 0.78 !important;
   transition: opacity 0.2s ease, transform 0.2s ease !important;
 }
 
@@ -2000,8 +2023,7 @@ footer,
   transform: scale(1.15) !important;
 }
 
-// 5. 四顆圓點的馬卡龍粉彩配色
-// 淡粉色（首頁 - 小房子）
+// 6. 四顆圓點的馬卡龍粉彩配色
 .macos-traffic-lights .dot-pink {
   background-color: #ffb7c5 !important;
   border: 1px solid rgba(214, 90, 118, 0.35) !important;
@@ -2009,7 +2031,6 @@ footer,
   box-shadow: 0 1px 3px rgba(255, 140, 165, 0.35) !important;
 }
 
-// 淡黃色（搜尋 - 放大鏡）
 .macos-traffic-lights .dot-yellow {
   background-color: #ffe680 !important;
   border: 1px solid rgba(204, 163, 0, 0.35) !important;
@@ -2017,7 +2038,6 @@ footer,
   box-shadow: 0 1px 3px rgba(245, 200, 50, 0.35) !important;
 }
 
-// 淡綠色（收合／彈出左側欄 - 資料夾）
 .macos-traffic-lights .dot-green {
   background-color: #b5e8b0 !important;
   border: 1px solid rgba(82, 168, 76, 0.35) !important;
@@ -2025,7 +2045,6 @@ footer,
   box-shadow: 0 1px 3px rgba(130, 215, 120, 0.35) !important;
 }
 
-// 淡藍色（閱讀模式 - 書本）
 .macos-traffic-lights .dot-blue {
   background-color: #b3dcff !important;
   border: 1px solid rgba(65, 145, 215, 0.35) !important;

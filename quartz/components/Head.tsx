@@ -346,9 +346,9 @@ export default (() => {
                 window.addEventListener('resize', syncActiveToc, { passive: true });
               }
               setTimeout(syncActiveToc, 80);
-              // 建立 macOS 互動式四色圓點工具列（粉：首頁、黃：搜尋、綠：收合左欄、藍：閱讀模式）
+              // 建立固定於左上角的 macOS 互動式四色圓點工具列（收合側邊欄時依然常駐）
               const leftSidebar = document.querySelector('.sidebar.left');
-              if (leftSidebar && !leftSidebar.querySelector('.macos-traffic-lights')) {
+              if (leftSidebar && !document.querySelector('.macos-traffic-lights')) {
                 const homeLink = document.querySelector('.page-title a')?.getAttribute('href') || '/';
                 const dotsWrap = document.createElement('div');
                 dotsWrap.className = 'macos-traffic-lights';
@@ -376,19 +376,15 @@ export default (() => {
                   }
                 };
 
-                // 3. 淡綠色圓點：收合／彈出左側欄（資料夾小圖標）
+                // 3. 淡綠色圓點：收合／展開「左側欄」（資料夾小圖標）
                 const greenBtn = document.createElement('button');
                 greenBtn.type = 'button';
                 greenBtn.className = 'traffic-dot dot-green';
-                greenBtn.title = '收合／展開側邊欄';
+                greenBtn.title = '收合／展開左側檔案欄';
                 greenBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
                 greenBtn.onclick = (e) => {
                   e.preventDefault();
                   bodyEl.classList.toggle('left-collapsed');
-                  const leftEar = document.querySelector('.sidebar-toggle-btn.left-btn');
-                  if (leftEar) {
-                    leftEar.innerHTML = getLeftSVG(!bodyEl.classList.contains('left-collapsed'));
-                  }
                 };
 
                 // 4. 淡藍色圓點：切換書本閱讀模式（書本小圖標）
@@ -404,7 +400,7 @@ export default (() => {
                 };
 
                 dotsWrap.append(pinkBtn, yellowBtn, greenBtn, blueBtn);
-                leftSidebar.prepend(dotsWrap);
+                bodyEl.parentNode.appendChild(dotsWrap);
               }
 
             };
